@@ -3,7 +3,7 @@
     "buildCommand": "npm install --legacy-peer-deps && npm run build"
   },
   "deploy": {
-    "startCommand": "npm run start:prod",
+    "startCommand": "npx prisma migrate deploy && npm run start:prod",
     "healthcheckPath": "/health"
   }
 }
