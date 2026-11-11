@@ -12,7 +12,6 @@ import { Checkbox } from "@/app/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { MessageSquare, Send, CheckCircle, User, Hand, Paperclip, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { API_ORIGIN } from "@/app/lib/api";
 
 export default function GuestFeedbackPage() {
   const router = useRouter();
@@ -42,7 +41,7 @@ export default function GuestFeedbackPage() {
 
   const fetchDepartments = async () => {
     try {
-      const response = await fetch(`${API_ORIGIN}/api/feedback/departments`);
+      const response = await fetch("http://localhost:4000/api/feedback/departments");
       if (response.ok) {
         const data = await response.json();
         setDepartments(data);
@@ -94,7 +93,7 @@ export default function GuestFeedbackPage() {
         consentAccuracy: true,
       };
 
-      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/public`, {
+      const res = await fetch("http://localhost:4000/api/feedback/complaints/public", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

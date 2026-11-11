@@ -6,9 +6,9 @@ export async function forwardToBackend(req: NextRequest, targetPath: string, ini
   const url = new URL(req.url)
   const qs = url.search ? url.search : ""
   // Resolve backend origin with safe defaults
-  const explicitOrigin = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL || '').trim()
+  const explicitOrigin = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || '').trim()
   const requestOrigin = (req.nextUrl?.origin) || `${req.headers.get('x-forwarded-proto') || 'http'}://${req.headers.get('host')}`
-  const defaultBackend = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:4000'
+  const defaultBackend = 'http://localhost:4000'
   const isFrontendOrigin = typeof requestOrigin === 'string' && /:\\s*3000\b|:3000\b/.test(requestOrigin)
   const baseOrigin = (explicitOrigin.length > 0 ? explicitOrigin : (isFrontendOrigin ? defaultBackend : (requestOrigin || defaultBackend)))
   const targetUrl = new URL(targetPath + qs, baseOrigin.replace(/\/$/, '')).toString()
