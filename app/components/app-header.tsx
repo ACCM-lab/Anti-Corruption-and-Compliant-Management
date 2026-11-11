@@ -7,7 +7,7 @@ import ToastHost from "@/app/components/toast"
 import { useLocalization } from "@/app/hooks/use-localization"
 import { useIsMobile } from "@/app/hooks/use-mobile"
 import Link from "next/link"
-import { Inbox } from "lucide-react"
+import { Inbox, Menu, X } from "lucide-react"
 
 // Paths that should not show header/sidebar
 const EXCLUDED_PATHS = ['/guest-complaint', '/guest-feedback', '/guest-anticorruption', '/track-complaint', '/track-feedback', '/login', '/register', '/forgot-password']
@@ -63,6 +63,7 @@ export default function AppHeader() {
   const [messageUnreadCount, setMessageUnreadCount] = React.useState(0)
   const [commissionerDecisionModal, setCommissionerDecisionModal] = React.useState(false)
   const [commissionerDecisionData, setCommissionerDecisionData] = React.useState<any>(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   // Set mounted state on client
   React.useEffect(() => {
@@ -766,23 +767,46 @@ export default function AppHeader() {
   }
 
   return (
-    <header style={{ width: "100vw", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: 78 }}>
+    <header style={{ width: "100vw", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: isMobile ? 64 : 78 }}>
       <div style={{
         display: "flex",
         alignItems: "center",
         justifyContent: 'space-between',
-        padding: "12px 16px",
+        padding: isMobile ? "8px 12px" : "12px 16px",
         gap: 16,
         flexWrap: 'wrap',
         rowGap: 0,
-        height: 78,
+        height: isMobile ? 64 : 78,
       }}>
-        {/* Left: Logo + FCSC + System Title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 280 }}>
+        {/* Left: Mobile Menu Toggle + Logo + FCSC + System Title */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 12, minWidth: isMobile ? 'auto' : 280 }}>
+          {/* Mobile Menu Toggle Button */}
+          {isMobile && (
+            <button
+              onClick={() => {
+                setMobileMenuOpen(!mobileMenuOpen);
+                window.dispatchEvent(new CustomEvent('mobile-menu-toggle', { detail: { collapsed: mobileMenuOpen } }));
+              }}
+              style={{
+                background: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                borderRadius: '8px',
+                padding: '8px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+              }}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          )}
+
           {/* Circular Gold Emblem with Logo */}
           <div style={{
-            width: 48,
-            height: 48,
+            width: isMobile ? 40 : 48,
+            height: isMobile ? 40 : 48,
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
@@ -807,22 +831,24 @@ export default function AppHeader() {
             <span style={{ 
               color: 'white', 
               fontWeight: 800, 
-              fontSize: '1.1rem',
+              fontSize: isMobile ? '0.95rem' : '1.1rem',
               letterSpacing: '0.5px'
             }}>
               FCSC
             </span>
-            <span style={{ 
-              color: 'rgba(255, 255, 255, 0.7)', 
-              fontSize: '0.75rem',
-              fontWeight: 500,
-              maxWidth: 280,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis'
-            }}>
-              Feedback and Complaint Management System
-            </span>
+            {!isMobile && (
+              <span style={{ 
+                color: 'rgba(255, 255, 255, 0.7)', 
+                fontSize: '0.75rem',
+                fontWeight: 500,
+                maxWidth: 280,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+                Feedback and Complaint Management System
+              </span>
+            )}
           </div>
         </div>
 

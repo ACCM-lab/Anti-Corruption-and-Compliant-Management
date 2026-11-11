@@ -26,6 +26,17 @@ export default function SidebarContainer() {
     setMounted(true);
   }, []);
 
+  // Listen for mobile menu toggle from header
+  useEffect(() => {
+    const handleMobileMenuToggle = (e: CustomEvent) => {
+      setCollapsed(e.detail.collapsed);
+    };
+    window.addEventListener('mobile-menu-toggle', handleMobileMenuToggle as EventListener);
+    return () => {
+      window.removeEventListener('mobile-menu-toggle', handleMobileMenuToggle as EventListener);
+    };
+  }, []);
+
   if (!mounted) return null;
 
   const toggleCollapse = () => {
@@ -36,6 +47,9 @@ export default function SidebarContainer() {
   // Currently we always show the main sidebar (except auth/about/guest pages), even on mobile,
   // so that header, sidebar, and workspace are visible together.
   if (onAuthPages || onAboutPage || onGuestPages) return null;
+
+  // On mobile, sidebar is hidden by default and shown when not collapsed
+  if (isMobile && collapsed) return null;
 
   if (collapsed) {
     return (
@@ -56,12 +70,17 @@ export default function SidebarContainer() {
   return (
     <div
       style={{
-        width: 280,
+        width: isMobile ? '100%' : 280,
         flexShrink: 0,
         transition: "width 0.3s ease",
         display: 'flex',
         flexDirection: 'column',
         height: '100vh',
+        position: isMobile ? 'fixed' : 'relative',
+        zIndex: isMobile ? 40 : 'auto',
+        left: isMobile ? 0 : 'auto',
+        top: isMobile ? 78 : 'auto',
+        bottom: isMobile ? 0 : 'auto',
       }}
     >
       <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>

@@ -55,7 +55,7 @@ export default function RootLayout({
                     {children}
                   </main>
                 </div>
-                <div className="shrink-0 z-50">
+                <div className="shrink-0 z-50 hidden md:block">
                   <Footer />
                 </div>
               </div>
