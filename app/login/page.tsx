@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { decodeJwt, getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { saveAuthSession, getDepartmentInfo } from "@/app/lib/session";
+import { API_ORIGIN } from "@/app/lib/api";
 
 function LoginPageInner() {
   const router = useRouter();
@@ -47,7 +48,7 @@ function LoginPageInner() {
     setLoading(true);
     setMsg("");
     try {
-      const res = await fetch("http://localhost:4000/api/auth/login", {
+      const res = await fetch(`${API_ORIGIN}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -127,7 +128,7 @@ function LoginPageInner() {
 
       // Check secret code status before redirecting to dashboard
       try {
-        const statusRes = await fetch("http://localhost:4000/api/secret-code/status", {
+        const statusRes = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
           headers: {
             "Authorization": `Bearer ${token}`,
           },
@@ -169,7 +170,7 @@ function LoginPageInner() {
     setComplaintLoading(true);
     setComplaintMsg("");
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/public", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/public`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
