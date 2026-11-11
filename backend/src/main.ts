@@ -25,7 +25,7 @@ async function bootstrap() {
   // Enable CORS for frontend
   const corsOrigins = (process.env.CORS_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)
   app.enableCors({
-    origin: corsOrigins.length ? corsOrigins : (process.env.NODE_ENV === 'production' ? [] : [
+    origin: corsOrigins.length ? corsOrigins : (process.env.NODE_ENV === 'production' ? true : [
       "http://localhost:3000",
     ]),
     credentials: true,
