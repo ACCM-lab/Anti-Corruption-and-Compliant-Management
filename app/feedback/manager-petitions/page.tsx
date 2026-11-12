@@ -10,6 +10,7 @@ import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
 import { FileText, Clock, User, Calendar, AlertTriangle, CheckCircle, Gavel, Download, Printer, Send, Loader2 } from "lucide-react";
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } from "docx";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Petition {
   id: string;
@@ -120,7 +121,7 @@ export default function ManagerPetitionsPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
