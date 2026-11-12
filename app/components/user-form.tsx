@@ -18,6 +18,7 @@ import { departmentsApi, type DepartmentSummary } from "@/app/lib/departments-ap
 import { getCurrentUserRoles } from "@/app/lib/auth"
 import { PERMISSION_MODULES } from "@/app/lib/permissions"
 import { validatePassword, defaultPolicy } from "@/backend/lib/password-policy"
+import { API_ORIGIN } from "@/app/lib/api"
 
 interface UserFormProps {
   onClose: () => void
@@ -67,7 +68,7 @@ export function UserForm({ onClose, user }: UserFormProps) {
           localStorage.getItem("token")
   
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/departments?limit=100`,
+          `${process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"}/api/departments?limit=100`,
           {
             headers: token ? { Authorization: `Bearer ${token}` } : undefined,
           }
@@ -210,7 +211,7 @@ export function UserForm({ onClose, user }: UserFormProps) {
 
     // 2) If this is an existing user, auto-upload photo to backend
     if (user?.id) {
-      const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
+      const backendUrl = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"
       const base = backendUrl.replace(/\/$/, "")
 
       const getToken = () =>
@@ -382,7 +383,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     const headers = new Headers({ "Content-Type": "application/json" });
     if (token) headers.set("Authorization", `Bearer ${token}`);
 
-    const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
     const isEdit = Boolean(user?.id);
     const url = isEdit ? `${backendUrl}/api/users/${user.id}` : `${backendUrl}/api/users`;
     const method = isEdit ? "PATCH" : "POST";
