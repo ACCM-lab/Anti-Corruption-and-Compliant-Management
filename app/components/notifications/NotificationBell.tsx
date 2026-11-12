@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react"
 import { Bell, X, Check, RotateCcw, CheckCircle, Download, Printer } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { API_ORIGIN } from "@/app/lib/api"
 
 console.log('=== NotificationBell module loaded ===')
 
@@ -72,7 +73,7 @@ export default function NotificationBell() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching notifications with token:', token ? 'present' : 'missing')
-      const res = await fetch('http://localhost:4000/api/workflow/user-notifications', {
+      const res = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
 
@@ -117,7 +118,7 @@ export default function NotificationBell() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching unread count with token:', token ? 'present' : 'missing')
-      const res = await fetch('http://localhost:4000/api/notifications/unread-count', {
+      const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
 
@@ -140,7 +141,7 @@ export default function NotificationBell() {
   async function markAsRead(notificationId: string) {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`http://localhost:4000/api/workflow/notifications/${notificationId}`, {
+      await fetch(`${API_ORIGIN}/api/workflow/notifications/${notificationId}`, {
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
@@ -160,7 +161,7 @@ export default function NotificationBell() {
       const unreadIds = notifications.filter(n => !n.isRead).map(n => n.id)
       await Promise.all(
         unreadIds.map(id =>
-          fetch(`http://localhost:4000/api/workflow/notifications/${id}`, {
+          fetch(`${API_ORIGIN}/api/workflow/notifications/${id}`, {
             method: 'DELETE',
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           })
@@ -425,7 +426,7 @@ export default function NotificationBell() {
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
         console.log('Fetching commissioner decision for petition:', notification.relatedId)
-        const res = await fetch(`http://localhost:4000/api/feedback/petitions/${notification.relatedId}/commissioner-decision`, {
+        const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${notification.relatedId}/commissioner-decision`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         })
 
