@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { API_ORIGIN } from "@/app/lib/api";
 
 // Forwards a Next.js API Route request to the backend NestJS API.
 // Preserves method, headers (excluding hop-by-hop/host), body, and query string.
@@ -8,7 +9,7 @@ export async function forwardToBackend(req: NextRequest, targetPath: string, ini
   // Resolve backend origin with safe defaults
   const explicitOrigin = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || '').trim()
   const requestOrigin = (req.nextUrl?.origin) || `${req.headers.get('x-forwarded-proto') || 'http'}://${req.headers.get('host')}`
-  const defaultBackend = 'http://localhost:4000'
+  const defaultBackend = API_ORIGIN
   const isFrontendOrigin = typeof requestOrigin === 'string' && /:\\s*3000\b|:3000\b/.test(requestOrigin)
   const baseOrigin = (explicitOrigin.length > 0 ? explicitOrigin : (isFrontendOrigin ? defaultBackend : (requestOrigin || defaultBackend)))
   const targetUrl = new URL(targetPath + qs, baseOrigin.replace(/\/$/, '')).toString()
