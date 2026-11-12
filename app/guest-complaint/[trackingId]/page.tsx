@@ -7,6 +7,7 @@ import { Button } from "@/app/components/ui/button";
 import { Textarea } from "@/app/components/ui/textarea";
 import { Badge } from "@/app/components/ui/badge";
 import { ArrowLeft, Send, User, Calendar, Shield, AlertCircle } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Message {
   id: string;
@@ -53,7 +54,7 @@ export default function GuestComplaintDetailPage() {
 
   const fetchComplaintDetails = async () => {
     try {
-      const response = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track", {
+      const response = await fetch("${API_ORIGIN}/api/ethics/anticorruption/reports/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trackingId }),
@@ -85,14 +86,14 @@ export default function GuestComplaintDetailPage() {
     setSendingMessage(true);
     try {
       console.log('=== Trying Ethics Endpoint ===');
-      console.log('URL:', "http://localhost:4000/api/ethics/anticorruption/reports/track/messages/send");
+      console.log('URL:', "${API_ORIGIN}/api/ethics/anticorruption/reports/track/messages/send");
       const payload = {
         trackingId: trackingId,
         message: newMessage,
       };
       console.log('Payload:', JSON.stringify(payload, null, 2));
 
-      let res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track/messages/send", {
+      let res = await fetch("${API_ORIGIN}/api/ethics/anticorruption/reports/track/messages/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -108,9 +109,9 @@ export default function GuestComplaintDetailPage() {
         console.error('Error text:', errorText);
         
         console.log('=== Trying Feedback Endpoint ===');
-        console.log('URL:', "http://localhost:4000/api/feedback/complaints/track/messages/send");
+        console.log('URL:', "${API_ORIGIN}/api/feedback/complaints/track/messages/send");
         
-        res = await fetch("http://localhost:4000/api/feedback/complaints/track/messages/send", {
+        res = await fetch("${API_ORIGIN}/api/feedback/complaints/track/messages/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
