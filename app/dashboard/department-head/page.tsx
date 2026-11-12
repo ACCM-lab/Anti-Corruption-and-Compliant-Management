@@ -7,7 +7,7 @@ import { MessageSquare, Bell } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getCurrentUserPrimaryRole, getCurrentUserId } from "@/app/lib/auth";
 import { getDepartmentInfo } from "@/app/lib/session";
-import { apiGet } from "@/app/lib/api";
+import { apiGet, API_ORIGIN } from "@/app/lib/api";
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +36,7 @@ function DepartmentHeadDashboardContent() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   async function fetchWithAuth(input: RequestInfo | URL, init?: RequestInit) {
     const token = getToken();
