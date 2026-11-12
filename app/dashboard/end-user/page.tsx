@@ -8,6 +8,7 @@ import { AuthGuard } from "@/app/components/auth-guard";
 import { getCurrentUserId, getCurrentUserPrimaryRole, getCurrentUserRoles } from "@/app/lib/auth";
 import { listAdvertisements } from "@/app/lib/advertisements-api";
 import { Bell, FileText, MessageSquare, Inbox, Clock, CheckCircle, Plus, Shield } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function EndUserDashboardPage() {
   const router = useRouter();
@@ -42,7 +43,7 @@ export default function EndUserDashboardPage() {
       let unreadNotifications = 0;
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token');
-        const res = await fetch('http://localhost:4000/api/notifications/unread-count', {
+        const res = await fetch('${API_ORIGIN}/api/notifications/unread-count', {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok) {
@@ -58,7 +59,7 @@ export default function EndUserDashboardPage() {
       let recentNotifs: any[] = [];
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token');
-        const res = await fetch('http://localhost:4000/api/notifications?page=1&limit=3', {
+        const res = await fetch('${API_ORIGIN}/api/notifications?page=1&limit=3', {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok) {
@@ -77,7 +78,7 @@ export default function EndUserDashboardPage() {
         if (!token) {
           console.log('No token available for complaints fetch');
         } else {
-          const res = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports?userId=${userId}`, {
+          const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?userId=${userId}`, {
             headers: { Authorization: `Bearer ${token}` },
           });
           if (res.ok) {
