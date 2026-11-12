@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { readToken, getCurrentUserRoles, getCurrentUserName } from "@/app/lib/auth";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Investigation {
   id: string;
@@ -154,7 +155,7 @@ export default function FeedbackInvestigationDetailPage() {
   const fetchInvestigation = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -210,7 +211,7 @@ export default function FeedbackInvestigationDetailPage() {
         const formData = new FormData();
         evidenceFiles.forEach(file => formData.append('files', file));
         
-        await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}/evidence`, {
+        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -221,7 +222,7 @@ export default function FeedbackInvestigationDetailPage() {
         setEvidenceFiles([]);
       }
 
-      const response = await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -290,7 +291,7 @@ export default function FeedbackInvestigationDetailPage() {
         const formData = new FormData();
         evidenceFiles.forEach(file => formData.append('files', file));
         
-        await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}/evidence`, {
+        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -301,7 +302,7 @@ export default function FeedbackInvestigationDetailPage() {
         setEvidenceFiles([]);
       }
 
-      const response = await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -332,7 +333,7 @@ export default function FeedbackInvestigationDetailPage() {
   const handleConfirmApproval = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -372,7 +373,7 @@ export default function FeedbackInvestigationDetailPage() {
   const handleConfirmReturn = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -796,7 +797,7 @@ export default function FeedbackInvestigationDetailPage() {
                                         <div className="flex items-center gap-2">
                                           <FileText className="w-4 h-4 text-gray-500" />
                                           <a
-                                            href={`http://localhost:4000${evidence.filePath}`}
+                                            href={`${API_ORIGIN}${evidence.filePath}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-sm text-blue-600 hover:text-blue-700 underline"
