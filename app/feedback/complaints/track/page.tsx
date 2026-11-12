@@ -6,6 +6,7 @@ import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { Badge } from "@/app/components/ui/badge";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -43,7 +44,7 @@ export default function TrackComplaintPage() {
   const [error, setError] = useState<string | null>(null);
   const [searched, setSearched] = useState(false);
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   const handleTrack = async (e: React.FormEvent) => {
     e.preventDefault();
