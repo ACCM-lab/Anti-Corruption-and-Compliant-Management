@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { ClipboardList, AlertTriangle, Shield, Clock } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function EthicsOfficerDashboardPage() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function EthicsOfficerDashboardPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
