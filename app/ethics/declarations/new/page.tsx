@@ -11,6 +11,7 @@ import { Label } from "@/app/components/ui/label";
 import { Textarea } from "@/app/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function NewDeclarationPage() {
   const router = useRouter();
@@ -62,7 +63,7 @@ export default function NewDeclarationPage() {
 
       const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
-      const response = await fetch('http://localhost:4000/api/ethics/declarations', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/declarations', {
         method: 'POST',
         headers,
         body: formDataToSend,
