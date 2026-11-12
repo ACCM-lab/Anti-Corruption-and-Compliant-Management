@@ -10,6 +10,7 @@ import { Input } from "@/app/components/ui/input";
 import { Textarea } from "@/app/components/ui/textarea";
 import { AlertTriangle, Shield, Send, CheckCircle, XCircle } from "lucide-react";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -63,7 +64,7 @@ export default function ComplaintScreeningPage() {
   const fetchSubmittedComplaints = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports?status=${filterStatus}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=${filterStatus}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -82,7 +83,7 @@ export default function ComplaintScreeningPage() {
   const fetchMessages = async (complaintId: string) => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -118,7 +119,7 @@ export default function ComplaintScreeningPage() {
     setScreening(true);
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${selectedComplaint.id}/screen`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/screen`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -153,7 +154,7 @@ export default function ComplaintScreeningPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/complaints/${selectedComplaint.id}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/complaints/${selectedComplaint.id}/messages`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
