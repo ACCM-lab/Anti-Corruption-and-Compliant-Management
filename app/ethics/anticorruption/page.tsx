@@ -11,6 +11,7 @@ import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { Badge } from "@/app/components/ui/badge";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Report {
   id: string;
@@ -43,7 +44,7 @@ export default function AntiCorruptionReportsPage() {
   const fetchReports = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
