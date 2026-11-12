@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { readToken, getCurrentUserRoles } from "@/app/lib/auth";
 import { useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Policy {
   id: string;
@@ -39,7 +40,7 @@ export default function PoliciesPage() {
     const fetchPolicies = async () => {
       try {
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/ethics/policies', {
+        const response = await fetch('${API_ORIGIN}/api/ethics/policies', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -85,7 +86,7 @@ export default function PoliciesPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/policies/${policy.id}/download`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -118,7 +119,7 @@ export default function PoliciesPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/policies/${policy.id}/download`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
