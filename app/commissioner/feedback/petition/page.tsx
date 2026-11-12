@@ -12,6 +12,7 @@ import { ArrowLeft, CheckCircle, FileText, Calendar, Save, Download, Printer } f
 import { Textarea } from "@/app/components/ui/textarea";
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function CommissionerPetitionPage() {
   const router = useRouter();
@@ -61,7 +62,7 @@ export default function CommissionerPetitionPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
