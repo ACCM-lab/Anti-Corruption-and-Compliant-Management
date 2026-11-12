@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { Shield, FileText, CheckCircle, Clock, AlertTriangle } from "lucide-react";
 import { Card, CardContent } from "@/app/components/ui/card";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function EthicsAntiCorruptionDashboardPage() {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
       const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
       // Fetch all reports
-      const reportsRes = await fetch("http://localhost:4000/api/ethics/anticorruption/reports", { headers });
+      const reportsRes = await fetch("${API_ORIGIN}/api/ethics/anticorruption/reports", { headers });
       console.log('Reports response status:', reportsRes.status);
       
       if (reportsRes.ok) {
