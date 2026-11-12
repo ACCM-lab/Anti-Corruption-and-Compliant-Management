@@ -11,6 +11,7 @@ import { ArrowLeft, Send, User, Calendar, Shield, AlertCircle, CheckCircle, Cloc
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Message {
   id: string;
@@ -83,7 +84,7 @@ export default function AntiCorruptionReportDetailPage() {
   const fetchReportDetails = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${reportId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -110,7 +111,7 @@ export default function AntiCorruptionReportDetailPage() {
     setSendingMessage(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const res = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${report.id}/messages`, {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${report.id}/messages`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -288,7 +289,7 @@ export default function AntiCorruptionReportDetailPage() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => window.open(`http://localhost:4000/uploads/${attachment.storageKey}`, '_blank')}
+                            onClick={() => window.open(`${API_ORIGIN}/uploads/${attachment.storageKey}`, '_blank')}
                           >
                             <Download className="h-4 w-4 mr-2" />
                             Download
