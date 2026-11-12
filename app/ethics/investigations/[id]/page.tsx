@@ -12,6 +12,7 @@ import { Input } from "@/app/components/ui/input";
 import { Textarea } from "@/app/components/ui/textarea";
 import { readToken, getCurrentUserRoles, getCurrentUserName } from "@/app/lib/auth";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Investigation {
   id: string;
@@ -202,7 +203,7 @@ export default function InvestigationDetailPage() {
       const investigationId = pathSegments[pathSegments.length - 1];
 
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigationId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -335,7 +336,7 @@ export default function InvestigationDetailPage() {
       const token = readToken();
       
       // First, submit the investigation plan
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/plan`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/plan`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -349,7 +350,7 @@ export default function InvestigationDetailPage() {
       }
 
       // Then, update the status to "Under Investigation"
-      const statusResponse = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+      const statusResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -364,7 +365,7 @@ export default function InvestigationDetailPage() {
 
       setShowPlanModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -384,7 +385,7 @@ export default function InvestigationDetailPage() {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       const newAllegations = [...allegations, {...allegationData}];
       
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/allegations`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -437,7 +438,7 @@ export default function InvestigationDetailPage() {
         });
         formData.append('evidenceData', JSON.stringify(evidenceData));
 
-        const uploadResponse = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/evidence/upload`, {
+        const uploadResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence/upload`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -463,7 +464,7 @@ export default function InvestigationDetailPage() {
 
         setEvidenceFiles([]);
       } else {
-        const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/evidence`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -530,7 +531,7 @@ export default function InvestigationDetailPage() {
       console.log('Investigation ID:', investigation.id);
 
       // Update investigation with findings data
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -592,7 +593,7 @@ export default function InvestigationDetailPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/review`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/review`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -609,7 +610,7 @@ export default function InvestigationDetailPage() {
 
       setShowReviewModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -672,7 +673,7 @@ export default function InvestigationDetailPage() {
         }
       }
 
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/investigations/${investigation.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -701,7 +702,7 @@ export default function InvestigationDetailPage() {
       console.log('=== Update Success ===');
       setIsEditingCaseDetails(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`http://localhost:4000/api/ethics/anticorruption/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -733,7 +734,7 @@ export default function InvestigationDetailPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/close`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/close`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -750,7 +751,7 @@ export default function InvestigationDetailPage() {
 
       setShowCloseModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -784,7 +785,7 @@ export default function InvestigationDetailPage() {
   const fetchMessages = async (complaintId: string) => {
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -806,7 +807,7 @@ export default function InvestigationDetailPage() {
     setSending(true);
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${investigation.complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}/messages`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -1484,7 +1485,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/findings`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/findings`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -1937,7 +1938,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/allegations`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2128,7 +2129,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}/evidence-batch`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence-batch`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2242,7 +2243,7 @@ export default function InvestigationDetailPage() {
                             </div>
                             {file.url && (
                               <a
-                                href={`http://localhost:4000${file.url}`}
+                                href={`${API_ORIGIN}${file.url}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-blue-600 hover:text-blue-800 text-sm font-medium"
@@ -2870,7 +2871,7 @@ export default function InvestigationDetailPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         
-        const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
           method: 'PATCH',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2915,7 +2916,7 @@ export default function InvestigationDetailPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         
-        const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${investigation.complaintId}`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}`, {
           method: 'PATCH',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -3411,7 +3412,7 @@ export default function InvestigationDetailPage() {
                         if (!investigation) return;
                         try {
                           const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-                          const response = await fetch(`http://localhost:4000/api/ethics/investigations/${investigation.id}`, {
+                          const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
                             method: 'PATCH',
                             headers: {
                               'Authorization': `Bearer ${token}`,
@@ -3597,7 +3598,7 @@ export default function InvestigationDetailPage() {
                                         </div>
                                         {file.url && (
                                           <a
-                                            href={`http://localhost:4000${file.url}`}
+                                            href={`${API_ORIGIN}${file.url}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-blue-600 hover:text-blue-800 text-sm font-medium"
