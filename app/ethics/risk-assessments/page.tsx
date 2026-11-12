@@ -10,6 +10,7 @@ import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface RiskAssessment {
   id: string;
@@ -40,7 +41,7 @@ export default function RiskAssessmentsPage() {
       try {
         const token = readToken();
         // TODO: Create backend endpoint for risk assessments
-        // const response = await fetch('http://localhost:4000/api/ethics/risk-assessments', {
+        // const response = await fetch('${API_ORIGIN}/api/ethics/risk-assessments', {
         //   headers: {
         //     'Authorization': `Bearer ${token}`,
         //   },
