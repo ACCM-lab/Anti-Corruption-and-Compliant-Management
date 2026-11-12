@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/app/components/ui/checkbox";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { getCurrentUserName, getCurrentUserPhone, getCurrentUserEmail, getCurrentUserId, getCurrentUserPosition, readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function NewFeedbackComplaintPage() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function NewFeedbackComplaintPage() {
     const fetchDepartments = async () => {
       try {
         const token = readToken();
-        const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+        const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
         const base = apiBase.replace(/\/$/, "");
         
         const response = await fetch(`${base}/api/departments`, {
@@ -78,7 +79,7 @@ export default function NewFeedbackComplaintPage() {
       }
       try {
         const token = readToken();
-        const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+        const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
         const base = apiBase.replace(/\/$/, "");
         
         const response = await fetch(`${base}/api/users?department=${encodeURIComponent(formData.department)}`, {
@@ -182,7 +183,7 @@ export default function NewFeedbackComplaintPage() {
         throw new Error("No authentication token");
       }
 
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
       const base = apiBase.replace(/\/$/, "");
 
       const submitData = {
