@@ -24,8 +24,10 @@ async function bootstrap() {
 
   // Enable CORS for frontend
   const corsOrigins = (process.env.CORS_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)
+  const frontendUrl = "https://anti-corruption-and-compliant-management-sys-productio-d10a54d0.up.railway.app"
+  const allowedOrigins = corsOrigins.length ? corsOrigins : [frontendUrl, "http://localhost:3000"]
   app.enableCors({
-    origin: corsOrigins.length ? corsOrigins : true,
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
