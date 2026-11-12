@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
 import { ArrowLeft, FileText, Calendar, CheckCircle, User } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface ApprovedInvestigation {
   id: string;
@@ -60,7 +61,7 @@ export default function ApprovedComplaintsPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
