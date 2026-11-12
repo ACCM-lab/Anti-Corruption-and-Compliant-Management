@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/app/components/ui/badge";
 import { readToken, getCurrentUserRoles, getCurrentUserId } from "@/app/lib/auth";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Investigation {
   id: string;
@@ -79,7 +80,7 @@ export default function InvestigationsPage() {
         }
 
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch('http://localhost:4000/api/secret-code/status', {
+        const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -112,7 +113,7 @@ export default function InvestigationsPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
-        const response = await fetch('http://localhost:4000/api/ethics/investigations?bypassUserFilter=true', { headers });
+        const response = await fetch('${API_ORIGIN}/api/ethics/investigations?bypassUserFilter=true', { headers });
         if (!response.ok) {
           throw new Error('Failed to fetch investigations');
         }
