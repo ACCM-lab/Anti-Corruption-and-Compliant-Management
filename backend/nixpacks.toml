@@ -2,7 +2,7 @@
 cmds = ["npm install --legacy-peer-deps", "npm run build", "ls -la dist"]
 
 [phases.start]
-cmd = "npx prisma migrate deploy && node dist/main.js"
+cmd = "npx prisma migrate deploy && npm run seed:users && node dist/main.js"
 
 [variables]
 NODE_ENV = "production"
