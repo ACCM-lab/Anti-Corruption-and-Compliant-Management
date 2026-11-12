@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Car, Clock, CheckCircle, AlertTriangle, Wrench } from "lucide-react"
 import { getCurrentUserRoles } from "@/app/lib/auth"
 import { DashboardLayout } from "@/app/components/dashboard-layout"
+import { API_ORIGIN } from "@/app/lib/api"
 
 interface ReturnedVehicle {
   id: string
@@ -288,7 +289,7 @@ export default function VehicleInspectorDashboard() {
     try {
       setLoadingReturns(true)
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '')
+      const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '${API_ORIGIN}').replace(/\/$/, '')
 
       const res = await fetch(`${API_BASE}/api/assets/returns?category=VEH`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -389,7 +390,7 @@ export default function VehicleInspectorDashboard() {
     setSubmittingInspection(true)
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '')
+      const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '${API_ORIGIN}').replace(/\/$/, '')
 
       // Vehicle inspector approves/rejects, status becomes INSPECTED for asset officer to review
       const res = await fetch(`${API_BASE}/api/assets/returns/${selectedVehicle.id}`, {
