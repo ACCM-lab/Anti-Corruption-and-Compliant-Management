@@ -7,6 +7,7 @@ import { Search, RefreshCw, AlertCircle } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Badge } from "@/app/components/ui/badge";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface UserSecretCodeStatus {
   id: string;
@@ -55,7 +56,7 @@ export default function SecretCodeManagementPage() {
     setLoading(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
-      const response = await fetch("http://localhost:4000/api/secret-code/users", {
+      const response = await fetch("${API_ORIGIN}/api/secret-code/users", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -89,7 +90,7 @@ export default function SecretCodeManagementPage() {
       
       // Handle single user reset
       if (!Array.isArray(resetDialog)) {
-        const response = await fetch(`http://localhost:4000/api/secret-code/reset/${resetDialog.userId}`, {
+        const response = await fetch(`${API_ORIGIN}/api/secret-code/reset/${resetDialog.userId}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -104,7 +105,7 @@ export default function SecretCodeManagementPage() {
       } else {
         // Handle batch reset
         const promises = resetDialog.map(user =>
-          fetch(`http://localhost:4000/api/secret-code/reset/${user.userId}`, {
+          fetch(`${API_ORIGIN}/api/secret-code/reset/${user.userId}`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
