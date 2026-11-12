@@ -23,13 +23,14 @@ async function bootstrap() {
   app.use(cookieParser())
 
   // Enable CORS for frontend
-  const frontendUrl = process.env.FRONTEND_URL || 'https://anti-corruption-and-compliant-management-sys-productio-d10a54d0.up.railway.app';
   app.enableCors({
-    origin: [frontendUrl, 'http://localhost:3000', 'http://localhost:3001'],
+    origin: true,
     credentials: true,
     methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     exposedHeaders: ["Content-Type", "Authorization"],
+    preflightContinue: false,
+    optionsSuccessStatus: 204,
   })
 
   // API prefix
