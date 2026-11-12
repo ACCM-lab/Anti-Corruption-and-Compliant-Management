@@ -9,6 +9,7 @@ import { Button } from "@/app/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { Badge } from "@/app/components/ui/badge";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -38,7 +39,7 @@ export default function MyComplaintsPage() {
   const fetchMyComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/ethics/complaints/my', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/complaints/my', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
