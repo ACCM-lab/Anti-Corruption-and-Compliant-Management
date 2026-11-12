@@ -30,6 +30,7 @@ import {
   BarChart3
 } from "lucide-react";
 import { useLocalization } from "@/app/hooks/use-localization";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function VerticalNavigation() {
   const router = useRouter();
@@ -103,7 +104,7 @@ export default function VerticalNavigation() {
         const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
         // Fetch complaints count
-        const complaintsRes = await fetch("http://localhost:4000/api/ethics/anticorruption/reports", { headers });
+        const complaintsRes = await fetch("${API_ORIGIN}/api/ethics/anticorruption/reports", { headers });
         if (complaintsRes.ok) {
           const complaintsData = await complaintsRes.json();
           const reports = Array.isArray(complaintsData) ? complaintsData : (complaintsData.reports || []);
@@ -111,7 +112,7 @@ export default function VerticalNavigation() {
         }
 
         // Fetch investigations count
-        const investigationsRes = await fetch("http://localhost:4000/api/ethics/investigations", { headers });
+        const investigationsRes = await fetch("${API_ORIGIN}/api/ethics/investigations", { headers });
         if (investigationsRes.ok) {
           const investigationsData = await investigationsRes.json();
           setInvestigationsCount(Array.isArray(investigationsData) ? investigationsData.length : 0);
