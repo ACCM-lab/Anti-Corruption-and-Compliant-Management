@@ -12,6 +12,7 @@ import { Checkbox } from "@/app/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { Send, CheckCircle, Paperclip } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function GuestAntiCorruptionPage() {
   const router = useRouter();
@@ -89,10 +90,10 @@ export default function GuestAntiCorruptionPage() {
       }
 
       console.log('=== Submitting to Backend ===');
-      console.log('URL:', "http://localhost:4000/api/ethics/anticorruption/reports/public");
+      console.log('URL:', `${API_ORIGIN}/api/ethics/anticorruption/reports/public`);
       console.log('Has attachment:', !!attachment);
 
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/public", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/public`, {
         method: "POST",
         body: formData,
       });

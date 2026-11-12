@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 function GuestComplaintPageInner() {
   const router = useRouter();
@@ -27,7 +28,7 @@ function GuestComplaintPageInner() {
     setComplaintLoading(true);
     setComplaintMsg("");
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/public", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/public`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
