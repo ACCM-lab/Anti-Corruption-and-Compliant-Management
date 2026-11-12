@@ -5,6 +5,7 @@ import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter } from "next/navigation";
 import { Shield, MessageSquare, CheckCircle, FileText } from "lucide-react";
 import { useOptimizedFetch } from "@/app/hooks/use-optimized-fetch";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function CommissionerDashboardPage() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function CommissionerDashboardPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   // Fetch approved complaints count
   const { data: approvedComplaintsCount = 0, isDelayedLoading: loadingComplaints } = useOptimizedFetch(
