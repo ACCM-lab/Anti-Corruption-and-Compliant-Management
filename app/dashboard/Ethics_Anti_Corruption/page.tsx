@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { ClipboardList, Ticket, FileText, Truck, AlertTriangle, Shield, BookOpen, TrendingUp, Users, CheckCircle, Clock, UserCheck, Inbox } from "lucide-react";
-import { apiGet } from "@/app/lib/api";
+import { apiGet, API_ORIGIN } from "@/app/lib/api";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 
 // Helper function to check secret code before navigation
@@ -28,7 +28,7 @@ const checkSecretCodeAndNavigate = async (targetUrl: string, router: any) => {
   console.log('Not verified, checking secret code status...');
   try {
     const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-    const response = await fetch('http://localhost:4000/api/secret-code/status', {
+    const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
       headers: {
         'Authorization': `Bearer ${token}`,
       },
@@ -113,7 +113,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
