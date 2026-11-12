@@ -15,6 +15,7 @@ import { Label } from "@/app/components/ui/label";
 import { Textarea } from "@/app/components/ui/textarea";
 import { Checkbox } from "@/app/components/ui/checkbox";
 import { getCurrentUserName, getCurrentUserPhone, getCurrentUserEmail, getCurrentUserPosition, readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Report {
   id: string;
@@ -98,7 +99,7 @@ export default function AntiCorruptionsPage() {
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/users', {
+      const response = await fetch('${API_ORIGIN}/api/users', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -131,7 +132,7 @@ export default function AntiCorruptionsPage() {
   const fetchReports = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -154,7 +155,7 @@ export default function AntiCorruptionsPage() {
     const token = readToken();
     if (!token) return;
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
     const base = apiBase.replace(/\/$/, "");
 
     fetch(`${base}/api/departments`, {
@@ -175,7 +176,7 @@ export default function AntiCorruptionsPage() {
   const fetchInvestigators = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/users/investigators', {
+      const response = await fetch('${API_ORIGIN}/api/users/investigators', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -201,7 +202,7 @@ export default function AntiCorruptionsPage() {
     setAssigning(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports/assign-investigator', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports/assign-investigator', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -265,7 +266,7 @@ export default function AntiCorruptionsPage() {
 
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
