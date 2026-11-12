@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getCurrentUserRoles } from "@/app/lib/auth";
 import { Ticket, FileText } from "lucide-react";
-import { apiGet } from "@/app/lib/api";
+import { apiGet, API_ORIGIN } from "@/app/lib/api";
 
 interface GenderDisabilityStats {
   totalUsers: number;
@@ -148,9 +148,9 @@ export default function WomenSocialInclusionDeptHeadDashboardPage() {
         };
 
         const [statsResponse, disabledUsersResponse, reportsResponse] = await Promise.all([
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/api/users/stats/gender-disability`, { headers }),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/api/users/disabled`, { headers }),
-          fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/api/submissions/women-social-inclusion`, { headers })
+          fetch(`${process.env.NEXT_PUBLIC_API_URL || '${API_ORIGIN}'}/api/users/stats/gender-disability`, { headers }),
+          fetch(`${process.env.NEXT_PUBLIC_API_URL || '${API_ORIGIN}'}/api/users/disabled`, { headers }),
+          fetch(`${process.env.NEXT_PUBLIC_API_URL || '${API_ORIGIN}'}/api/submissions/women-social-inclusion`, { headers })
         ]);
 
         if (!statsResponse.ok) {
