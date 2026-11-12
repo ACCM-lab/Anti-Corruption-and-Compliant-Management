@@ -24,6 +24,7 @@ import { DepartmentForm } from "@/app/components/department-form"
 import { UserDetails } from "./user-details"
 import { usersApi } from "@/app/lib/users-api"
 import type { UserSummary, UserRole } from "@/app/lib/users-api"
+import { API_ORIGIN } from "@/app/lib/api"
 
 type UserRow = UserSummary & { modulePermissions?: Record<string, string[]> }
 
@@ -441,7 +442,7 @@ export function UserManagement() {
 const handleDeleteUser = async (userId: string) => {
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/users/${userId}`,
+      `${process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"}/api/users/${userId}`,
       {
         method: 'DELETE',
         headers: {
