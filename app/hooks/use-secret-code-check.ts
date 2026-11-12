@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export function useSecretCodeCheck(currentPath: string) {
   const router = useRouter();
@@ -38,7 +39,7 @@ export function useSecretCodeCheck(currentPath: string) {
         isCheckingRef.current = true;
 
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/secret-code/status', {
+        const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
