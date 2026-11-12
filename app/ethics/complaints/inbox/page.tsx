@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { Badge } from "@/app/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -49,8 +50,8 @@ export default function DepartmentInboxPage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       const url = statusFilter === "all" 
-        ? 'http://localhost:4000/api/ethics/department/complaints/inbox'
-        : `http://localhost:4000/api/ethics/department/complaints/inbox?status=${statusFilter}`;
+        ? '${API_ORIGIN}/api/ethics/department/complaints/inbox'
+        : `${API_ORIGIN}/api/ethics/department/complaints/inbox?status=${statusFilter}`;
       
       const response = await fetch(url, {
         headers: {
