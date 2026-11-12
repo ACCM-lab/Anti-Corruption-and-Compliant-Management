@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Search } from "lucide-react";
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function MyComplaintsPage() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function MyComplaintsPage() {
     setComplaints([]);
 
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

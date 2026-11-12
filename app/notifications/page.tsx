@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Bell, Check, X, ArrowLeft, Trash2 } from "lucide-react"
+import { API_ORIGIN } from "@/app/lib/api"
 
 interface Notification {
   id: string
@@ -34,7 +35,7 @@ export default function NotificationsPage() {
       setLoading(true)
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching notifications with token:', token ? 'present' : 'missing')
-      const res = await fetch(`http://localhost:4000/api/notifications?page=${page}&limit=20`, {
+      const res = await fetch(`${API_ORIGIN}/api/notifications?page=${page}&limit=20`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
       
@@ -59,7 +60,7 @@ export default function NotificationsPage() {
   async function markAsRead(notificationId: string) {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`http://localhost:4000/api/notifications/${notificationId}/read`, {
+      await fetch(`${API_ORIGIN}/api/notifications/${notificationId}/read`, {
         method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
@@ -75,7 +76,7 @@ export default function NotificationsPage() {
   async function markAllAsRead() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch('http://localhost:4000/api/notifications/read-all', {
+      await fetch(`${API_ORIGIN}/api/notifications/read-all`, {
         method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })

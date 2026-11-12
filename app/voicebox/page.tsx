@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { decodeJwt } from "@/app/lib/auth";
 import { useLocalization } from "@/app/hooks/use-localization";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Item {
   id: string;
@@ -104,7 +105,7 @@ export default function VoiceboxDashboardPage() {
       const headers: Record<string,string> = { 'Content-Type': 'application/json' };
       if (token) headers['authorization'] = `Bearer ${token}`;
 
-      const apiBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/$/, '');
+      const apiBase = API_ORIGIN.replace(/\/$/, '');
 
       // Oversight roles (admins, directors, department heads, commissioners)
       // should be able to view all submissions, not just their own.

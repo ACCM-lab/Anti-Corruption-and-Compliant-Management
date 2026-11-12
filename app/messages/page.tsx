@@ -7,8 +7,9 @@ import { AuthGuard } from "@/app/components/auth-guard";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
+import { API_ORIGIN } from "@/app/lib/api";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000';
+const BACKEND_URL = API_ORIGIN;
 
 type User = { id: string; name: string; email?: string; role?: string; department?: string };
 type Message = { id: string; from: string; fromName?: string; to: string; toName?: string; text: string; attachments?: string[]; createdAt: string; readBy?: string[] };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 // Utility to decode JWT payload
 function decodeJwt(token: string) {
@@ -54,8 +55,7 @@ export default function SuggestionsPage() {
   }, []);
 
   // ✅ Backend API base
-  const API_BASE =
-    (process.env.NEXT_PUBLIC_API_BASE as string) || "http://localhost:4000";
+  const API_BASE = API_ORIGIN;
 
   // ✅ Roles from JWT -> determine department head capability
   const roles: string[] = useMemo(() => {

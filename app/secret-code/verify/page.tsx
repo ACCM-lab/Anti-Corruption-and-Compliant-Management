@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function VerifySecretCodePage() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function VerifySecretCodePage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
       
-      const res = await fetch("http://localhost:4000/api/secret-code/verify", {
+      const res = await fetch(`${API_ORIGIN}/api/secret-code/verify`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

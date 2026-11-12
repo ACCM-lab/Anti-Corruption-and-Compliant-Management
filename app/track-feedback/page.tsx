@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { Badge } from "@/app/components/ui/badge";
 import { MessageSquare, Search, Send, ArrowLeft, Clock, User, FileText, Shield, CheckCircle, AlertTriangle, Calendar, ThumbsUp, FileEdit, Gavel, Download, Printer, ClipboardList, Building2, Bell } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export const dynamic = 'force-dynamic';
 
@@ -112,7 +113,7 @@ function TrackFeedbackContent() {
     setCommissionerDecision(null);
 
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -169,7 +170,7 @@ function TrackFeedbackContent() {
 
   const loadMessages = async (feedbackId: string) => {
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track/messages", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trackingId: trackingId.trim() }),
@@ -189,7 +190,7 @@ function TrackFeedbackContent() {
 
     setSendingMessage(true);
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track/messages/send", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track/messages/send`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -220,7 +221,7 @@ function TrackFeedbackContent() {
     }
 
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track/accept-response", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track/accept-response`, {
         method: 'POST',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trackingId: trackingId.trim() }),
@@ -244,7 +245,7 @@ function TrackFeedbackContent() {
 
     setSubmittingPetition(true);
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track/petition", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track/petition`, {
         method: 'POST',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -277,7 +278,7 @@ function TrackFeedbackContent() {
   const fetchComplaint = async () => {
     if (!trackingId) return;
     try {
-      const res = await fetch("http://localhost:4000/api/feedback/complaints/track", {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trackingId: trackingId.trim() }),

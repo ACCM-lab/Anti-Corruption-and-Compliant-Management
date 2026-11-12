@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function CreateSecretCodePage() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export default function CreateSecretCodePage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
       
-      const res = await fetch("http://localhost:4000/api/secret-code/create", {
+      const res = await fetch(`${API_ORIGIN}/api/secret-code/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

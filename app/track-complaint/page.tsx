@@ -3,6 +3,7 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export const dynamic = 'force-dynamic';
 
@@ -42,7 +43,7 @@ function TrackComplaintContent() {
     setMessages([]);
 
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -76,7 +77,7 @@ function TrackComplaintContent() {
     setMessages([]);
 
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/track`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -104,7 +105,7 @@ function TrackComplaintContent() {
 
   const loadMessages = async (complaintId: string) => {
     try {
-      const res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track/messages", {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/track/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ trackingId: trackingId.trim() }),
@@ -120,7 +121,7 @@ function TrackComplaintContent() {
 
   const loadCommissionerDecision = async (petitionId: string) => {
     try {
-      const res = await fetch(`http://localhost:4000/api/feedback/petitions/${petitionId}/commissioner-decision`, {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${petitionId}/commissioner-decision`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
       });
@@ -144,7 +145,7 @@ function TrackComplaintContent() {
     setSendingMessage(true);
     try {
       // Try ethics endpoint first (for anti-corruption reports)
-      let res = await fetch("http://localhost:4000/api/ethics/anticorruption/reports/track/messages/send", {
+      let res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/track/messages/send`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -158,7 +159,7 @@ function TrackComplaintContent() {
         const errorText = await res.text();
         console.error('Ethics endpoint failed:', errorText);
         
-        res = await fetch("http://localhost:4000/api/feedback/complaints/track/messages/send", {
+        res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track/messages/send`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
