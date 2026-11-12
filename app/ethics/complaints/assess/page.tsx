@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { DashboardLayout } from '@/app/components/dashboard-layout'
 import { AuthGuard } from '@/app/components/auth-guard'
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string
@@ -48,7 +49,7 @@ export default function ComplaintAssessmentPage() {
   const fetchRegisteredComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || ""
-      const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports?status=Registered', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports?status=Registered', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -74,7 +75,7 @@ export default function ComplaintAssessmentPage() {
     setAssessing(true)
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || ""
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${selectedComplaint.id}/assess`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assess`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
