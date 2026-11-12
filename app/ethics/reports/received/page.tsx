@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Badge } from "@/app/components/ui/badge";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Investigation {
   id: string;
@@ -42,7 +43,7 @@ export default function ReceivedReportsPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
-        const response = await fetch('http://localhost:4000/api/ethics/investigations?status=Report Submitted&bypassUserFilter=true', { headers });
+        const response = await fetch('${API_ORIGIN}/api/ethics/investigations?status=Report Submitted&bypassUserFilter=true', { headers });
         if (!response.ok) {
           throw new Error('Failed to fetch investigations');
         }
