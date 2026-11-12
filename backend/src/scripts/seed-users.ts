@@ -66,7 +66,7 @@ async function main() {
       role: UserRole.ADMIN,
       userType: UserType.INTERNAL,
       departmentId: null,
-      password: "admin@1234",
+      password: "admin1234",
       employeeId: "EMP-001",
     },
   ]
