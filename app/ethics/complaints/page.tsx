@@ -11,6 +11,7 @@ import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { Badge } from "@/app/components/ui/badge";
 import { readToken, getCurrentUserRoles } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -106,7 +107,7 @@ export default function ComplaintsPage() {
         }
 
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/secret-code/status', {
+        const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -139,7 +140,7 @@ export default function ComplaintsPage() {
       setLoading(true);
       try {
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/ethics/anticorruption/reports', {
+        const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -176,7 +177,7 @@ export default function ComplaintsPage() {
   const fetchEthicsOfficers = async () => {
     try {
       const token = readToken();
-      const response = await fetch('http://localhost:4000/api/users?role=Ethics_Officer', {
+      const response = await fetch('${API_ORIGIN}/api/users?role=Ethics_Officer', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -207,7 +208,7 @@ export default function ComplaintsPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`http://localhost:4000/api/ethics/anticorruption/reports/${selectedComplaint.id}/assign-investigator`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assign-investigator`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -222,7 +223,7 @@ export default function ComplaintsPage() {
 
       setShowAssignModal(false);
       // Refresh complaints list
-      const complaintsResponse = await fetch('http://localhost:4000/api/ethics/anticorruption/reports', {
+      const complaintsResponse = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
