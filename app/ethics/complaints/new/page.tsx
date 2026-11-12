@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/app/components/ui/checkbox";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { getCurrentUserName, getCurrentUserPhone, getCurrentUserEmail, getCurrentUserId, getCurrentUserPosition, readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function NewComplaintPage() {
   const router = useRouter();
@@ -96,7 +97,7 @@ export default function NewComplaintPage() {
         const userId = getCurrentUserId();
         if (userId) {
           console.log('Fetching user data from backend for user ID:', userId);
-          const response = await fetch(`http://localhost:4000/api/users/${userId}`, {
+          const response = await fetch(`${API_ORIGIN}/api/users/${userId}`, {
             headers: {
               'Authorization': `Bearer ${token}`,
             },
@@ -128,7 +129,7 @@ export default function NewComplaintPage() {
     const fetchDepartments = async () => {
       try {
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/departments', {
+        const response = await fetch('${API_ORIGIN}/api/departments', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -156,7 +157,7 @@ export default function NewComplaintPage() {
     const fetchUsers = async () => {
       try {
         const token = readToken();
-        const response = await fetch('http://localhost:4000/api/users', {
+        const response = await fetch('${API_ORIGIN}/api/users', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -264,7 +265,7 @@ export default function NewComplaintPage() {
       // Submit to backend API
       const token = readToken();
       console.log('Submitting complaint with data:', formData);
-      const response = await fetch('http://localhost:4000/api/ethics/complaints', {
+      const response = await fetch('${API_ORIGIN}/api/ethics/complaints', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -387,7 +388,7 @@ export default function NewComplaintPage() {
                         
                         // Try to fetch user data from backend
                         try {
-                          const response = await fetch('http://localhost:4000/api/auth/me', {
+                          const response = await fetch('${API_ORIGIN}/api/auth/me', {
                             headers: {
                               'Authorization': `Bearer ${token}`,
                             },
