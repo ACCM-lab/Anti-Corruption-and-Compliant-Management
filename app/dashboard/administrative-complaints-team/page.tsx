@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getCurrentUserRoles } from "@/app/lib/auth";
 import { FileText } from "lucide-react";
+import { API_ORIGIN } from "@/app/lib/api";
 
 export default function AdministrativeComplaintsTeamDashboardPage() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function AdministrativeComplaintsTeamDashboardPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
 
   useEffect(() => {
     const roles = getCurrentUserRoles();
