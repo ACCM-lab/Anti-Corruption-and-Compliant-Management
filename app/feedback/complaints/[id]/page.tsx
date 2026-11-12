@@ -13,6 +13,7 @@ import { Textarea } from "@/app/components/ui/textarea";
 import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { getCurrentUserRoles } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Complaint {
   id: string;
@@ -204,7 +205,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
       // Use the new feedback officers endpoint
-      const response = await fetch('http://localhost:4000/api/feedback/officers', {
+      const response = await fetch('${API_ORIGIN}/api/feedback/officers', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -228,7 +229,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
       // Request without pagination to get all departments
-      const response = await fetch('http://localhost:4000/api/departments?limit=1000', {
+      const response = await fetch('${API_ORIGIN}/api/departments?limit=1000', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -263,7 +264,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
-      const response = await fetch('http://localhost:4000/api/users', {
+      const response = await fetch('${API_ORIGIN}/api/users', {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -290,7 +291,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
   const fetchComplaint = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -315,7 +316,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSendingMessage(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/messages`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -350,7 +351,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setAssigning(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/investigation`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/investigation`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -389,7 +390,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setReturning(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/return`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/return`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -437,8 +438,8 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       
       // Use different endpoint for administrative complaints
       const endpoint = isAdminComplaint 
-        ? `http://localhost:4000/api/feedback/complaints/${params.id}/assign-administrative-team`
-        : `http://localhost:4000/api/feedback/complaints/${params.id}/assign-department`;
+        ? `${API_ORIGIN}/api/feedback/complaints/${params.id}/assign-administrative-team`
+        : `${API_ORIGIN}/api/feedback/complaints/${params.id}/assign-department`;
       
       const body = isAdminComplaint
         ? JSON.stringify({ assignedUserId: selectedTeamMember, instructions: departmentInstructions })
@@ -480,7 +481,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingResponse(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/departmental-response`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/departmental-response`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -516,7 +517,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
   const handleSendToComplainant = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -548,7 +549,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingPetition(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/petition`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/petition`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -587,7 +588,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setAssigningPetition(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/petitions/assign`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/petitions/assign`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -633,7 +634,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingReport(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/petitions/${complaint.petitions[0].id}/investigation-report`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/petitions/${complaint.petitions[0].id}/investigation-report`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -679,7 +680,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingAdminReport(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/administrative-investigation-report`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/administrative-investigation-report`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -723,7 +724,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingCommissionerDecision(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/commissioner-review-administrative`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/commissioner-review-administrative`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -760,7 +761,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingFinalResponse(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/send-administrative-response`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/send-administrative-response`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -794,7 +795,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
 
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/close-administrative`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/close-administrative`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -821,7 +822,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
 
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/accept-response`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/accept-response`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -857,7 +858,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSubmittingFinalDecision(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/final-decision`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/final-decision`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -1077,7 +1078,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     {isFeedbackManager && (complaint.category === 'Administrative Complaints' || complaint.category === 'አስተዳደራዊ ጥቆማ' || complaint.category === 'አስተዳደራዊ ቅሬታ') && complaint.status === 'Under_Manager_Review' && (
                       <Button onClick={() => {
                         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-                        fetch(`http://localhost:4000/api/feedback/complaints/${params.id}/forward-investigation-team`, {
+                        fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/forward-investigation-team`, {
                           method: 'POST',
                           headers: { 'Authorization': `Bearer ${token}` },
                         }).then(() => fetchComplaint());
