@@ -12,6 +12,7 @@ import { Badge } from "@/app/components/ui/badge";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { readToken, getCurrentUserRoles, getCurrentUserId } from "@/app/lib/auth";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/tabs";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Petition {
   id: string;
@@ -102,7 +103,7 @@ export default function FeedbackInvestigationsPage() {
         }
 
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch('http://localhost:4000/api/secret-code/status', {
+        const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -137,7 +138,7 @@ export default function FeedbackInvestigationsPage() {
         const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
         
         // Fetch petitions
-        const response = await fetch('http://localhost:4000/api/feedback/petitions/all', { headers });
+        const response = await fetch('${API_ORIGIN}/api/feedback/petitions/all', { headers });
         if (!response.ok) {
           throw new Error('Failed to fetch petitions');
         }
@@ -145,7 +146,7 @@ export default function FeedbackInvestigationsPage() {
         setPetitions(data);
 
         // Fetch complaints for overdue check
-        const complaintsRes = await fetch('http://localhost:4000/api/feedback/complaints', { headers });
+        const complaintsRes = await fetch('${API_ORIGIN}/api/feedback/complaints', { headers });
         if (!complaintsRes.ok) {
           throw new Error('Failed to fetch complaints');
         }
