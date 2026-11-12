@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+import { API_ORIGIN } from "@/app/lib/api"
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN
 
 function buildTargetUrl(pathSegments: string[], searchParams: URLSearchParams): string {
   const base = `${BACKEND_URL}/api/${pathSegments.join("/")}`
