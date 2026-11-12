@@ -8,6 +8,7 @@ import { useLocalization } from "@/app/hooks/use-localization"
 import { useIsMobile } from "@/app/hooks/use-mobile"
 import Link from "next/link"
 import { Inbox, Menu, X } from "lucide-react"
+import { API_ORIGIN } from "@/app/lib/api"
 
 // Paths that should not show header/sidebar
 const EXCLUDED_PATHS = ['/guest-complaint', '/guest-feedback', '/guest-anticorruption', '/track-complaint', '/track-feedback', '/login', '/register', '/forgot-password']
@@ -225,7 +226,7 @@ export default function AppHeader() {
 
     try {
       // Fetch workflow notifications (includes commissioner decision notifications with type and relatedId)
-      const workflowRes = await fetch('http://localhost:4000/api/workflow/user-notifications', {
+      const workflowRes = await fetch('${API_ORIGIN}/api/workflow/user-notifications', {
         headers: {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -301,7 +302,7 @@ export default function AppHeader() {
         const token = typeof window !== "undefined" ? (localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token")) : null
         if (!token) return
         
-        const response = await fetch('http://localhost:4000/api/messages/unread-count', {
+        const response = await fetch('${API_ORIGIN}/api/messages/unread-count', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -378,7 +379,7 @@ export default function AppHeader() {
 
         const userId = (payload as any)?.id || (payload as any)?.userId || (payload as any)?.sub
         if (userId) {
-          const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
+          const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"
           const base = apiBase.replace(/\/$/, "")
           fetch(`${base}/api/users/${userId}`, {
             headers: {
@@ -490,7 +491,7 @@ export default function AppHeader() {
       if (notificationId.startsWith('user_') || notificationId.startsWith('hr_')) {
         // Unified workflow delete for user/hr notifications
         const rawId = notificationId.replace(/^(user_|hr_)/, '')
-        res = await fetch(`http://localhost:4000/api/workflow/notifications/${rawId}`, {
+        res = await fetch(`${API_ORIGIN}/api/workflow/notifications/${rawId}`, {
           method: 'DELETE',
           credentials: 'include',
           headers: {
@@ -508,7 +509,7 @@ export default function AppHeader() {
         return
       } else {
         // Default to general notifications delete
-        res = await fetch(`http://localhost:4000/api/notifications/${notificationId}`, {
+        res = await fetch(`${API_ORIGIN}/api/notifications/${notificationId}`, {
           method: 'DELETE',
           credentials: 'include',
           headers: {
@@ -548,7 +549,7 @@ export default function AppHeader() {
         : null
 
     try {
-      const res = await fetch(`http://localhost:4000/api/notifications/${notificationId}/read`, {
+      const res = await fetch(`${API_ORIGIN}/api/notifications/${notificationId}/read`, {
         method: 'PATCH',
         credentials: 'include',
         headers: {
@@ -731,7 +732,7 @@ export default function AppHeader() {
 
     try {
       // Mark all notifications as read using general endpoint
-      const res = await fetch(`http://localhost:4000/api/notifications/read-all`, {
+      const res = await fetch(`${API_ORIGIN}/api/notifications/read-all`, {
         method: 'PATCH',
         credentials: 'include',
         headers: {
