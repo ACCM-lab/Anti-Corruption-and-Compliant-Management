@@ -10,6 +10,7 @@ import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { useSecretCodeCheck } from "@/app/hooks/use-secret-code-check";
 import { readToken } from "@/app/lib/auth";
+import { API_ORIGIN } from "@/app/lib/api";
 
 interface Report {
   id: string;
@@ -37,7 +38,7 @@ export default function ReportsPage() {
       try {
         const token = readToken();
         // TODO: Create backend endpoint for reports
-        // const response = await fetch('http://localhost:4000/api/ethics/reports', {
+        // const response = await fetch('${API_ORIGIN}/api/ethics/reports', {
         //   headers: {
         //     'Authorization': `Bearer ${token}`,
         //   },
