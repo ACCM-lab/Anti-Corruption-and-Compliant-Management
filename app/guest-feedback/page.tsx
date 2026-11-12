@@ -269,7 +269,7 @@ export default function GuestFeedbackPage() {
                       </SelectTrigger>
                       <SelectContent>
                         {departments.length === 0 ? (
-                          <SelectItem value="" disabled>
+                          <SelectItem value="none" disabled>
                             No departments available
                           </SelectItem>
                         ) : (
