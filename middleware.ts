@@ -56,14 +56,14 @@ export function middleware(req: NextRequest) {
     return response
   }
 
-  // Check HttpOnly auth cookie set by backend
-  const token = req.cookies.get('access_token')?.value
-  if (!token) {
-    const loginUrl = new URL('/login', req.url)
-    // Preserve original destination
-    loginUrl.searchParams.set('next', pathname)
-    return NextResponse.redirect(loginUrl)
-  }
+  // Skip authentication check for now - using localStorage for auth
+  // const token = req.cookies.get('access_token')?.value
+  // if (!token) {
+  //   const loginUrl = new URL('/login', req.url)
+  //   // Preserve original destination
+  //   loginUrl.searchParams.set('next', pathname)
+  //   return NextResponse.redirect(loginUrl)
+  // }
 
   return NextResponse.next()
 }
