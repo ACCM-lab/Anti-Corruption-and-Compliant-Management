@@ -129,38 +129,7 @@ function LoginPageInner() {
       // Store the intended dashboard URL for redirect after secret code
       sessionStorage.setItem("secretCodeRedirectUrl", target);
 
-      // Check secret code status before redirecting to dashboard
-      console.log("Checking secret code status...");
-      try {
-        const statusRes = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-          },
-        });
-        console.log("Secret code status response:", statusRes.status);
-
-        if (statusRes.ok) {
-          const statusData = await statusRes.json();
-          const status = statusData.status;
-          console.log("Secret code status:", status);
-
-          if (status === "NOT_CREATED" || status === "RESET_REQUIRED") {
-            console.log("Redirecting to create secret code");
-            router.push("/secret-code/create-secret-code");
-            return;
-          } else if (status === "VERIFICATION_REQUIRED") {
-            console.log("Redirecting to verify secret code");
-            router.push("/secret-code/verify");
-            return;
-          }
-        } else {
-          console.error("Secret code status check failed:", statusRes.status, statusRes.statusText);
-        }
-      } catch (err) {
-        console.error("Error checking secret code status:", err);
-      }
-
-      // Default falls back to end-user dashboard
+      // Skip secret code check for now - redirect directly to dashboard
       console.log("Redirecting to:", target);
       router.push(target);
     } catch (err: any) {
