@@ -108,8 +108,10 @@ export class EthicsController {
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Get report by ID' })
   @ApiResponse({ status: 200, description: 'Report details' })
-  async findReportById(@Param('id') id: string) {
-    return this.ethicsService.findComplaintById(id);
+  async findReportById(@Param('id') id: string, @Request() req) {
+    const userId = req.user?.userId || req.user?.id || req.user?.sub;
+    const userRoles = req.user?.roles || [];
+    return this.ethicsService.findComplaintById(id, userId, userRoles);
   }
 
   @Patch('reports/:id')

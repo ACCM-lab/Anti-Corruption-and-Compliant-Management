@@ -103,8 +103,10 @@ export class FeedbackController {
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Get feedback complaint by ID' })
   @ApiResponse({ status: 200, description: 'Feedback details' })
-  async findFeedbackById(@Param('id') id: string) {
-    return this.feedbackService.findFeedbackById(id);
+  async findFeedbackById(@Param('id') id: string, @Request() req) {
+    const userId = req.user?.userId || req.user?.id || req.user?.sub;
+    const userRoles = req.user?.roles || [];
+    return this.feedbackService.findFeedbackById(id, userId, userRoles);
   }
 
   @Patch('complaints/:id')

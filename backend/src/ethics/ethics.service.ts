@@ -1001,7 +1001,7 @@ export class EthicsService {
     return JSON.parse(JSON.stringify(result));
   }
 
-  async findComplaintById(id: string) {
+  async findComplaintById(id: string, userId?: string, userRoles?: string[]) {
     const complaint = await this.prisma.complaint.findUnique({
       where: { id },
       include: {
@@ -1028,6 +1028,9 @@ export class EthicsService {
             isDeleted: false,
           },
         },
+        messages: {
+          orderBy: { sentAt: 'asc' },
+        },
       },
     });
 
@@ -1035,7 +1038,32 @@ export class EthicsService {
       throw new NotFoundException('Complaint not found');
     }
 
-    return JSON.parse(JSON.stringify(complaint));
+    // Filter messages based on user role
+    // Complainants can only see COMPLAINANT_VISIBLE messages
+    // Internal users can only see INTERNAL_ONLY messages
+    const isInternalUser = userRoles && userRoles.some(role => 
+      role.includes('Ethics_Anti_Corruption') ||
+      role.includes('Ethics_Officer') ||
+      role.includes('Commissioner') ||
+      role.includes('admin')
+    );
+
+    const filteredMessages = complaint.messages.filter((msg: any) => {
+      if (isInternalUser) {
+        // Internal users see only INTERNAL_ONLY messages (from other internal users)
+        return msg.visibility === 'INTERNAL_ONLY';
+      } else {
+        // Complainants see only COMPLAINANT_VISIBLE messages
+        return msg.visibility === 'COMPLAINANT_VISIBLE';
+      }
+    });
+
+    const result = {
+      ...complaint,
+      messages: filteredMessages,
+    };
+
+    return JSON.parse(JSON.stringify(result));
   }
 
   async updateComplaint(id: string, updateData: any) {

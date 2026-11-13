@@ -521,8 +521,8 @@ export class FeedbackService {
     return { message: 'Complaint marked as viewed' };
   }
 
-  async findFeedbackById(id: string) {
-    return this.prisma.complaint.findUnique({
+  async findFeedbackById(id: string, userId?: string, userRoles?: string[]) {
+    const complaint = await this.prisma.complaint.findUnique({
       where: { id },
       include: {
         messages: {
@@ -532,6 +532,39 @@ export class FeedbackService {
         attachments: true,
       },
     });
+
+    if (!complaint) {
+      return null;
+    }
+
+    // Filter messages based on user role
+    // Complainants can only see COMPLAINANT_VISIBLE messages
+    // Internal users can only see INTERNAL_ONLY messages
+    const isInternalUser = userRoles && userRoles.some(role => 
+      role.includes('Feedback_Complaint_Manager') ||
+      role.includes('Feedback_Complaint_Officer') ||
+      role.includes('Commissioner') ||
+      role.includes('Administrative_Complaints_Team') ||
+      role.includes('Department_Head') ||
+      role.includes('admin')
+    );
+
+    // If it's the complainant viewing their own complaint (via tracking ID), show only COMPLAINANT_VISIBLE
+    // If it's an internal user, show only INTERNAL_ONLY messages
+    const filteredMessages = complaint.messages.filter((msg: any) => {
+      if (isInternalUser) {
+        // Internal users see only INTERNAL_ONLY messages (from other internal users)
+        return msg.visibility === 'INTERNAL_ONLY';
+      } else {
+        // Complainants see only COMPLAINANT_VISIBLE messages
+        return msg.visibility === 'COMPLAINANT_VISIBLE';
+      }
+    });
+
+    return {
+      ...complaint,
+      messages: filteredMessages,
+    };
   }
 
   async updateFeedback(id: string, updateData: any) {
@@ -548,8 +581,11 @@ export class FeedbackService {
     senderRole: string,
     senderType: string,
     messageType: string,
-    visibility: string,
+    visibility?: string,
   ) {
+    // If visibility is not provided, determine it based on sender type
+    const messageVisibility = visibility || (senderType === 'COMPLAINANT' ? 'INTERNAL_ONLY' : 'COMPLAINANT_VISIBLE');
+    
     return this.prisma.complaintMessage.create({
       data: {
         complaintId,
@@ -558,7 +594,7 @@ export class FeedbackService {
         senderRole,
         senderType,
         messageType,
-        visibility,
+        visibility: messageVisibility,
       },
     });
   }
