@@ -24,12 +24,7 @@ async function bootstrap() {
 
   // Enable CORS for frontend
   app.enableCors({
-    origin: [
-      'https://anti-corruption-and-compliant-management-sys-productio-f44e729e.up.railway.app',
-      'https://anti-corruption-and-compliant-management-sys-productio-d10a54d0.up.railway.app',
-      'http://localhost:3000',
-      'http://localhost:3001',
-    ],
+    origin: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
     credentials: true,
