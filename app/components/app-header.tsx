@@ -302,7 +302,7 @@ export default function AppHeader() {
         const token = typeof window !== "undefined" ? (localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token")) : null
         if (!token) return
         
-        const response = await fetch('${API_ORIGIN}/api/messages/unread-count', {
+        const response = await fetch(`${API_ORIGIN}/api/messages/unread-count`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
