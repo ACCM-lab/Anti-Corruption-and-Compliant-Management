@@ -1,59 +1,80 @@
-import { NestFactory } from "@nestjs/core"
-import { ValidationPipe } from "@nestjs/common"
-import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger"
-import { AppModule } from "./app.module"
-import { I18nValidationPipe, I18nValidationExceptionFilter, I18nService } from 'nestjs-i18n'
-import { Request, Response } from 'express'
-import cookieParser from 'cookie-parser'
-import helmet from 'helmet'
-import * as express from 'express'
-import { join } from 'path'
-import { I18nExceptionFilter } from './common/filters/i18n-exception.filter'
+import { NestFactory } from "@nestjs/core";
+import { ValidationPipe } from "@nestjs/common";
+import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
+import { AppModule } from "./app.module";
+import {
+  I18nValidationPipe,
+  I18nValidationExceptionFilter,
+  I18nService,
+} from "nestjs-i18n";
+import { Request, Response } from "express";
+import cookieParser from "cookie-parser";
+import helmet from "helmet";
+import * as express from "express";
+import { join } from "path";
+import { I18nExceptionFilter } from "./common/filters/i18n-exception.filter";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule);
 
-  // Add root route for GET /
-  app.getHttpAdapter().getInstance().get('/', (req: Request, res: Response) => {
-    res.json({ message: 'ECSC Helpdesk API is running', status: 'ok' })
-  })
-
-  // Security & cookies
-  app.use(helmet())
-  app.use(cookieParser())
-
-  // Enable CORS for frontend
+  // Allowed frontend origins
   const allowedOrigins = [
-    'http://localhost:3000',
-    'https://anti-corruption-and-compliant-management-sys-productio-f44e729e.up.railway.app',
+    "http://localhost:3000",
+    "https://anti-corruption-and-compliant-management-sys-productio-f44e729e.up.railway.app",
   ];
 
+  // Configure CORS before application middleware
   app.enableCors({
-    origin: allowedOrigins,
-    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.warn(`Blocked CORS origin: ${origin}`);
+        callback(null, false);
+      }
+    },
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Accept",
+    ],
     credentials: true,
-  })
+    optionsSuccessStatus: 204,
+  });
+
+  // Security and cookies
+  app.use(helmet());
+  app.use(cookieParser());
+
+  // Root health-check route
+  app.getHttpAdapter().get("/", (req: Request, res: Response) => {
+    res.json({
+      message: "ECSC Helpdesk API is running",
+      status: "ok",
+    });
+  });
 
   // API prefix
-  app.setGlobalPrefix("api")
+  app.setGlobalPrefix("api");
 
-  // Global i18n-aware validation pipe
+  // Global validation
   app.useGlobalPipes(
     new I18nValidationPipe({
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
-      // optionally set a fallback language for validation messages
-      // fallbackOnErrors: true,
     }) as unknown as ValidationPipe,
-  )
+  );
 
-  // Resolve I18nService from container (no module selection)
-  const i18nService = app.get<I18nService<Record<string, unknown>>>(I18nService)
+  // Internationalization
+  const i18nService =
+    app.get<I18nService<Record<string, unknown>>>(I18nService);
 
-  // Global i18n exception filters (validation + business errors)
-  app.useGlobalFilters(new I18nValidationExceptionFilter(), new I18nExceptionFilter(i18nService))
+  app.useGlobalFilters(
+    new I18nValidationExceptionFilter(),
+    new I18nExceptionFilter(i18nService),
+  );
 
   // Swagger documentation
   const config = new DocumentBuilder()
@@ -61,22 +82,25 @@ async function bootstrap() {
     .setDescription("API for helpdesk and knowledge base system")
     .setVersion("1.0")
     .addBearerAuth()
-    .build()
+    .build();
 
-  const document = SwaggerModule.createDocument(app, config)
-  SwaggerModule.setup("api/docs", app, document)
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup("api/docs", app, document);
 
-  // Serve static uploads (e.g. /uploads/articles/...) so attachments are directly readable in browser
+  // Static uploads
   app.use(
-    '/uploads',
-    express.static(join(process.cwd(), 'uploads')),
-  )
+    "/uploads",
+    express.static(join(process.cwd(), "uploads")),
+  );
 
-  const port = process.env.PORT || 4000
-  await app.listen(port)
+  // Start server
+  const port = Number(process.env.PORT) || 4000;
 
-  console.log(`🚀 Application is running on: http://localhost:${port}`)
-  console.log(`📚 API Documentation: http://localhost:${port}/api/docs`)
+  await app.listen(port, "0.0.0.0");
+
+  console.log(`🚀 Application running on port ${port}`);
+  console.log("🌐 Allowed frontend:", allowedOrigins[1]);
+  console.log(`📚 API Documentation: /api/docs`);
 }
 
-bootstrap()
+bootstrap();
