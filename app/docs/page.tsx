@@ -66,7 +66,7 @@ export default function DocsPage() {
                     onClick={() => {
                       const link = document.createElement('a')
                       link.href = doc.path
-                      link.download = doc.path.split('/').pop()
+                      link.download = doc.path.split('/').pop() || 'document.md'
                       link.click()
                     }}
                   >
