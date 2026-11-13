@@ -12,6 +12,7 @@ const MODULES = [
   { key: 'reports', title: 'Reporting System', color: 'bg-slate-50', path: '/admin/reports' },
   { key: 'feedback', title: 'Feedback', color: 'bg-orange-50', path: '/admin/feedback' },
   { key: 'analytics', title: 'Analytics & Reports', color: 'bg-indigo-50', path: '/admin/analytics' },
+  { key: 'documentation', title: 'Documentation', color: 'bg-purple-50', path: '/docs' },
 ] as const
 
 export default function AdminDashboardPage() {
