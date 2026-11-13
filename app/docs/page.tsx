@@ -11,14 +11,14 @@ export default function DocsPage() {
     {
       title: "System Requirements",
       description: "Comprehensive system requirements document covering all modules, functional requirements, and technical specifications.",
-      path: "/docs/SYSTEM_REQUIREMENTS.md",
+      path: "/SYSTEM_REQUIREMENTS.md",
       icon: <FileText className="w-6 h-6" />,
       color: "bg-blue-50"
     },
     {
       title: "User Manual",
       description: "Role-based user manual with detailed instructions for all 15 user roles including workflows and common tasks.",
-      path: "/docs/USER_MANUAL.md",
+      path: "/USER_MANUAL.md",
       icon: <BookOpen className="w-6 h-6" />,
       color: "bg-green-50"
     }
