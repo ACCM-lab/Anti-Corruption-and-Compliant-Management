@@ -145,12 +145,15 @@ function LoginPageInner() {
             router.push("/secret-code/verify");
             return;
           }
+        } else {
+          console.error("Secret code status check failed:", statusRes.status, statusRes.statusText);
         }
       } catch (err) {
         console.error("Error checking secret code status:", err);
       }
 
       // Default falls back to end-user dashboard
+      console.log("Redirecting to:", target);
       router.push(target);
     } catch (err: any) {
       const safeMsg = (err && typeof err.message === 'string' && err.message) || 'Login failed'
