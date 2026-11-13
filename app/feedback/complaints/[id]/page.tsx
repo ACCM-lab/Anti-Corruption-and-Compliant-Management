@@ -205,7 +205,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
       // Use the new feedback officers endpoint
-      const response = await fetch('${API_ORIGIN}/api/feedback/officers', {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/officers`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
