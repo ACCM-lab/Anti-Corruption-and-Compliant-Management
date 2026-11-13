@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { decodeJwt } from "@/app/lib/auth"
+import { Download } from "lucide-react"
 
 const MODULES = [
   { key: 'tickets', title: 'Tickets', color: 'bg-blue-50', path: '/admin/tickets' },
@@ -70,7 +71,12 @@ export default function AdminDashboardPage() {
               <Link key={m.key} href={m.path} className={`block border rounded p-4 ${m.color}`}>
                 <div className="text-lg font-semibold">{m.title}</div>
                 <div className="text-sm text-gray-600">Items: {loading ? '...' : (stats[m.key] ?? 0)}</div>
-                <div className="text-xs text-gray-500 mt-2">Open</div>
+                <div className="flex items-center justify-between mt-2">
+                  <div className="text-xs text-gray-500">Open</div>
+                  {m.key === 'documentation' && (
+                    <Download className="w-4 h-4 text-gray-600" />
+                  )}
+                </div>
               </Link>
             ))}
           </div>
