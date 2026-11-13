@@ -379,7 +379,7 @@ export default function AppHeader() {
 
         const userId = (payload as any)?.id || (payload as any)?.userId || (payload as any)?.sub
         if (userId) {
-          const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"
+          const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN
           const base = apiBase.replace(/\/$/, "")
           fetch(`${base}/api/users/${userId}`, {
             headers: {

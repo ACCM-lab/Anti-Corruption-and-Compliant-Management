@@ -27,7 +27,7 @@ export default function CommissionerDashboardPage() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || API_ORIGIN).replace(/\/$/, "");
 
   // Fetch approved complaints count
   const { data: approvedComplaintsCount = 0, isDelayedLoading: loadingComplaints } = useOptimizedFetch(

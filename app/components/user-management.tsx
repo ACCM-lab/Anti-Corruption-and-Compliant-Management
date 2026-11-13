@@ -442,7 +442,7 @@ export function UserManagement() {
 const handleDeleteUser = async (userId: string) => {
   try {
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}"}/api/users/${userId}`,
+      `${process.env.NEXT_PUBLIC_API_URL || API_ORIGIN}/api/users/${userId}`,
       {
         method: 'DELETE',
         headers: {

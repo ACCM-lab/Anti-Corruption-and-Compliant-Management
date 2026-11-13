@@ -36,7 +36,7 @@ function DepartmentHeadDashboardContent() {
     }
   }
 
-  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}").replace(/\/$/, "");
+  const API_BASE = (process.env.NEXT_PUBLIC_API_URL || API_ORIGIN).replace(/\/$/, "");
 
   async function fetchWithAuth(input: RequestInfo | URL, init?: RequestInit) {
     const token = getToken();

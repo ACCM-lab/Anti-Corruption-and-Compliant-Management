@@ -155,7 +155,7 @@ export default function AntiCorruptionsPage() {
     const token = readToken();
     if (!token) return;
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
     const base = apiBase.replace(/\/$/, "");
 
     fetch(`${base}/api/departments`, {

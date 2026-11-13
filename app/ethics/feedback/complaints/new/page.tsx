@@ -114,7 +114,7 @@ export default function NewFeedbackComplaintPage() {
         throw new Error("No authentication token");
       }
 
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
       const base = apiBase.replace(/\/$/, "");
 
       const submitData = {

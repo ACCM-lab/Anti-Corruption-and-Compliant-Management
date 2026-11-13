@@ -129,7 +129,7 @@ export default function NewComplaintPage() {
     const fetchDepartments = async () => {
       try {
         const token = readToken();
-        const response = await fetch('${API_ORIGIN}/api/departments', {
+        const response = await fetch(`${API_ORIGIN}/api/departments`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

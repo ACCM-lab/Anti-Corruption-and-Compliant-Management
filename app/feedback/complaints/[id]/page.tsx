@@ -229,7 +229,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
       // Request without pagination to get all departments
-      const response = await fetch('${API_ORIGIN}/api/departments?limit=1000', {
+      const response = await fetch(`${API_ORIGIN}/api/departments?limit=1000`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },

@@ -74,7 +74,7 @@ export default function NewAntiCorruptionPage() {
     const token = readToken();
     if (!token) return;
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
     const base = apiBase.replace(/\/$/, "");
 
     fetch(`${base}/api/departments`, {
@@ -97,7 +97,7 @@ export default function NewAntiCorruptionPage() {
     const token = readToken();
     if (!token) return;
 
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
     const base = apiBase.replace(/\/$/, "");
 
     fetch(`${base}/api/users`, {
@@ -176,7 +176,7 @@ export default function NewAntiCorruptionPage() {
         throw new Error("No authentication token");
       }
 
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "${API_ORIGIN}";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
       const base = apiBase.replace(/\/$/, "");
 
       const submitData: any = {
