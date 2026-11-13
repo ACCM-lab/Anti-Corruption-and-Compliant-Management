@@ -27,7 +27,8 @@ import {
   Inbox,
   Home,
   FormInput,
-  BarChart3
+  BarChart3,
+  Download
 } from "lucide-react";
 import { useLocalization } from "@/app/hooks/use-localization";
 import { API_ORIGIN } from "@/app/lib/api";
@@ -225,21 +226,39 @@ export default function VerticalNavigation() {
 
         {/* Admin Sections */}
         {(isAdmin || isHr) && (
-          <div
-            onClick={() => router.push("/users")}
-            style={{
-              width: "100%",
-              color: "white",
-              padding: "12px 16px",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginTop: 8
-            }}
-          >
-            <span>{t("nav.users")}</span>
-          </div>
+          <>
+            <div
+              onClick={() => router.push("/users")}
+              style={{
+                width: "100%",
+                color: "white",
+                padding: "12px 16px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                marginTop: 8
+              }}
+            >
+              <Users size={18} />
+              <span style={{ flex: 1, fontSize: 15 }}>{t("nav.users")}</span>
+            </div>
+            <div
+              onClick={() => router.push("/docs")}
+              style={{
+                width: "100%",
+                color: "white",
+                padding: "12px 16px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <Download size={18} />
+              <span style={{ flex: 1, fontSize: 15 }}>Documentation</span>
+            </div>
+          </>
         )}
     </nav>
   );
