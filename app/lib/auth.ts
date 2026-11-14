@@ -17,18 +17,11 @@ export type UserRole =
   | "manager"
   | "commissioner"
   | "admin"
-  | "ads_admin"
-  | "ads_editor"
-  | "ads_viewer"
   | "feedback_complaint_manager"
   | "feedback_complaint_officer"
   | "ethics_anti_corruption"
   | "ethics_officer"
-  | "administrative_complaints_team"
-  | "it_officer"
-  | "asset_manager"
-  | "asset_officer"
-  | "asset_control_registration_officer";
+  | "administrative_complaints_team";
 
 // Backend roles enum
 export enum BackendUserRole {
@@ -41,7 +34,6 @@ export enum BackendUserRole {
   Ethics_Anti_Corruption = "Ethics_Anti_Corruption",
   Ethics_Officer = "Ethics_Officer",
   Administrative_Complaints_Team = "Administrative_Complaints_Team",
-  IT_Officer = "IT_Officer",
 }
 
 // Map backend roles to frontend normalized roles
@@ -55,7 +47,6 @@ const backendToFrontendRoleMap: Record<BackendUserRole, UserRole> = {
   [BackendUserRole.Ethics_Anti_Corruption]: "ethics_anti_corruption",
   [BackendUserRole.Ethics_Officer]: "ethics_officer",
   [BackendUserRole.Administrative_Complaints_Team]: "administrative_complaints_team",
-  [BackendUserRole.IT_Officer]: "it_officer",
 };
 
 // Read token from browser storage
@@ -95,8 +86,6 @@ function normalizeBackendRole(role: string): UserRole | null {
 // Normalize legacy role strings
 function normalizeRoleString(r: string): UserRole | null {
   const s = r.toLowerCase();
-  // Direct check for IT_Officer (exact match from backend)
-  if (r === "IT_Officer") return "it_officer";
   // Direct check for Ethics_Officer (exact match from backend)
   if (r === "Ethics_Officer") return "ethics_officer";
   // Direct check for Commissioner (exact match from backend)
@@ -113,20 +102,8 @@ function normalizeRoleString(r: string): UserRole | null {
   if (/(^|\W)(team[_-]?lead(er)?)(\W|$)/.test(s)) return "manager";
   if (/(^|\W)(gm|general[_-]?manager|commissioner)(\W|$)/i.test(s)) return "commissioner";
   if (/(^|\W)(admin|administrator)(\W|$)/.test(s)) return "admin";
-  if (/(^|\W)(women[_-]?social[_-]?inclusion|women\s+social\s+inclusion)(\W|$)/.test(s)) return "women_social_inclusion";
   if (/(^|\W)(ethics[_-]?officer)(\W|$)/i.test(r)) return "ethics_officer";
   if (/(^|\W)(ethics|anti[_-]?corruption|ethics\s*&?\s*anti[- ]corruption)(\W|$)/.test(s)) return "ethics_anti_corruption";
-  if (/(^|\W)(ads[_-]?admin|advert(isement)?s?[_-]?admin|communications[_-]?admin)(\W|$)/.test(s))
-    return "ads_admin";
-  if (/(^|\W)(ads[_-]?editor|advert(isement)?s?[_-]?editor|content[_-]?editor|communications)(\W|$)/.test(s))
-    return "ads_editor";
-  if (/(^|\W)(ads[_-]?viewer|advert(isement)?s?[_-]?viewer)(\W|$)/.test(s)) return "ads_viewer";
-  // Maintenance team (handle common spellings and formats)
-  if (/(^|\W)mainten(a|e)nance[_-]?team(\W|$)/.test(s)) return "maintenance_team";
-  // IT Officer role (handle both it_officer and IT_Officer)
-  if (/(^|\W)it[_-]?officer(\W|$)/i.test(r)) return "it_officer";
-  // Vehicle Inspector role
-  if (/(^|\W)vehicle[_-]?inspector(\W|$)/i.test(r)) return "vehicle_inspector";
   // Feedback and Complaint Manager role
   if (/(^|\W)feedback[_-]?complaint[_-]?manager(\W|$)/i.test(r)) return "feedback_complaint_manager";
   // Feedback and Complaint Officer role
@@ -162,11 +139,6 @@ export function getCurrentUserRoles(): UserRole[] {
 
   const mapped = new Set<UserRole>();
   for (const c of candidates) {
-    // Direct check for IT_Officer before normalization (case-insensitive)
-    if (String(c).toLowerCase() === "it_officer") {
-      mapped.add("it_officer");
-      continue;
-    }
     // Direct check for ethics_officer before normalization (case-insensitive)
     if (String(c).toLowerCase() === "ethics_officer") {
       mapped.add("ethics_officer");
@@ -202,17 +174,12 @@ export function getCurrentUserPrimaryRole(): UserRole {
   if (all.includes("feedback_complaint_manager")) return "feedback_complaint_manager";
   if (all.includes("administrative_complaints_team")) return "administrative_complaints_team";
   if (all.includes("manager")) return "manager";
-  if (all.includes("it_officer")) return "it_officer";
   // Feedback and Complaint roles
   if (all.includes("feedback_complaint_officer")) return "feedback_complaint_officer";
   // Ethics roles: treat as high-priority oversight roles
   if (all.includes("ethics_anti_corruption")) return "ethics_anti_corruption";
   if (all.includes("ethics_officer")) return "ethics_officer";
-  // Treat women_social_inclusion like a specialized department head role.
-  if (all.includes("women_social_inclusion")) return "women_social_inclusion";
   if (all.includes("department_head")) return "department_head";
-  if (all.includes("driver")) return "driver";
-  if (all.includes("maintenance_team")) return "maintenance_team";
   return "employee";
 }
 

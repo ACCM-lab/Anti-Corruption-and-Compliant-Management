@@ -7,9 +7,5 @@ export enum UserRole {
   Feedback_Complaint_Officer = 'Feedback_Complaint_Officer',
   Ethics_Anti_Corruption = 'Ethics_Anti_Corruption',
   Ethics_Officer = 'Ethics_Officer',
-  Finance_Department = 'Finance_Department',
-  Asset_Officer = 'Asset_Officer',
-  IT_Officer = 'IT_Officer',
-  Asset_Control_Registration_Officer = 'Asset_Control_Registration_Officer',
   Administrative_Complaints_Team = 'Administrative_Complaints_Team',
 }

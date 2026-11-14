@@ -90,18 +90,6 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 
 #### 3.4 Specialized Roles
 
-**IT_Officer**
-
-- Manage IT-related requests and issues
-- Handle technical complaints
-- System maintenance and support
-
-**Finance_Department**
-
-- Review financial complaints
-- Manage budget-related requests
-- Process financial approvals
-
 **END_USER**
 
 - Submit complaints and reports

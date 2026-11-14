@@ -52,8 +52,6 @@ enum UserRole {
   Feedback_Complaint_Officer
   Ethics_Anti_Corruption
   Ethics_Officer
-  IT_Officer
-  Finance_Department
   Administrative_Complaints_Team
 }
 
