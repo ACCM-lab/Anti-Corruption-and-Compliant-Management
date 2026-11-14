@@ -106,24 +106,8 @@ function LoginPageInner() {
         target = "/dashboard/ethics-officer";
       } else if (primary === "administrative_complaints_team") {
         target = "/dashboard/administrative-complaints-team";
-      } else if (primary === "women_social_inclusion") {
-        target = "/dashboard/department-head/women-social-inclusion";
       } else if (primary === "department_head") {
-        if (deptName === "Executive Director, Women and Social Inclusion Program") {
-          target = "/dashboard/department-head/women-social-inclusion";
-        } else {
-          target = "/dashboard/department-head";
-        }
-      } else if (primary === "asset_manager") {
-        target = "/dashboard/asset-manager";
-      } else if (primary === "asset_officer") {
-        target = "/dashboard/asset-officer";
-      } else if (primary === "asset_control_registration_officer") {
-        target = "/dashboard/asset-control-and-registration-officer";
-      } else if (primary === "it_officer") {
-        target = "/dashboard/it-officer";
-      } else if (primary === "maintenance_team") {
-        target = "/maintenance-team/";
+        target = "/dashboard/department-head";
       }
 
       // Store the intended dashboard URL for redirect after secret code
