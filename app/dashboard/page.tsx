@@ -55,11 +55,9 @@ export default function DashboardRouterPage() {
     } else if (primary === "admin") target = "/dashboard/admin";
     else if (primary === "commissioner") target = "/dashboard/Commissioner";
     else if (primary === "department_head") target = "/dashboard/department-head";
-    else if (primary === "maintenance_team") target = "/maintenance-team/";
     else if (primary === "asset_manager") target = "/dashboard/asset-manager";
     else if (primary === "asset_officer") target = "/dashboard/asset-officer";
     else if (primary === "asset_control_registration_officer") target = "/dashboard/asset-control-and-registration-officer";
-    else if (primary === "vehicle_inspector") target = "/dashboard/vehicle-inspector";
 
     hasRedirectedRef.current = true;
     router.replace(target);

@@ -20,16 +20,12 @@ export type UserRole =
   | "ads_admin"
   | "ads_editor"
   | "ads_viewer"
-  | "driver"
-  | "maintenance_team"
-  | "women_social_inclusion"
   | "feedback_complaint_manager"
   | "feedback_complaint_officer"
   | "ethics_anti_corruption"
   | "ethics_officer"
   | "administrative_complaints_team"
   | "it_officer"
-  | "vehicle_inspector"
   | "asset_manager"
   | "asset_officer"
   | "asset_control_registration_officer";
@@ -40,19 +36,12 @@ export enum BackendUserRole {
   Department_Head = "Department_Head",
   Commissioner = "Commissioner",
   END_USER = "END_USER",
-  Driver = "Driver",
-  Maintenance_Team = "Maintenance_Team",
-  // Some databases/tokens may contain a misspelling; support both just in case
-  Maintenace_Team = "Maintenace_Team",
-  Announcement_Creator = "Announcement_Creator",
-   Women_Social_Inclusion = "Women_Social_Inclusion",
-   Feedback_Complaint_Manager = "Feedback_Complaint_Manager",
-   Feedback_Complaint_Officer = "Feedback_Complaint_Officer",
-   Ethics_Anti_Corruption = "Ethics_Anti_Corruption",
-   Ethics_Officer = "Ethics_Officer",
-   Administrative_Complaints_Team = "Administrative_Complaints_Team",
-   IT_Officer = "IT_Officer",
-   Vehicle_Inspector = "Vehicle_Inspector",
+  Feedback_Complaint_Manager = "Feedback_Complaint_Manager",
+  Feedback_Complaint_Officer = "Feedback_Complaint_Officer",
+  Ethics_Anti_Corruption = "Ethics_Anti_Corruption",
+  Ethics_Officer = "Ethics_Officer",
+  Administrative_Complaints_Team = "Administrative_Complaints_Team",
+  IT_Officer = "IT_Officer",
 }
 
 // Map backend roles to frontend normalized roles
@@ -61,18 +50,12 @@ const backendToFrontendRoleMap: Record<BackendUserRole, UserRole> = {
   [BackendUserRole.Department_Head]: "department_head",
   [BackendUserRole.Commissioner]: "commissioner",
   [BackendUserRole.END_USER]: "employee",
-  [BackendUserRole.Driver]: "driver",
-  [BackendUserRole.Maintenance_Team]: "maintenance_team",
-  [BackendUserRole.Maintenace_Team]: "maintenance_team",
-  [BackendUserRole.Announcement_Creator]: "ads_editor",
-  [BackendUserRole.Women_Social_Inclusion]: "women_social_inclusion",
   [BackendUserRole.Feedback_Complaint_Manager]: "feedback_complaint_manager",
   [BackendUserRole.Feedback_Complaint_Officer]: "feedback_complaint_officer",
   [BackendUserRole.Ethics_Anti_Corruption]: "ethics_anti_corruption",
   [BackendUserRole.Ethics_Officer]: "ethics_officer",
   [BackendUserRole.Administrative_Complaints_Team]: "administrative_complaints_team",
   [BackendUserRole.IT_Officer]: "it_officer",
-  [BackendUserRole.Vehicle_Inspector]: "vehicle_inspector",
 };
 
 // Read token from browser storage

@@ -73,11 +73,9 @@ export default function VerticalNavigation() {
       setIsDeptHead(roles.includes("department_head"));
       // Team lead is represented by leadership in normalized roles
       setIsTeamLead(roles.includes("team_lead") || roles.includes("manager"));
-      // Treat driver and maintenance_team as employees for menu visibility
+      // Treat employee as employees for menu visibility
       setIsEmployee(
-        roles.includes("employee") ||
-        roles.includes("driver") ||
-        roles.includes("maintenance_team")
+        roles.includes("employee")
       );
       setIsHr(roles.includes("hr"));
       setIsCommissioner(

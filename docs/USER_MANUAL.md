@@ -1,4 +1,5 @@
 # Anti-Corruption and Complaint Management System
+
 ## User Manual
 
 ### Table of Contents
@@ -13,13 +14,8 @@
    - [Feedback Complaint Manager Manual](#feedback-complaint-manager-manual)
    - [Feedback Complaint Officer Manual](#feedback-complaint-officer-manual)
    - [Administrative Complaints Team Manual](#administrative-complaints-team-manual)
-   - [Women Social Inclusion Manual](#women-social-inclusion-manual)
-   - [Vehicle Inspector Manual](#vehicle-inspector-manual)
-   - [Driver Manual](#driver-manual)
    - [IT Officer Manual](#it-officer-manual)
    - [Finance Department Manual](#finance-department-manual)
-   - [Maintenance Team Manual](#maintenance-team-manual)
-   - [Announcement Creator Manual](#announcement-creator-manual)
    - [End User Manual](#end-user-manual)
 
 ---
@@ -60,11 +56,13 @@
 ### Admin Manual
 
 #### Overview
+
 As an Admin, you have full system administration capabilities including user management, role assignment, and system configuration.
 
 #### Key Responsibilities
 
 ##### User Management
+
 1. **View Users**
    - Navigate to "User Management" from the sidebar
    - View all registered users with their roles and status
@@ -98,6 +96,7 @@ As an Admin, you have full system administration capabilities including user man
    - Confirm deletion
 
 ##### Department Management
+
 1. **View Departments**
    - Navigate to "Departments"
    - View all departments with their heads
@@ -115,6 +114,7 @@ As an Admin, you have full system administration capabilities including user man
    - Click "Save"
 
 ##### Secret Code Management
+
 1. **View Secret Code Status**
    - Navigate to "Secret Code Management"
    - View which users have created/verified their secret codes
@@ -125,6 +125,7 @@ As an Admin, you have full system administration capabilities including user man
    - User will be required to create a new secret code on next login
 
 ##### System Settings
+
 1. **View System Settings**
    - Navigate to "Settings"
    - View and modify system-wide configurations
@@ -137,6 +138,7 @@ As an Admin, you have full system administration capabilities including user man
 #### Common Tasks
 
 ##### Assigning Roles to Users
+
 1. Go to User Management
 2. Select the user
 3. Click "Edit"
@@ -144,6 +146,7 @@ As an Admin, you have full system administration capabilities including user man
 5. Click "Save"
 
 ##### Deactivating User Accounts
+
 1. Go to User Management
 2. Select the user
 3. Click "Edit"
@@ -152,6 +155,7 @@ As an Admin, you have full system administration capabilities including user man
 6. User will no longer be able to login
 
 ##### Viewing Audit Logs
+
 1. Navigate to "Audit Logs"
 2. Filter by date, user, or action
 3. View detailed activity history
@@ -161,11 +165,13 @@ As an Admin, you have full system administration capabilities including user man
 ### Commissioner Manual
 
 #### Overview
+
 As a Commissioner, you have the authority to review investigation reports, make final decisions on complaints, and oversee the ethics and anti-corruption process.
 
 #### Key Responsibilities
 
 ##### Ethics and Anti-Corruption Reports
+
 1. **View Pending Decisions**
    - Navigate to "Ethics" → "Anti-Corruption"
    - Filter by status "Pending Commissioner Review"
@@ -192,6 +198,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
    - View all decisions you have made
 
 ##### Petitions Review
+
 1. **View Pending Petitions**
    - Navigate to "Commissioner" → "Petitions"
    - View petitions awaiting your review
@@ -208,6 +215,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
    - Submit your decision
 
 ##### Administrative Complaints
+
 1. **View Administrative Complaints**
    - Navigate to "Commissioner" → "Administrative Complaints"
    - View complaints escalated to commissioner level
@@ -220,6 +228,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 #### Common Tasks
 
 ##### Approving Investigation Report
+
 1. Go to Ethics → Anti-Corruption
 2. Filter by "Pending Commissioner Review"
 3. Click on the report
@@ -229,6 +238,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 7. Submit
 
 ##### Rejecting Investigation Report
+
 1. Select the report
 2. Click "Reject"
 3. Specify reason for rejection
@@ -236,6 +246,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 5. Submit
 
 ##### Viewing Statistics
+
 1. Navigate to "Dashboard"
 2. View complaint statistics
 3. Filter by status, category, or date range
@@ -245,11 +256,13 @@ As a Commissioner, you have the authority to review investigation reports, make 
 ### Department Head Manual
 
 #### Overview
+
 As a Department Head, you manage department-specific complaints, assign departmental responses, and oversee department team members.
 
 #### Key Responsibilities
 
 ##### Departmental Complaints
+
 1. **View Department Complaints**
    - Navigate to "Dashboard" → "Department Head"
    - View complaints assigned to your department
@@ -272,6 +285,7 @@ As a Department Head, you manage department-specific complaints, assign departme
    - Submit for review
 
 ##### Team Management
+
 1. **View Department Team**
    - Navigate to "Team Members"
    - View all users in your department
@@ -284,6 +298,7 @@ As a Department Head, you manage department-specific complaints, assign departme
 #### Common Tasks
 
 ##### Submitting Departmental Response
+
 1. Go to your department dashboard
 2. Click on assigned complaint
 3. Click "Submit Response"
@@ -292,6 +307,7 @@ As a Department Head, you manage department-specific complaints, assign departme
 6. Click "Submit"
 
 ##### Viewing Team Performance
+
 1. Navigate to "Dashboard"
 2. View department statistics
 3. See team member activity
@@ -301,11 +317,13 @@ As a Department Head, you manage department-specific complaints, assign departme
 ### Ethics Anti-Corruption Manual
 
 #### Overview
+
 As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption reports, screen complaints, assign investigators, and monitor investigation progress.
 
 #### Key Responsibilities
 
 ##### Creating Reports
+
 1. **Create New Report**
    - Navigate to "Ethics" → "Anti-Corruption" → "New Report"
    - Fill in report details:
@@ -322,6 +340,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
    - Click "Submit"
 
 ##### Screening Complaints
+
 1. **View Submitted Complaints**
    - Navigate to "Ethics" → "Complaints"
    - View all submitted complaints
@@ -339,6 +358,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
    - Click "Submit Screening"
 
 ##### Assigning Investigators
+
 1. **View Screened Complaints**
    - Filter by status "Screened"
    - Select complaint to assign
@@ -349,6 +369,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
    - Click "Assign"
 
 ##### Monitoring Investigations
+
 1. **View Investigation Progress**
    - Navigate to "Ethics" → "Investigations"
    - View all ongoing investigations
@@ -362,6 +383,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
 #### Common Tasks
 
 ##### Creating Internal Report
+
 1. Go to Ethics → Anti-Corruption → New Report
 2. Select "Internal" as reporting channel
 3. Fill in complainant details
@@ -369,6 +391,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
 5. Submit
 
 ##### Creating External Report
+
 1. Go to Ethics → Anti-Corruption → New Report
 2. Select "Public Portal" as reporting channel
 3. Mark as anonymous if needed
@@ -376,6 +399,7 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
 5. Submit
 
 ##### Viewing Statistics
+
 1. Navigate to "Dashboard"
 2. View complaint statistics by:
    - Status
@@ -388,11 +412,13 @@ As Ethics Anti-Corruption staff, you create and manage ethics/anti-corruption re
 ### Ethics Officer Manual
 
 #### Overview
+
 As an Ethics Officer, you screen and triage incoming complaints, assess credibility, assign complaints for investigation, and monitor case progress.
 
 #### Key Responsibilities
 
 ##### Screening and Triage
+
 1. **View Incoming Complaints**
    - Navigate to "Ethics" → "Complaints" → "Inbox"
    - View complaints awaiting screening
@@ -410,6 +436,7 @@ As an Ethics Officer, you screen and triage incoming complaints, assess credibil
    - Click "Submit Screening"
 
 ##### Assessment
+
 1. **View Screened Complaints**
    - Navigate to "Ethics" → "Complaints" → "Assess"
    - View awaiting assessment
@@ -431,6 +458,7 @@ As an Ethics Officer, you screen and triage incoming complaints, assess credibil
    - Click "Submit Assessment"
 
 ##### Assignment
+
 1. **View Assessed Complaints**
    - Navigate to "Ethics" → "Complaints" → "Assign"
    - View complaints ready for assignment
@@ -441,6 +469,7 @@ As an Ethics Officer, you screen and triage incoming complaints, assess credibil
    - Click "Confirm Assignment"
 
 ##### Monitoring
+
 1. **View Assigned Cases**
    - Navigate to "Ethics" → "Investigations"
    - View cases you assigned
@@ -449,18 +478,21 @@ As an Ethics Officer, you screen and triage incoming complaints, assess credibil
 #### Common Tasks
 
 ##### Marking as Duplicate
+
 1. During screening, check "Is Duplicate"
 2. Enter reference number of original complaint
 3. Add explanation
 4. Submit
 
 ##### Referring to External Body
+
 1. During assessment, select "Referral" as recommended route
 2. Enter referral body name
 3. Add justification
 4. Submit
 
 ##### Requesting More Information
+
 1. During assessment, select "Further Information"
 2. Specify what information is needed
 3. Submit
@@ -471,11 +503,13 @@ As an Ethics Officer, you screen and triage incoming complaints, assess credibil
 ### Feedback Complaint Manager Manual
 
 #### Overview
+
 As a Feedback Complaint Manager, you manage administrative complaints, assign petitions to officers, review departmental responses, and ensure timely resolution.
 
 #### Key Responsibilities
 
 ##### Managing Complaints
+
 1. **View All Complaints**
    - Navigate to "Feedback" → "Complaints" → "List"
    - View all administrative complaints
@@ -504,6 +538,7 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
    - Add feedback if returning
 
 ##### Managing Petitions
+
 1. **View Petitions**
    - Navigate to "Feedback" → "Petitions"
    - View all submitted petitions
@@ -519,6 +554,7 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
    - Review submitted reports
 
 ##### Manager Dashboard
+
 1. **View Dashboard Statistics**
    - Navigate to "Dashboard" → "Feedback Complaint Manager"
    - View:
@@ -531,6 +567,7 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
 #### Common Tasks
 
 ##### Assigning Complaint to Department
+
 1. Go to Feedback → Complaints → List
 2. Click on complaint
 3. Select department
@@ -538,6 +575,7 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
 5. Click "Assign"
 
 ##### Approving Departmental Response
+
 1. Go to Feedback → Complaints
 2. Filter by "Response Submitted"
 3. Click on complaint
@@ -546,6 +584,7 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
 6. System sends response to complainant
 
 ##### Assigning Petition
+
 1. Go to Feedback → Petitions
 2. Click on petition
 3. Select officer
@@ -556,17 +595,20 @@ As a Feedback Complaint Manager, you manage administrative complaints, assign pe
 ### Feedback Complaint Officer Manual
 
 #### Overview
+
 As a Feedback Complaint Officer, you investigate assigned complaints, conduct interviews, gather evidence, submit reports, and communicate with complainants.
 
 #### Key Responsibilities
 
 ##### Viewing Assignments
+
 1. **View Assigned Complaints**
    - Navigate to "Dashboard" → "Feedback Complaint Officer"
    - View all complaints assigned to you
    - Check status and deadlines
 
 ##### Investigating Complaints
+
 1. **Start Investigation**
    - Click on assigned complaint
    - Review complaint details
@@ -596,6 +638,7 @@ As a Feedback Complaint Officer, you investigate assigned complaints, conduct in
    - Click "Submit"
 
 ##### Managing Petitions
+
 1. **View Assigned Petitions**
    - Navigate to "Feedback" → "Petitions"
    - View petitions assigned to you
@@ -609,6 +652,7 @@ As a Feedback Complaint Officer, you investigate assigned complaints, conduct in
 #### Common Tasks
 
 ##### Sending Message to Complainant
+
 1. Open complaint detail page
 2. Scroll to Messages section
 3. Click "Send Message"
@@ -617,6 +661,7 @@ As a Feedback Complaint Officer, you investigate assigned complaints, conduct in
 6. Message is visible only to you and complainant
 
 ##### Uploading Evidence
+
 1. Open complaint detail page
 2. Click "Upload Evidence"
 3. Select file (max 10MB)
@@ -624,6 +669,7 @@ As a Feedback Complaint Officer, you investigate assigned complaints, conduct in
 5. Click "Upload"
 
 ##### Submitting Investigation Report
+
 1. Open assigned complaint
 2. Click "Submit Report"
 3. Complete all required sections
@@ -635,16 +681,19 @@ As a Feedback Complaint Officer, you investigate assigned complaints, conduct in
 ### Administrative Complaints Team Manual
 
 #### Overview
+
 As part of the Administrative Complaints Team, you review administrative complaints, provide departmental responses, collaborate with other departments, and ensure timely resolution.
 
 #### Key Responsibilities
 
 ##### Viewing Assigned Complaints
+
 1. **View Department Assignments**
    - Navigate to "Dashboard" → "Administrative Complaints Team"
    - View complaints assigned to your department
 
 ##### Providing Departmental Responses
+
 1. **Review Complaint**
    - Click on assigned complaint
    - Read complaint details
@@ -667,6 +716,7 @@ As part of the Administrative Complaints Team, you review administrative complai
    - Wait for approval status
 
 ##### Revising Responses
+
 1. **View Returned Responses**
    - Navigate to "Dashboard"
    - Filter by "Response Returned"
@@ -680,6 +730,7 @@ As part of the Administrative Complaints Team, you review administrative complai
 #### Common Tasks
 
 ##### Submitting Initial Response
+
 1. Go to your dashboard
 2. Click on assigned complaint
 3. Click "Submit Response"
@@ -688,191 +739,30 @@ As part of the Administrative Complaints Team, you review administrative complai
 6. Submit
 
 ##### Revising Response
+
 1. View returned response
 2. Read manager feedback
 3. Edit response
 4. Resubmit
 
 ##### Viewing Response History
+
 1. Open complaint detail
 2. View response timeline
 3. See all revisions and approvals
 
 ---
 
-### Women Social Inclusion Manual
-
-#### Overview
-As Women Social Inclusion staff, you handle gender-based misconduct reports, manage specialized cases, provide support, and coordinate with relevant departments.
-
-#### Key Responsibilities
-
-##### Viewing Reports
-1. **View Assigned Reports**
-   - Navigate to "Dashboard" → "Women Social Inclusion"
-   - View gender-based misconduct reports
-
-##### Managing Cases
-1. **Review Case Details**
-   - Click on a report
-   - Review incident details
-   - Check victim information (confidential)
-
-2. **Assign Specialist**
-   - Assign case to specialized investigator
-   - Ensure victim's safety and privacy
-
-3. **Coordinate Support**
-   - Coordinate with medical support if needed
-   - Provide counseling resources
-   - Ensure victim protection
-
-##### Third-Party Reporting
-1. **View Third-Party Reports**
-   - Navigate to "Women Social Inclusion"
-   - View reports submitted by third parties
-
-2. **Verify Information**
-   - Contact reporter if appropriate
-   - Verify incident details
-   - Ensure victim consent
-
-#### Common Tasks
-
-##### Viewing Confidential Cases
-1. Go to your dashboard
-2. Click on case
-3. Victim information is protected
-4. Only authorized staff can view
-
-##### Coordinating Medical Support
-1. Open case detail
-2. Check if medical help needed
-3. Coordinate with medical department
-4. Document support provided
-
----
-
-### Vehicle Inspector Manual
-
-#### Overview
-As a Vehicle Inspector, you manage vehicle inspection requests, review vehicle-related complaints, track fuel requests, and monitor maintenance issues.
-
-#### Key Responsibilities
-
-##### Vehicle Inspections
-1. **View Inspection Requests**
-   - Navigate to "Dashboard" → "Vehicle Inspector"
-   - View pending inspection requests
-
-2. **Conduct Inspection**
-   - Click on request
-   - Review vehicle details
-   - Conduct inspection
-   - Record findings
-   - Submit inspection report
-
-##### Fuel Requests
-1. **View Fuel Requests**
-   - Navigate to "Fuel Requests"
-   - View pending fuel requests
-
-2. **Approve/Reject Requests**
-   - Review request details
-   - Check vehicle status
-   - Approve or reject with reason
-
-##### Vehicle Complaints
-1. **View Vehicle Complaints**
-   - Navigate to "Complaints" → "Vehicle"
-   - View vehicle-related complaints
-
-2. **Investigate Issue**
-   - Review complaint details
-   - Inspect vehicle
-   - Provide resolution
-
-#### Common Tasks
-
-##### Approving Fuel Request
-1. Go to Fuel Requests
-2. Click on request
-3. Review details
-4. Click "Approve"
-5. System notifies driver
-
-##### Submitting Inspection Report
-1. Open inspection request
-2. Complete inspection checklist
-3. Add findings
-4. Submit report
-
----
-
-### Driver Manual
-
-#### Overview
-As a Driver, you submit vehicle and fuel requests, view assigned tasks, and update driver information.
-
-#### Key Responsibilities
-
-##### Submitting Fuel Requests
-1. **Navigate to Fuel Requests**
-   - Go to "Dashboard" → "Driver"
-   - Click "New Fuel Request"
-
-2. **Fill Request Details**
-   - Select vehicle
-   - Enter odometer reading
-   - Specify amount and type
-   - Add notes if needed
-   - Click "Submit"
-
-3. **View Request Status**
-   - Navigate to "My Requests"
-   - View status (Fueled, Not Fueled, Half-Fueled)
-
-##### Vehicle Inspection Requests
-1. **Submit Inspection Request**
-   - Navigate to "Vehicle Inspection"
-   - Click "New Request"
-   - Select vehicle
-   - Describe issue
-   - Click "Submit"
-
-##### Updating Profile
-1. **View Profile**
-   - Click on your name in header
-   - View driver details
-
-2. **Update Information**
-   - Update license information
-   - Update emergency contacts
-   - Click "Save"
-
-#### Common Tasks
-
-##### Submitting Fuel Request
-1. Go to Dashboard → Driver
-2. Click "New Fuel Request"
-3. Fill in details
-4. Submit
-
-##### Viewing Request Status
-1. Go to "My Requests"
-2. View all requests
-3. Check status
-
----
-
 ### IT Officer Manual
 
 #### Overview
+
 As an IT Officer, you manage IT-related requests, handle technical complaints, and provide system maintenance support.
 
 #### Key Responsibilities
 
 ##### IT Requests
+
 1. **View IT Requests**
    - Navigate to "Dashboard" → "IT Officer"
    - View pending IT requests
@@ -884,6 +774,7 @@ As an IT Officer, you manage IT-related requests, handle technical complaints, a
    - Update status
 
 ##### Technical Complaints
+
 1. **View Technical Complaints**
    - Navigate to "Complaints" → "Technical"
    - View IT-related complaints
@@ -894,6 +785,7 @@ As an IT Officer, you manage IT-related requests, handle technical complaints, a
    - Document resolution
 
 ##### System Support
+
 1. **Monitor System Health**
    - Check system performance
    - Review error logs
@@ -902,6 +794,7 @@ As an IT Officer, you manage IT-related requests, handle technical complaints, a
 #### Common Tasks
 
 ##### Processing IT Request
+
 1. Go to Dashboard → IT Officer
 2. Click on request
 3. Review details
@@ -909,6 +802,7 @@ As an IT Officer, you manage IT-related requests, handle technical complaints, a
 5. Update status
 
 ##### Resolving Technical Complaint
+
 1. View technical complaint
 2. Investigate issue
 3. Implement fix
@@ -919,11 +813,13 @@ As an IT Officer, you manage IT-related requests, handle technical complaints, a
 ### Finance Department Manual
 
 #### Overview
+
 As Finance Department staff, you review financial complaints, manage budget-related requests, and process financial approvals.
 
 #### Key Responsibilities
 
 ##### Financial Complaints
+
 1. **View Financial Complaints**
    - Navigate to "Dashboard" → "Finance Department"
    - View financial-related complaints
@@ -935,6 +831,7 @@ As Finance Department staff, you review financial complaints, manage budget-rela
    - Provide resolution
 
 ##### Budget Requests
+
 1. **View Budget Requests**
    - Navigate to "Budget Requests"
    - View pending requests
@@ -945,6 +842,7 @@ As Finance Department staff, you review financial complaints, manage budget-rela
    - Approve or reject with reason
 
 ##### Financial Reports
+
 1. **Generate Reports**
    - Navigate to "Reports"
    - Generate financial reports
@@ -953,12 +851,14 @@ As Finance Department staff, you review financial complaints, manage budget-rela
 #### Common Tasks
 
 ##### Reviewing Financial Complaint
+
 1. Go to Dashboard → Finance
 2. Click on complaint
 3. Review details
 4. Provide resolution
 
 ##### Approving Budget Request
+
 1. Go to Budget Requests
 2. Click on request
 3. Review details
@@ -966,107 +866,16 @@ As Finance Department staff, you review financial complaints, manage budget-rela
 
 ---
 
-### Maintenance Team Manual
-
-#### Overview
-As Maintenance Team staff, you handle maintenance requests, track maintenance activities, and update maintenance status.
-
-#### Key Responsibilities
-
-##### Maintenance Requests
-1. **View Maintenance Requests**
-   - Navigate to "Dashboard" → "Maintenance Team"
-   - View pending maintenance requests
-
-2. **Process Request**
-   - Click on request
-   - Review maintenance details
-   - Schedule maintenance
-   - Update status
-
-##### Tracking Activities
-1. **View My Activities**
-   - Navigate to "My Activities"
-   - View assigned maintenance tasks
-
-2. **Update Status**
-   - Click on activity
-   - Update progress
-   - Mark as complete when done
-
-#### Common Tasks
-
-##### Processing Maintenance Request
-1. Go to Dashboard → Maintenance
-2. Click on request
-3. Schedule maintenance
-4. Update status
-
-##### Updating Activity Status
-1. Go to My Activities
-2. Click on activity
-3. Update progress
-4. Mark complete
-
----
-
-### Announcement Creator Manual
-
-#### Overview
-As an Announcement Creator, you create and publish announcements, manage announcement content, and monitor engagement.
-
-#### Key Responsibilities
-
-##### Creating Announcements
-1. **Create New Announcement**
-   - Navigate to "Announcements" → "Create"
-   - Fill in announcement details:
-     - Title
-     - Description
-     - Date
-     - Category
-     - Image (optional)
-   - Click "Publish"
-
-2. **Manage Announcements**
-   - Navigate to "Announcements" → "Manage"
-   - View all announcements
-   - Edit or delete as needed
-
-##### Monitoring Engagement
-1. **View Engagement**
-   - Navigate to "Announcements"
-   - View likes, dislikes, comments
-   - Monitor user interaction
-
-2. **Moderate Comments**
-   - View announcement comments
-   - Remove inappropriate comments if needed
-
-#### Common Tasks
-
-##### Creating Announcement
-1. Go to Announcements → Create
-2. Fill in details
-3. Add image if needed
-4. Click "Publish"
-
-##### Editing Announcement
-1. Go to Announcements → Manage
-2. Click on announcement
-3. Edit content
-4. Save changes
-
----
-
 ### End User Manual
 
 #### Overview
+
 As an End User, you can submit complaints and reports, track complaint status, view announcements, and access public complaint tracking.
 
 #### Key Responsibilities
 
 ##### Submitting Ethics/Anti-Corruption Report
+
 1. **Navigate to Public Portal**
    - Access the public reporting URL
    - Click "Submit Report"
@@ -1088,6 +897,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
    - Use this ID to track your report status
 
 ##### Tracking Complaint Status
+
 1. **Navigate to Tracking Page**
    - Access the tracking URL
    - Enter your tracking ID
@@ -1098,6 +908,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
    - Check if decision has been made
 
 ##### Submitting Administrative Complaint
+
 1. **Navigate to Feedback Portal**
    - Access the feedback URL
    - Click "Submit Complaint"
@@ -1113,6 +924,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
    - Note your tracking ID for future reference
 
 ##### Viewing Announcements
+
 1. **Navigate to Announcements**
    - Access the announcements page
    - View all published announcements
@@ -1123,6 +935,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
    - Comment if enabled
 
 ##### Submitting Petition
+
 1. **Navigate to Petition Page**
    - Use your tracking ID to access your complaint
    - If dissatisfied with response, click "Submit Petition"
@@ -1136,6 +949,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
 #### Common Tasks
 
 ##### Submitting Anonymous Report
+
 1. Go to public reporting page
 2. Select "Anonymous"
 3. Fill in report details
@@ -1143,11 +957,13 @@ As an End User, you can submit complaints and reports, track complaint status, v
 5. Save tracking ID
 
 ##### Tracking Report Status
+
 1. Go to tracking page
 2. Enter tracking ID
 3. View status and updates
 
 ##### Submitting Petition
+
 1. Access complaint using tracking ID
 2. Click "Submit Petition"
 3. Fill in details
@@ -1158,28 +974,33 @@ As an End User, you can submit complaints and reports, track complaint status, v
 ## General Features
 
 ### Notifications
+
 - **Bell Icon**: Located in header, shows unread notification count
 - **Notification Panel**: Click bell to view notifications
 - **Mark as Read**: Click notification to mark as read
 - **Filter**: Filter notifications by type
 
 ### Messages
+
 - **Message Section**: Available in complaint detail pages
 - **Send Message**: Compose and send messages
 - **View Messages**: View message history
 - **Visibility**: Messages are filtered based on user role
 
 ### Search and Filter
+
 - **Search Bar**: Available in most list views
 - **Filters**: Filter by status, category, priority, date
 - **Sort**: Sort by date, status, or other criteria
 
 ### Export
+
 - **Export Button**: Available in some list views
 - **Formats**: Export to CSV or PDF (when available)
 - **Data**: Export visible or all data
 
 ### Profile Management
+
 - **View Profile**: Click name in header
 - **Edit Profile**: Update personal information
 - **Change Password**: Update password
@@ -1190,16 +1011,19 @@ As an End User, you can submit complaints and reports, track complaint status, v
 ## Troubleshooting
 
 ### Login Issues
+
 - **Forgot Password**: Contact admin to reset
 - **Secret Code Issues**: Contact admin to reset
 - **Account Disabled**: Contact admin to reactivate
 
 ### Submission Issues
+
 - **File Upload Failed**: Check file size (max 10MB) and format
 - **Form Validation**: Ensure all required fields are filled
 - **Submission Error**: Try again or contact support
 
 ### Navigation Issues
+
 - **Page Not Loading**: Refresh page or check internet connection
 - **Access Denied**: Check your role permissions
 - **Broken Links**: Report to IT support
@@ -1209,6 +1033,7 @@ As an End User, you can submit complaints and reports, track complaint status, v
 ## Support and Contact
 
 For technical support or system issues:
+
 - **IT Officer**: Submit IT request
 - **Admin**: Contact for account issues
 - **Help Desk**: [Contact information]

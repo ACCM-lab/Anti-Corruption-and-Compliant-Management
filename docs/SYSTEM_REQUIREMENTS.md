@@ -1,4 +1,5 @@
 # Anti-Corruption and Complaint Management System
+
 ## System Requirements Document
 
 ### 1. System Overview
@@ -21,6 +22,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 #### 3.1 Administrative Roles
 
 **ADMIN**
+
 - Full system administration capabilities
 - User management (create, update, deactivate users)
 - Role assignment and permission management
@@ -29,6 +31,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Secret code management for security
 
 **Commissioner**
+
 - Review and approve investigation reports
 - Make final decisions on complaints
 - Review petitions and administrative complaints
@@ -36,6 +39,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Decision-making authority
 
 **Department_Head**
+
 - Review department-specific complaints
 - Assign departmental responses
 - Manage departmental team members
@@ -44,6 +48,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 #### 3.2 Ethics and Anti-Corruption Roles
 
 **Ethics_Anti_Corruption**
+
 - Create and manage ethics/anti-corruption reports
 - Screen incoming complaints
 - Assign investigators to cases
@@ -51,6 +56,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Review investigation reports
 
 **Ethics_Officer**
+
 - Screen and triage incoming complaints
 - Assess complaint credibility and jurisdiction
 - Assign complaints for investigation
@@ -60,6 +66,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 #### 3.3 Feedback and Complaint Management Roles
 
 **Feedback_Complaint_Manager**
+
 - Manage administrative complaints
 - Assign petitions to officers
 - Review departmental responses
@@ -67,6 +74,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Monitor complaint resolution
 
 **Feedback_Complaint_Officer**
+
 - Investigate assigned complaints
 - Conduct interviews and gather evidence
 - Submit investigation reports
@@ -74,6 +82,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Track complaint status
 
 **Administrative_Complaints_Team**
+
 - Review administrative complaints
 - Provide departmental responses
 - Collaborate with other departments
@@ -81,44 +90,20 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 
 #### 3.4 Specialized Roles
 
-**Women_Social_Inclusion**
-- Handle gender-based misconduct reports
-- Manage women and social inclusion cases
-- Provide specialized support
-- Coordinate with relevant departments
-
-**Vehicle_Inspector**
-- Manage vehicle inspection requests
-- Review vehicle-related complaints
-- Track fuel requests
-- Monitor vehicle maintenance issues
-
 **IT_Officer**
+
 - Manage IT-related requests and issues
 - Handle technical complaints
 - System maintenance and support
 
 **Finance_Department**
+
 - Review financial complaints
 - Manage budget-related requests
 - Process financial approvals
 
-**Driver**
-- Submit vehicle and fuel requests
-- View assigned tasks
-- Update driver information
-
-**Maintenace_Team**
-- Handle maintenance requests
-- Track maintenance activities
-- Update maintenance status
-
-**Announcement_Creator**
-- Create and publish announcements
-- Manage announcement content
-- Monitor announcement engagement
-
 **END_USER**
+
 - Submit complaints and reports
 - Track complaint status
 - View announcements

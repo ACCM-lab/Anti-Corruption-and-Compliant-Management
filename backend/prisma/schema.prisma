@@ -8,141 +8,6 @@ generator client {
   provider = "prisma-client-js"
 }
 
-enum FuelAmountType {
-  LITER
-  COUPON
-  CASH
-}
-
-enum FuelStatus {
-  FUELED
-  NOT_FUELED
-  HALF_FUELED
-}
-
-model FuelRequest {
-  id          String @id @default(uuid()) @db.Uuid
-  requestorId String @db.Uuid
-  vehicleId   String @db.Uuid
-
-  date                 DateTime
-  odometer             Int
-  amount               Float
-  amountType           FuelAmountType
-  notes                String?
-  status               FuelStatus     @default(NOT_FUELED)
-  returnOdometerKm     Int?
-  remainingFuelRequest Float?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // vehicle Vehicle @relation(fields: [vehicleId], references: [id])
-  user    User    @relation(fields: [requestorId], references: [id])
-}
-
-// ====================================================================
-// WORKFLOW: OVERTIME REQUEST MODEL
-// ====================================================================
-
-model OvertimeRequest {
-  id           String                @id @default(uuid()) @db.Uuid
-  reqId        String                @db.Uuid
-  departmentId String?               @db.Uuid
-  overtimeType OvertimeType
-  durationType OvertimeDurationType
-  startTime    DateTime?
-  endTime      DateTime?
-  dates        DateTime[]
-  description  String?
-  status       RequestDecisionStatus @default(PENDING)
-  createdAt    DateTime              @default(now())
-  updatedAt    DateTime              @updatedAt
-
-  // Relations
-  requestor                User?                      @relation(fields: [reqId], references: [id])
-  department               Department?                @relation(fields: [departmentId], references: [id])
-  notifications            OvertimeNotification[]
-  // Vehicle                  Vehicle?                   @relation(fields: [vehicleId], references: [id])
-  // vehicleId                String?                    @db.Uuid
-  // HrOvertimeNotification   HrOvertimeNotification[]
-  // UserOvertimeNotification UserOvertimeNotification[]
-
-  @@index([reqId])
-  @@index([departmentId])
-}
-
-// ====================================================================
-// WORKFLOW: OVERTIME NOTIFICATION MODEL
-// ====================================================================
-
-model OvertimeNotification {
-  id                String   @id @default(uuid()) @db.Uuid
-  message           String
-  userId            String   @db.Uuid
-  overtimeRequestId String   @db.Uuid
-  departmentId      String?  @db.Uuid
-  createdAt         DateTime @default(now())
-
-  // Relations
-  user            User            @relation(fields: [userId], references: [id])
-  overtimeRequest OvertimeRequest @relation(fields: [overtimeRequestId], references: [id])
-  department      Department?     @relation(fields: [departmentId], references: [id])
-  // Vehicle         Vehicle?        @relation(fields: [vehicleId], references: [id])
-  // vehicleId       String?         @db.Uuid
-
-  @@index([userId])
-  @@index([overtimeRequestId])
-  @@index([departmentId])
-}
-
-// ====================================================================
-// WORKFLOW: USER OVERTIME NOTIFICATION MODEL (per-requester)
-// ====================================================================
-
-// model UserOvertimeNotification {
-//   id                String   @id @default(uuid()) @db.Uuid
-//   userId            String   @db.Uuid // recipient (request owner)
-//   message           String
-//   overtimeRequestId String   @db.Uuid
-//   departmentId      String?  @db.Uuid
-//   actionByUserId    String?  @db.Uuid
-//   createdAt         DateTime @default(now())
-
-//   // Relations
-//   user            User            @relation("UserOvertimeNotificationRecipient", fields: [userId], references: [id])
-//   actionBy        User?           @relation("UserOvertimeNotificationActionBy", fields: [actionByUserId], references: [id])
-//   overtimeRequest OvertimeRequest @relation(fields: [overtimeRequestId], references: [id])
-//   department      Department?     @relation(fields: [departmentId], references: [id])
-
-//   @@index([userId])
-//   @@index([overtimeRequestId])
-//   @@index([departmentId])
-//   @@index([actionByUserId])
-// }
-
-// ====================================================================
-// WORKFLOW: FIELD NOTIFICATION MODEL
-// ====================================================================
-
-model FieldNotification {
-  id             String   @id @default(uuid()) @db.Uuid
-  message        String
-  userId         String   @db.Uuid
-  fieldRequestId String   @db.Uuid
-  departmentId   String?  @db.Uuid
-  createdAt      DateTime @default(now())
-
-  // Relations
-  user         User         @relation(fields: [userId], references: [id])
-  fieldRequest FieldRequest @relation(fields: [fieldRequestId], references: [id])
-  department   Department?  @relation(fields: [departmentId], references: [id])
-
-  @@index([userId])
-  @@index([fieldRequestId])
-  @@index([departmentId])
-}
-
 // ====================================================================
 // USER NOTIFICATION MODEL (Generic per-user notifications)
 // ====================================================================
@@ -156,19 +21,15 @@ model UserNotification {
   type      String?                // Notification type (e.g., COMMISSIONER_DECISION)
   relatedId String?                // Related entity ID (e.g., petition ID)
 
-  // Optional linkage to a workflow FieldRequest and Department and the actor
-  fieldRequestId String? @db.Uuid
   departmentId   String? @db.Uuid
   actionByUserId String? @db.Uuid
 
   // Relations
-  user         User          @relation("UserNotificationRecipient", fields: [userId], references: [id])
-  actionBy     User?         @relation("UserNotificationActionBy", fields: [actionByUserId], references: [id])
-  fieldRequest FieldRequest? @relation(fields: [fieldRequestId], references: [id])
-  department   Department?   @relation(fields: [departmentId], references: [id])
+  user       User        @relation("UserNotificationRecipient", fields: [userId], references: [id])
+  actionBy   User?       @relation("UserNotificationActionBy", fields: [actionByUserId], references: [id])
+  department Department? @relation(fields: [departmentId], references: [id])
 
   @@index([userId])
-  @@index([fieldRequestId])
   @@index([departmentId])
   @@index([actionByUserId])
 }
@@ -187,17 +48,12 @@ enum UserRole {
   Department_Head
   Commissioner
   END_USER
-  Driver
-  Maintenace_Team
-  Announcement_Creator
-  Women_Social_Inclusion
   Feedback_Complaint_Manager
   Feedback_Complaint_Officer
   Ethics_Anti_Corruption
   Ethics_Officer
   IT_Officer
   Finance_Department
-  Vehicle_Inspector
   Administrative_Complaints_Team
 }
 
@@ -244,36 +100,13 @@ enum SubmissionStatus {
   CLOSED
 }
 
-enum ReadStatus {
-  OPEN
-  CLOSED
-}
-
-enum ScheduleStatus {
-  ACTIVE
-  CANCELLED
-  COMPLETED
-  FAILED
-}
-
-// Decision status for general requests (e.g., FieldRequest)
+// Decision status for general requests
 enum RequestDecisionStatus {
   PENDING
   APPROVED
   REJECTED
   ACCEPTED
   NOT_ACCEPTED
-}
-
-// Overtime enums
-enum OvertimeType {
-  EXTRA_TIME
-  WEEKEND
-}
-
-enum OvertimeDurationType {
-  HALF_TIME
-  FULL_DAY
 }
 
 // ====================================================================
@@ -478,104 +311,104 @@ model SubmissionAttachment {
 // WORKFLOW: FIELD REQUEST MODEL
 // ====================================================================
 
-model FieldRequest {
-  id           String                @id @default(uuid()) @db.Uuid
-  reqId        String                @db.Uuid
-  departmentId String?               @db.Uuid
-  fieldType    String
-  description  String?
-  location     String?
-  fromDate     DateTime
-  toDate       DateTime
-  startTime    DateTime?
-  endTime      DateTime?
-  durationType String?
-  isRead       ReadStatus            @default(CLOSED)
-  status       RequestDecisionStatus @default(PENDING)
-  createdAt    DateTime              @default(now())
-  updatedAt    DateTime              @updatedAt
+// model FieldRequest {
+//   id           String                @id @default(uuid()) @db.Uuid
+//   reqId        String                @db.Uuid
+//   departmentId String?               @db.Uuid
+//   fieldType    String
+//   description  String?
+//   location     String?
+//   fromDate     DateTime
+//   toDate       DateTime
+//   startTime    DateTime?
+//   endTime      DateTime?
+//   durationType String?
+//   isRead       ReadStatus            @default(CLOSED)
+//   status       RequestDecisionStatus @default(PENDING)
+//   createdAt    DateTime              @default(now())
+//   updatedAt    DateTime              @updatedAt
 
-  // Relations
-  requestor         User?               @relation(fields: [reqId], references: [id])
-  department        Department?         @relation(fields: [departmentId], references: [id])
-  FieldNotification FieldNotification[]
-  UserNotification  UserNotification[]
+//   // Relations
+//   requestor         User?               @relation(fields: [reqId], references: [id])
+//   department        Department?         @relation(fields: [departmentId], references: [id])
+//   FieldNotification FieldNotification[]
+//   UserNotification  UserNotification[]
 
-  @@index([reqId])
-  @@index([departmentId])
-}
+//   @@index([reqId])
+//   @@index([departmentId])
+// }
 
-model DriverDetaile {
-  id                    String   @id @default(uuid()) @db.Uuid
-  userId                String   @db.Uuid
-  empId                 String
-  dateOfBirth           DateTime
-  address               String?
-  licenceNumber         String
-  licenceClass          String
-  licenceExpiredDate    DateTime
-  issuedBy              String
-  vehicleId             String?  @db.Uuid
-  emergencyContactName  String
-  emergencyContactPhone String
-  additionalInformation String?
-  licenceCertificate    String?
-  image                 String?
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+// model DriverDetaile {
+//   id                    String   @id @default(uuid()) @db.Uuid
+//   userId                String   @db.Uuid
+//   empId                 String
+//   dateOfBirth           DateTime
+//   address               String?
+//   licenceNumber         String
+//   licenceClass          String
+//   licenceExpiredDate    DateTime
+//   issuedBy              String
+//   vehicleId             String?  @db.Uuid
+//   emergencyContactName  String
+//   emergencyContactPhone String
+//   additionalInformation String?
+//   licenceCertificate    String?
+//   image                 String?
+//   createdAt             DateTime @default(now())
+//   updatedAt             DateTime @updatedAt
 
-  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, empId])
-  @@index([userId])
-}
+//   @@unique([userId, empId])
+//   @@index([userId])
+// }
 
-model WomenadnSocilaInclusion {
-  id                          String   @id @default(uuid()) @db.Uuid
-  typeOfMisconduct            String
-  dateTime                    DateTime
-  location                    String?
-  detailDescriptionOfIncident String?
-  reportedBefore              Boolean
-  medicalHelpNeeded           Boolean
-  fileUrl                     String?
-  createdAt                   DateTime @default(now())
-  updatedAt                   DateTime @updatedAt
-  victimId                    String?  @db.Uuid
-  departmentId                String?  @db.Uuid
-  userId                      String?  @db.Uuid
+// model WomenadnSocilaInclusion {
+//   id                          String   @id @default(uuid()) @db.Uuid
+//   typeOfMisconduct            String
+//   dateTime                    DateTime
+//   location                    String?
+//   detailDescriptionOfIncident String?
+//   reportedBefore              Boolean
+//   medicalHelpNeeded           Boolean
+//   fileUrl                     String?
+//   createdAt                   DateTime @default(now())
+//   updatedAt                   DateTime @updatedAt
+//   victimId                    String?  @db.Uuid
+//   departmentId                String?  @db.Uuid
+//   userId                      String?  @db.Uuid
 
-  victim            User?                     @relation("WomenInclusionVictim", fields: [victimId], references: [id])
-  department        Department?               @relation(fields: [departmentId], references: [id])
-  offender          User?                     @relation("WomenInclusionOffender", fields: [userId], references: [id])
-  thirdPartyReports ThirdPartySexualAssault[]
+//   victim            User?                     @relation("WomenInclusionVictim", fields: [victimId], references: [id])
+//   department        Department?               @relation(fields: [departmentId], references: [id])
+//   offender          User?                     @relation("WomenInclusionOffender", fields: [userId], references: [id])
+//   thirdPartyReports ThirdPartySexualAssault[]
 
-  @@index([victimId])
-  @@index([departmentId])
-  @@index([userId])
-}
+//   @@index([victimId])
+//   @@index([departmentId])
+//   @@index([userId])
+// }
 
-model ThirdPartySexualAssault {
-  id                           String   @id @default(uuid()) @db.Uuid
-  misconductId                 String   @db.Uuid
-  typeOfMisconduct             String
-  dateTime                     DateTime
-  location                     String?
-  descriptionOfWhatWasObserved String?
-  createdAt                    DateTime @default(now())
-  updatedAt                    DateTime @updatedAt
+// model ThirdPartySexualAssault {
+//   id                           String   @id @default(uuid()) @db.Uuid
+//   misconductId                 String   @db.Uuid
+//   typeOfMisconduct             String
+//   dateTime                     DateTime
+//   location                     String?
+//   descriptionOfWhatWasObserved String?
+//   createdAt                    DateTime @default(now())
+//   updatedAt                    DateTime @updatedAt
 
-  reqId    String  @db.Uuid
-  victimId String? @db.Uuid
+//   reqId    String  @db.Uuid
+//   victimId String? @db.Uuid
 
-  misconduct WomenadnSocilaInclusion @relation(fields: [misconductId], references: [id])
-  requester  User                    @relation("ThirdPartyRequester", fields: [reqId], references: [id])
-  victim     User?                   @relation("ThirdPartyVictim", fields: [victimId], references: [id])
+//   misconduct WomenadnSocilaInclusion @relation(fields: [misconductId], references: [id])
+//   requester  User                    @relation("ThirdPartyRequester", fields: [reqId], references: [id])
+//   victim     User?                   @relation("ThirdPartyVictim", fields: [victimId], references: [id])
 
-  @@index([misconductId])
-  @@index([reqId])
-  @@index([victimId])
-}
+//   @@index([misconductId])
+//   @@index([reqId])
+//   @@index([victimId])
+// }
 
 // Password policy configuration
 model PasswordPolicy {
