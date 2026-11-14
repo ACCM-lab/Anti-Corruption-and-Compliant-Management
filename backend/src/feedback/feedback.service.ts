@@ -383,6 +383,11 @@ export class FeedbackService {
           },
         },
         departmentalResponse: true,
+        investigation: {
+          select: {
+            targetCompletionDate: true,
+          },
+        },
       },
     });
   }

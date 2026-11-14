@@ -155,8 +155,9 @@ export default function FeedbackInvestigationsPage() {
         
         // Filter overdue complaints (have targetCompletionDate and it's in the past, and not closed)
         const overdue = complaintsArray.filter((c: any) => {
-          if (!c.targetCompletionDate || c.status === 'Closed' || c.status === 'Accepted') return false;
-          const deadline = new Date(c.targetCompletionDate);
+          const targetDate = c.investigation?.targetCompletionDate || c.targetCompletionDate;
+          if (!targetDate || c.status === 'Closed' || c.status === 'Accepted') return false;
+          const deadline = new Date(targetDate);
           return deadline < new Date();
         });
         setOverdueComplaints(overdue);
