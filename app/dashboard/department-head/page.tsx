@@ -177,7 +177,7 @@ function DepartmentHeadDashboardContent() {
   // If user is not a department head, send them to the main dashboard router
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "department_head" && role !== "women_social_inclusion") {
+    if (role !== "department_head") {
       router.replace("/dashboard");
     }
   }, [router]);
