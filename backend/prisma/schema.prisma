@@ -145,22 +145,11 @@ model User {
   submissions         Submission[]      @relation("SubmissionUser")
   receivedSubmissions Submission[]      @relation("SubmissionRecipient")
   userPermissions      UserPermission[]
-  FieldRequest         FieldRequest[]
-  FieldNotification    FieldNotification[]
 
   // ✅ User notifications (generic, recipient and actor)
   userNotificationsReceived         UserNotification[]         @relation("UserNotificationRecipient")
   userNotificationsActioned         UserNotification[]         @relation("UserNotificationActionBy")
-  OvertimeRequest                   OvertimeRequest[]
-  OvertimeNotification              OvertimeNotification[]
-  // userOvertimeNotificationsReceived UserOvertimeNotification[] @relation("UserOvertimeNotificationRecipient")
-  // userOvertimeNotificationsActioned UserOvertimeNotification[] @relation("UserOvertimeNotificationActionBy")
   AnnouncementComment               AnnouncementComment[]
-  DriverDetaile                     DriverDetaile[]
-  thirdPartyReportsRequested        ThirdPartySexualAssault[]  @relation("ThirdPartyRequester")
-  thirdPartyReportsVictim           ThirdPartySexualAssault[]  @relation("ThirdPartyVictim")
-  womenInclusionVictimReports       WomenadnSocilaInclusion[]  @relation("WomenInclusionVictim")
-  womenInclusionOffenderReports     WomenadnSocilaInclusion[]  @relation("WomenInclusionOffender")
 
   // General messaging relations
   sentDirectMessages   Message[] @relation("DirectMessageSender")
@@ -192,7 +181,6 @@ model User {
   trainingRegistrations  TrainingRegistration[]
   sentMessages           ComplaintMessage[]   @relation("MessageSender")
   uploadedAttachments    ComplaintAttachment[] @relation("AttachmentUploader")
-  fuelRequests                 FuelRequest[]
 
   // Feedback & Complaints Management System Relations
   headedDepartments     Department[]         @relation("DepartmentHead")
@@ -255,14 +243,7 @@ model Department {
 
   submissions           Submission[]
   users                 User[]
-  FieldRequest          FieldRequest[]
-  FieldNotification     FieldNotification[]
   UserNotification      UserNotification[]
-  womenInclusionReports WomenadnSocilaInclusion[]
-
-  // Overtime relations
-  OvertimeRequest          OvertimeRequest[]
-  OvertimeNotification     OvertimeNotification[]
 
   // Feedback & Complaints Management System Relations
   complaints               Complaint[] @relation("ComplaintDepartment")
