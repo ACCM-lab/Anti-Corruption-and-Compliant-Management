@@ -385,7 +385,8 @@ async findAll(page: number = 1, limit: number = 10, role?: UserRole, search?: st
     }))
   }
 
-  // List all active drivers (role = Driver)
+  // List all active drivers (role = Driver) - commented out as Driver role removed
+  /*
   async listDrivers() {
     const users = await this.prisma.user.findMany({
       where: { roles: { has: UserRole.Driver }, isActive: true } as any,
@@ -408,6 +409,7 @@ async findAll(page: number = 1, limit: number = 10, role?: UserRole, search?: st
       roles: (u as any).roles,
     }));
   }
+  */
 
   async setRoles(id: string, roles: UserRole[]) {
     await this.findById(id)

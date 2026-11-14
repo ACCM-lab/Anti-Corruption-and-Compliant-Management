@@ -241,6 +241,8 @@ export class SubmissionsService {
   }
 
   // GM action endpoints were removed due to simplified Submission schema
+  // Women and Social Inclusion methods commented out - models deleted
+  /*
   async createWomenadnSocilaInclusion(input: CreateWomenadnSocilaInclusionInput) {
     try {
       // If no explicit victim is provided but we have a userId, treat the
@@ -381,6 +383,7 @@ export class SubmissionsService {
     }
     return record;
   }
+  */
 
   async listDepartments() {
     return this.prisma.department.findMany({

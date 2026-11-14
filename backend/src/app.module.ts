@@ -11,7 +11,6 @@ import * as path from 'path'
 import { PostsModule } from './posts/posts.module'
 import { DepartmentsModule } from './departments/departments.module'
 import { SubmissionsModule } from './submissions/submissions.module'
-import { WorkflowModule } from './workflow/workflow.module'
 import { UploadModule } from './upload/upload.module'
 import { LoggerModule } from './common/logger/logger.module'
 import { NotificationsModule } from './notifications/notifications.module'
@@ -53,7 +52,6 @@ import { FeedbackModule } from './feedback/feedback.module'
     PostsModule,
     DepartmentsModule,
     SubmissionsModule,
-    WorkflowModule,
     UploadModule,
     PasswordPolicyModule,
     NotificationsModule,

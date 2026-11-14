@@ -115,6 +115,8 @@ export class SubmissionsController {
     return this.service.listUsersInMyDepartment(String(me));
   }
 
+  // Women and Social Inclusion endpoints commented out - models deleted
+  /*
   @ApiOperation({ summary: 'Create Women and Social Inclusion record' })
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
@@ -140,10 +142,10 @@ export class SubmissionsController {
     return this.service.createWomenadnSocilaInclusion(input);
   }
 
-  @ApiOperation({ summary: 'Get all Women and Social Inclusion records (Department Head and Women Social Inclusion roles)' })
+  @ApiOperation({ summary: 'Get all Women and Social Inclusion records (Department Head role)' })
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(UserRole.Department_Head, UserRole.Women_Social_Inclusion)
+  @Roles(UserRole.Department_Head)
   @Get('women-social-inclusion')
   async getWomenadnSocilaInclusion() {
     return this.service.listWomenadnSocilaInclusion();
@@ -167,6 +169,7 @@ export class SubmissionsController {
       createdAt: r.createdAt,
     }));
   }
+  */
 
   @ApiOperation({ summary: 'Respond to a submission (reply from recipient to requester)' })
   @ApiBearerAuth()
@@ -181,6 +184,8 @@ export class SubmissionsController {
     return this.service.respondToSubmission(String(id), String(me), dto.message);
   }
 
+  // Third-Party Sexual Assault endpoints commented out - models deleted
+  /*
   @Post('third-party-sexual-assault')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
@@ -216,5 +221,6 @@ export class SubmissionsController {
   async getThirdPartySexualAssault(@Param('id') id: string) {
     return this.service.getThirdPartySexualAssault(id);
   }
+  */
 }
 

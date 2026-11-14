@@ -58,7 +58,7 @@ export class UsersController {
   @ApiQuery({ name: "limit", required: false, type: Number })
   @ApiQuery({ name: "role", required: false, enum: UserRole })
   @ApiQuery({ name: "search", required: false, type: String })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner, UserRole.Department_Head, UserRole.Ethics_Anti_Corruption, UserRole.END_USER, UserRole.Driver, UserRole.Maintenace_Team, UserRole.Announcement_Creator, UserRole.Women_Social_Inclusion, UserRole.Ethics_Officer, UserRole.Finance_Department, UserRole.Vehicle_Inspector, UserRole.Feedback_Complaint_Manager)
+  @Roles(UserRole.ADMIN, UserRole.Commissioner, UserRole.Department_Head, UserRole.Ethics_Anti_Corruption, UserRole.END_USER, UserRole.Ethics_Officer, UserRole.Feedback_Complaint_Manager, UserRole.Feedback_Complaint_Officer, UserRole.Administrative_Complaints_Team)
   @Get()
   findAll(
     @Query("page", new DefaultValuePipe(1), ParseIntPipe) page?: number,
@@ -99,12 +99,15 @@ export class UsersController {
     return this.usersService.getGenderAndDisabilityStats();
   }
 
+  // List drivers endpoint commented out - Driver role removed
+  /*
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "List all active drivers (role = Driver)" })
   @Get("drivers")
   listDrivers() {
     return this.usersService.listDrivers();
   }
+  */
 
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "List users (basic): email, firstName, lastName, accountStatus" })
