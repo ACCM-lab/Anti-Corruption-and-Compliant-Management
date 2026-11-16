@@ -22,6 +22,7 @@ import { LanguageSelector } from "./language-selector"
 import { getCurrentUserRoles } from "@/app/lib/auth"
 import { useLocalization } from "@/app/hooks/use-localization"
 import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile"
+import { MobileBackButton } from "./mobile-back-button"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -305,7 +306,10 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
       >
         {/* Page Content */}
         <main className={cn("pb-6 pt-0 relative", isSmallMobile ? "px-3" : isMobile ? "px-4" : "px-7")}>
-          {/* Removed 'Back to menu' button per request */}
+          {/* Mobile Back Button */}
+          <div className="mb-4">
+            <MobileBackButton />
+          </div>
           {showHeading && (
             <div className="w-full">
               <h1 className={cn("font-extrabold text-[#0d47a1] mt-0 mb-2 text-left", isSmallMobile ? "text-base" : isMobile ? "text-lg" : "text-xl sm:text-2xl")}>
