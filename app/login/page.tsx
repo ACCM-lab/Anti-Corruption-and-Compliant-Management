@@ -7,9 +7,12 @@ import Image from "next/image";
 import { decodeJwt, getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { saveAuthSession, getDepartmentInfo } from "@/app/lib/session";
 import { API_ORIGIN } from "@/app/lib/api";
+import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile";
 
 function LoginPageInner() {
   const router = useRouter();
+  const isMobile = useIsMobile();
+  const isSmallMobile = useIsSmallMobile();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -230,108 +233,110 @@ function LoginPageInner() {
         background: "#F6F9FD",
       }}
     >
-      {/* Left Section - Hero */}
-      <div
-        style={{
-          width: "50%",
-          height: "100vh",
-          position: "relative",
-          overflow: "hidden",
-          background: "#0B2F65",
-        }}
-      >
-        {/* Background Image */}
-        <img
-          src="/gallery/log.png"
-          alt=""
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center",
-            zIndex: 0,
-          }}
-        />
-        {/* Overlay for text readability */}
+      {/* Left Section - Hero - Hidden on mobile */}
+      {!isMobile && (
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(to bottom, rgba(11, 57, 120, 0.4), rgba(11, 57, 120, 0.3))",
-            zIndex: 1,
-          }}
-        />
-        {/* Hero Content */}
-        <div
-          style={{
+            width: "50%",
+            height: "100vh",
             position: "relative",
-            zIndex: 10,
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "40px",
+            overflow: "hidden",
+            background: "#0B2F65",
           }}
         >
-          {/* Organization Title */}
+          {/* Background Image */}
+          <img
+            src="/gallery/log.png"
+            alt=""
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              zIndex: 0,
+            }}
+          />
+          {/* Overlay for text readability */}
           <div
             style={{
-              fontSize: 28,
-              fontWeight: 700,
-              color: "#FFFFFF",
-              marginBottom: 8,
-              lineHeight: 1.3,
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(to bottom, rgba(11, 57, 120, 0.4), rgba(11, 57, 120, 0.3))",
+              zIndex: 1,
+            }}
+          />
+          {/* Hero Content */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 10,
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "40px",
             }}
           >
-            Federal Civil Service Commission
-          </div>
+            {/* Organization Title */}
+            <div
+              style={{
+                fontSize: 28,
+                fontWeight: 700,
+                color: "#FFFFFF",
+                marginBottom: 8,
+                lineHeight: 1.3,
+              }}
+            >
+              Federal Civil Service Commission
+            </div>
 
-          {/* System Title */}
-          <div
-            style={{
-              fontSize: 18,
-              fontWeight: 500,
-              color: "rgba(255, 255, 255, 0.9)",
-              marginBottom: 24,
-              lineHeight: 1.5,
-            }}
-          >
-            Anti Corruption and Complaint Management System
-          </div>
+            {/* System Title */}
+            <div
+              style={{
+                fontSize: 18,
+                fontWeight: 500,
+                color: "rgba(255, 255, 255, 0.9)",
+                marginBottom: 24,
+                lineHeight: 1.5,
+              }}
+            >
+              Anti Corruption and Complaint Management System
+            </div>
 
-          {/* Sub Heading */}
-          <div
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              color: "#FFFFFF",
-              marginBottom: 24,
-              lineHeight: 1.4,
-            }}
-          >
-            for A Brighter Future
-          </div>
+            {/* Sub Heading */}
+            <div
+              style={{
+                fontSize: 22,
+                fontWeight: 600,
+                color: "#FFFFFF",
+                marginBottom: 24,
+                lineHeight: 1.4,
+              }}
+            >
+              for A Brighter Future
+            </div>
 
-          {/* Amharic Text */}
-          <div
-            style={{
-              fontSize: 20,
-              fontWeight: 500,
-              color: "#FFFFFF",
-              lineHeight: 1.5,
-            }}
-          >
-            እንሰማለን። ምላሽ እንሰጣለን። እንፈታለን። እናሻሽላለን።
+            {/* Amharic Text */}
+            <div
+              style={{
+                fontSize: 20,
+                fontWeight: 500,
+                color: "#FFFFFF",
+                lineHeight: 1.5,
+              }}
+            >
+              እንሰማለን። ምላሽ እንሰጣለን። እንፈታለን። እናሻሽላለን።
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Right Section - Login */}
       <div
         style={{
-          width: "50%",
+          width: isMobile ? "100%" : "50%",
           height: "100vh",
           background: "#F6F9FD",
           display: "flex",
@@ -346,17 +351,17 @@ function LoginPageInner() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: 32,
+            padding: isSmallMobile ? 16 : isMobile ? 24 : 32,
           }}
         >
           <div
             style={{
               width: "100%",
-              maxWidth: "100%",
+              maxWidth: isSmallMobile ? "100%" : "400px",
               background: "#FFFFFF",
               borderRadius: 20,
               boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
-              padding: 40,
+              padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
             }}
           >
             {/* Welcome Logo */}
