@@ -19,6 +19,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
   const [departmentalResponseCount, setDepartmentalResponseCount] = useState<number>(0);
   const [petitionCount, setPetitionCount] = useState<number>(0);
   const [administrativeComplaintsCount, setAdministrativeComplaintsCount] = useState<number>(0);
+  const [userRole, setUserRole] = useState<string>("");
 
   function getToken() {
     try {
@@ -37,6 +38,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
+    setUserRole(role);
     if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "commissioner") {
       router.replace("/dashboard");
     }
@@ -152,6 +154,8 @@ export default function FeedbackComplaintManagerDashboardPage() {
     fetchCounts();
   }, []);
 
+  const isManagerOnly = userRole === "feedback_complaint_manager";
+
   return (
     <AuthGuard>
       <DashboardLayout>
@@ -169,16 +173,18 @@ export default function FeedbackComplaintManagerDashboardPage() {
               description="All feedback complaints"
             />
 
-            {/* Department Response */}
-            <DashboardCard
-              title="Department Response"
-              value={departmentalResponseCount}
-              loading={false}
-              icon={Users}
-              color="green"
-              href="/feedback/complaints/list?filter=department-response"
-              description="Complaints with departmental responses"
-            />
+            {/* Department Response - Only for feedback complaint manager */}
+            {isManagerOnly && (
+              <DashboardCard
+                title="Department Response"
+                value={departmentalResponseCount}
+                loading={false}
+                icon={Users}
+                color="green"
+                href="/feedback/complaints/list?filter=department-response"
+                description="Complaints with departmental responses"
+              />
+            )}
 
             {/* Approved Cases */}
             <DashboardCard
@@ -213,16 +219,18 @@ export default function FeedbackComplaintManagerDashboardPage() {
               description="Pending petitions"
             />
 
-            {/* Administrative Complaints */}
-            <DashboardCard
-              title="Administrative Complaints"
-              value={administrativeComplaintsCount}
-              loading={false}
-              icon={Shield}
-              color="teal"
-              href="/feedback/complaints/list?filter=administrative"
-              description="Pending assignment to team"
-            />
+            {/* Administrative Complaints - Only for feedback complaint manager */}
+            {isManagerOnly && (
+              <DashboardCard
+                title="Administrative Complaints"
+                value={administrativeComplaintsCount}
+                loading={false}
+                icon={Shield}
+                color="teal"
+                href="/feedback/complaints/list?filter=administrative"
+                description="Pending assignment to team"
+              />
+            )}
           </div>
         </div>
       </DashboardLayout>
