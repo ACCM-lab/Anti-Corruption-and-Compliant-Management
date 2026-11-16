@@ -39,7 +39,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
     setUserRole(role);
-    if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "commissioner") {
+    if (role !== "feedback_complaint_manager" && role !== "admin") {
       router.replace("/dashboard");
     }
   }, [router]);
