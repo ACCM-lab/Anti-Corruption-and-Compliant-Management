@@ -30,6 +30,8 @@ interface Petition {
   assignedAt?: string;
   investigationDeadline?: string;
   investigationInstructions?: string;
+  createdAt?: string;
+  submittedAt?: string;
   complaint?: {
     id: string;
     subject?: string;
@@ -85,8 +87,9 @@ export default function FeedbackInvestigationsPage() {
     // Check URL parameters for filter
     const urlParams = new URLSearchParams(window.location.search);
     const filterParam = urlParams.get('filter');
+    const tabParam = urlParams.get('tab');
     
-    if (filterParam === 'overdue') {
+    if (filterParam === 'overdue' || tabParam === 'overdue') {
       setActiveTab('overdue');
     } else if (filterParam === 'closed') {
       setStatusFilter('Closed');
@@ -153,12 +156,16 @@ export default function FeedbackInvestigationsPage() {
         const complaintsData = await complaintsRes.json();
         const complaintsArray = Array.isArray(complaintsData) ? complaintsData : [];
         
-        // Filter overdue complaints (have targetCompletionDate and it's in the past, and not closed)
+        // Filter overdue complaints (created 5+ days ago and not processed)
+        const fiveDaysAgo = new Date();
+        fiveDaysAgo.setDate(fiveDaysAgo.getDate() - 5);
+        
         const overdue = complaintsArray.filter((c: any) => {
-          const targetDate = c.investigation?.targetCompletionDate || c.targetCompletionDate;
-          if (!targetDate || c.status === 'Closed' || c.status === 'Accepted') return false;
-          const deadline = new Date(targetDate);
-          return deadline < new Date();
+          const createdAt = new Date(c.createdAt);
+          const isOlderThan5Days = createdAt < fiveDaysAgo;
+          // Check if not yet reviewed by manager/officer (status indicates not processed)
+          const isNotProcessed = c.status === 'Pending' || c.status === 'Submitted' || c.status === 'Under Review';
+          return isOlderThan5Days && isNotProcessed;
         });
         setOverdueComplaints(overdue);
       } catch (error) {
@@ -221,16 +228,25 @@ export default function FeedbackInvestigationsPage() {
 
   const isOverdue = (petition: Petition) => {
     if (petition.status === "Closed") return false;
-    if (!petition.investigationDeadline) return false;
-    const deadline = new Date(petition.investigationDeadline);
-    return deadline < new Date();
+    const fiveDaysAgo = new Date();
+    fiveDaysAgo.setDate(fiveDaysAgo.getDate() - 5);
+    const dateStr = petition.createdAt || petition.submittedAt;
+    if (!dateStr) return false;
+    const createdAt = new Date(dateStr);
+    const isOlderThan5Days = createdAt < fiveDaysAgo;
+    const isNotProcessed = petition.status === 'Pending' || petition.status === 'Submitted' || petition.status === 'Under Review';
+    return isOlderThan5Days && isNotProcessed;
   };
 
   const isComplaintOverdue = (complaint: Complaint) => {
-    if (!complaint.targetCompletionDate) return false;
+    if (!complaint.createdAt) return false;
     if (complaint.status === 'Closed' || complaint.status === 'Accepted') return false;
-    const deadline = new Date(complaint.targetCompletionDate);
-    return deadline < new Date();
+    const fiveDaysAgo = new Date();
+    fiveDaysAgo.setDate(fiveDaysAgo.getDate() - 5);
+    const createdAt = new Date(complaint.createdAt);
+    const isOlderThan5Days = createdAt < fiveDaysAgo;
+    const isNotProcessed = complaint.status === 'Pending' || complaint.status === 'Submitted' || complaint.status === 'Under Review';
+    return isOlderThan5Days && isNotProcessed;
   };
 
   const formatDate = (dateString: string) => {
