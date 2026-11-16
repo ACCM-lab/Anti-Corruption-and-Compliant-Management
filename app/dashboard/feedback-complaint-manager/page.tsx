@@ -162,16 +162,18 @@ export default function FeedbackComplaintManagerDashboardPage() {
         <div className="space-y-6">
           {/* Statistics Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-            {/* General Complaints */}
-            <DashboardCard
-              title="ጠቅላላ ቅሬታዎች"
-              value={complaintsCount}
-              loading={false}
-              icon={FileText}
-              color="blue"
-              href="/feedback/complaints/list"
-              description="All feedback complaints"
-            />
+            {/* General Complaints - Only for feedback complaint manager */}
+            {isManagerOnly && (
+              <DashboardCard
+                title="ጠቅላላ ቅሬታዎች"
+                value={complaintsCount}
+                loading={false}
+                icon={FileText}
+                color="blue"
+                href="/feedback/complaints/list"
+                description="All feedback complaints"
+              />
+            )}
 
             {/* Department Response - Only for feedback complaint manager */}
             {isManagerOnly && (
@@ -186,16 +188,18 @@ export default function FeedbackComplaintManagerDashboardPage() {
               />
             )}
 
-            {/* Approved Cases */}
-            <DashboardCard
-              title="Approved Cases"
-              value={approvedCases}
-              loading={false}
-              icon={ClipboardList}
-              color="green"
-              href="/feedback/complaints/approved"
-              description="Approved investigations"
-            />
+            {/* Approved Cases - Only for feedback complaint manager */}
+            {isManagerOnly && (
+              <DashboardCard
+                title="Approved Cases"
+                value={approvedCases}
+                loading={false}
+                icon={ClipboardList}
+                color="green"
+                href="/feedback/complaints/approved"
+                description="Approved investigations"
+              />
+            )}
 
             {/* Overdue Cases */}
             <DashboardCard
