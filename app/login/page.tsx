@@ -349,32 +349,32 @@ function LoginPageInner() {
         <div
           style={{
             width: "100%",
-            maxWidth: isSmallMobile ? "100%" : "200px",
+            maxWidth: isSmallMobile ? "100%" : "400px",
             background: "#FFFFFF",
-            borderRadius: 10,
+            borderRadius: 20,
             boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
-            padding: isSmallMobile ? 12 : isMobile ? 16 : 20,
+            padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
           }}
         >
             {/* Welcome Logo */}
             <div
               style={{
-                width: 32,
-                height: 32,
+                width: 64,
+                height: 64,
                 borderRadius: "50%",
                 background: "#0B2F65",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                margin: "0 auto 12px",
+                margin: "0 auto 24px",
               }}
             >
               <img
                 src="/gallery/c.png"
                 alt="Government Icon"
                 style={{
-                  width: 18,
-                  height: 18,
+                  width: 36,
+                  height: 36,
                   objectFit: "contain",
                 }}
               />
@@ -384,22 +384,22 @@ function LoginPageInner() {
             <div
               style={{
                 textAlign: "center",
-                marginBottom: 16,
+                marginBottom: 32,
               }}
             >
               <div
                 style={{
-                  fontSize: 12,
+                  fontSize: 24,
                   fontWeight: 700,
                   color: "#1E293B",
-                  marginBottom: 4,
+                  marginBottom: 8,
                 }}
               >
                 Welcome to FCSC
               </div>
               <div
                 style={{
-                  fontSize: 7,
+                  fontSize: 14,
                   color: "#64748B",
                 }}
               >
@@ -409,21 +409,21 @@ function LoginPageInner() {
 
             {showVerifyMessage && (
               <div style={{
-                marginBottom: 8,
-                padding: "6px 8px",
-                borderRadius: 4,
+                marginBottom: 16,
+                padding: "12px 16px",
+                borderRadius: 8,
                 background: "#ECFDF5",
                 color: "#065F46",
                 border: "1px solid #A7F3D0",
-                fontSize: 6.5,
+                fontSize: 13,
               }}>
                 Your account was created. Please check your email to verify your address, then sign in.
               </div>
             )}
 
-            <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               <div>
-                <label htmlFor="email" style={{ display: "block", fontSize: 6.5, color: "#475569", marginBottom: 4, fontWeight: 500 }}>
+                <label htmlFor="email" style={{ display: "block", fontSize: 13, color: "#475569", marginBottom: 8, fontWeight: 500 }}>
                   Email Address
                 </label>
                 <input
@@ -435,12 +435,12 @@ function LoginPageInner() {
                   autoComplete="email"
                   style={{
                     width: "100%",
-                    height: 24,
-                    padding: "0 8px",
-                    borderRadius: 4,
+                    height: 48,
+                    padding: "0 16px",
+                    borderRadius: 8,
                     border: "1px solid #DCE6F4",
                     background: "#FFFFFF",
-                    fontSize: 7,
+                    fontSize: 14,
                     outline: "none",
                     transition: "border-color 0.2s",
                   }}
@@ -451,7 +451,7 @@ function LoginPageInner() {
               </div>
 
               <div>
-                <label htmlFor="password" style={{ display: "block", fontSize: 6.5, color: "#475569", marginBottom: 4, fontWeight: 500 }}>
+                <label htmlFor="password" style={{ display: "block", fontSize: 13, color: "#475569", marginBottom: 8, fontWeight: 500 }}>
                   Password
                 </label>
                 <input
@@ -463,12 +463,12 @@ function LoginPageInner() {
                   autoComplete="current-password"
                   style={{
                     width: "100%",
-                    height: 24,
-                    padding: "0 8px",
-                    borderRadius: 4,
+                    height: 48,
+                    padding: "0 16px",
+                    borderRadius: 8,
                     border: "1px solid #DCE6F4",
                     background: "#FFFFFF",
-                    fontSize: 7,
+                    fontSize: 14,
                     outline: "none",
                     transition: "border-color 0.2s",
                   }}
@@ -479,30 +479,30 @@ function LoginPageInner() {
               </div>
 
               <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-                <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 6.5, color: "#475569", cursor: "pointer" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#475569", cursor: "pointer" }}>
                   <input
                     type="checkbox"
                     checked={showPassword}
                     onChange={(e) => setShowPassword(e.target.checked)}
-                    style={{ width: 8, height: 8, cursor: "pointer" }}
+                    style={{ width: 16, height: 16, cursor: "pointer" }}
                   />
                   Show password
                 </label>
               </div>
 
-              <div style={{ display: "flex", gap: 6 }}>
+              <div style={{ display: "flex", gap: 12 }}>
                 <button
                   type="submit"
                   disabled={loading}
                   style={{
                     flex: 1,
-                    height: 24,
-                    borderRadius: 4,
+                    height: 48,
+                    borderRadius: 8,
                     border: "none",
                     background: loading ? "#94A3B8" : "#1264D8",
                     color: "#FFFFFF",
                     fontWeight: 700,
-                    fontSize: 7.5,
+                    fontSize: 15,
                     cursor: loading ? "not-allowed" : "pointer",
                     transition: "background 0.2s",
                   }}
@@ -514,26 +514,26 @@ function LoginPageInner() {
               </div>
             </form>
 
-            <div style={{ display: "flex", gap: 6, alignItems: "center", position: "relative" }}>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative" }}>
               <button
                 type="button"
                 onClick={() => setShowGuestOptions(true)}
                 style={{
                   flex: 1,
-                  height: 24,
-                  borderRadius: 4,
+                  height: 48,
+                  borderRadius: 8,
                   border: "1px solid #C9D9EF",
                   background: "#FFFFFF",
                   color: "#0B3978",
                   fontWeight: 600,
-                  fontSize: 7,
+                  fontSize: 14,
                   cursor: "pointer",
                   transition: "all 0.2s",
                   pointerEvents: "auto",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 4,
+                  gap: 8,
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.background = "#F8FAFC";
@@ -547,7 +547,7 @@ function LoginPageInner() {
                 Submit as Guest
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 24,
                     animation: "bounce 1s infinite",
                     display: "inline-block",
                   }}
@@ -560,20 +560,20 @@ function LoginPageInner() {
                 onClick={() => router.push("/track-feedback")}
                 style={{
                   flex: 1,
-                  height: 24,
-                  borderRadius: 4,
+                  height: 48,
+                  borderRadius: 8,
                   border: "1px solid #C9D9EF",
                   background: "#FFFFFF",
                   color: "#0B3978",
                   fontWeight: 600,
-                  fontSize: 7,
+                  fontSize: 14,
                   cursor: "pointer",
                   transition: "all 0.2s",
                   pointerEvents: "auto",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 4,
+                  gap: 8,
                 }}
                 onMouseOver={(e) => {
                   e.currentTarget.style.background = "#F8FAFC";
@@ -587,7 +587,7 @@ function LoginPageInner() {
                 ቅሬታዎን ይከታተሉ
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 24,
                     animation: "bounce 1s infinite",
                     display: "inline-block",
                   }}
