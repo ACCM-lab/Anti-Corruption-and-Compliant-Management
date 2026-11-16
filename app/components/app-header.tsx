@@ -5,7 +5,7 @@ import Image from "next/image"
 import { signOut, decodeJwt } from "@/app/lib/auth"
 import ToastHost from "@/app/components/toast"
 import { useLocalization } from "@/app/hooks/use-localization"
-import { useIsMobile } from "@/app/hooks/use-mobile"
+import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile"
 import Link from "next/link"
 import { Inbox, Menu, X } from "lucide-react"
 import { API_ORIGIN } from "@/app/lib/api"
@@ -40,6 +40,7 @@ export default function AppHeader() {
   const router = useRouter()
   const { currentLanguage, setLanguage, t } = useLocalization()
   const isMobile = useIsMobile()
+  const isSmallMobile = useIsSmallMobile()
   
   // Mounted state to prevent hydration errors
   const [mounted, setMounted] = React.useState(false)
@@ -768,19 +769,19 @@ export default function AppHeader() {
   }
 
   return (
-    <header style={{ width: "100vw", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: isMobile ? 64 : 78 }}>
+    <header style={{ width: "100vw", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: isSmallMobile ? 56 : isMobile ? 64 : 78 }}>
       <div style={{
         display: "flex",
         alignItems: "center",
         justifyContent: 'space-between',
-        padding: isMobile ? "8px 12px" : "12px 16px",
-        gap: 16,
-        flexWrap: 'wrap',
+        padding: isSmallMobile ? "6px 8px" : isMobile ? "8px 12px" : "12px 16px",
+        gap: isSmallMobile ? 8 : 16,
+        flexWrap: 'nowrap',
         rowGap: 0,
-        height: isMobile ? 64 : 78,
+        height: isSmallMobile ? 56 : isMobile ? 64 : 78,
       }}>
         {/* Left: Mobile Menu Toggle + Logo + FCSC + System Title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 8 : 12, minWidth: isMobile ? 'auto' : 280 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: isSmallMobile ? 6 : isMobile ? 8 : 12, minWidth: isSmallMobile ? 'auto' : isMobile ? 'auto' : 280, flex: 1 }}>
           {/* Mobile Menu Toggle Button */}
           {isMobile && (
             <button
@@ -791,30 +792,32 @@ export default function AppHeader() {
               style={{
                 background: 'rgba(255, 255, 255, 0.1)',
                 border: '1px solid rgba(255, 255, 255, 0.2)',
-                borderRadius: '8px',
-                padding: '8px',
+                borderRadius: '6px',
+                padding: isSmallMobile ? '6px' : '8px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: 'white',
+                flexShrink: 0,
               }}
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={isSmallMobile ? 18 : 20} /> : <Menu size={isSmallMobile ? 18 : 20} />}
             </button>
           )}
 
           {/* Circular Gold Emblem with Logo */}
           <div style={{
-            width: isMobile ? 40 : 48,
-            height: isMobile ? 40 : 48,
+            width: isSmallMobile ? 32 : isMobile ? 40 : 48,
+            height: isSmallMobile ? 32 : isMobile ? 40 : 48,
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             boxShadow: '0 4px 12px rgba(255, 215, 0, 0.4)',
             border: '2px solid rgba(255, 255, 255, 0.3)',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            flexShrink: 0,
           }}>
             <img
               src="/gallery/ecsc.jpg"
@@ -828,16 +831,19 @@ export default function AppHeader() {
           </div>
 
           {/* System Info */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 1, minWidth: 0, flex: 1 }}>
             <span style={{ 
               color: 'white', 
               fontWeight: 800, 
-              fontSize: isMobile ? '0.95rem' : '1.1rem',
-              letterSpacing: '0.5px'
+              fontSize: isSmallMobile ? '0.85rem' : isMobile ? '0.95rem' : '1.1rem',
+              letterSpacing: '0.5px',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
             }}>
               FCSC
             </span>
-            {!isMobile && (
+            {!isSmallMobile && !isMobile && (
               <span style={{ 
                 color: 'rgba(255, 255, 255, 0.7)', 
                 fontSize: '0.75rem',
@@ -854,16 +860,51 @@ export default function AppHeader() {
         </div>
 
         {/* Right: Messages + Notifications + User Menu */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, position: 'relative', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: isSmallMobile ? 6 : 12, position: 'relative', flexWrap: 'nowrap', justifyContent: 'flex-end', flexShrink: 0 }}>
           {/* Messages Icon */}
           <Link href="/messages">
             <button
               title="Messages"
-              className="relative p-2 bg-linear-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-2xl shadow-lg border-2 border-white/20 backdrop-blur-sm"
+              style={{
+                position: 'relative',
+                padding: isSmallMobile ? '6px' : '8px',
+                background: 'linear-gradient(to bottom right, #22c55e, #16a34a)',
+                borderRadius: '12px',
+                transition: 'all 0.3s',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '2px solid rgba(255, 255, 255, 0.2)',
+                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'linear-gradient(to bottom right, #16a34a, #15803d)';
+                e.currentTarget.style.transform = 'scale(1.1)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'linear-gradient(to bottom right, #22c55e, #16a34a)';
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
             >
-              <Inbox className="w-6 h-6 text-white" />
+              <Inbox style={{ width: isSmallMobile ? 20 : 24, height: isSmallMobile ? 20 : 24, color: 'white' }} />
               {messageUnreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold border-2 border-white">
+                <span style={{
+                  position: 'absolute',
+                  top: -4,
+                  right: -4,
+                  background: '#ef4444',
+                  color: 'white',
+                  fontSize: isSmallMobile ? '10px' : '12px',
+                  borderRadius: '50%',
+                  width: isSmallMobile ? 18 : 20,
+                  height: isSmallMobile ? 18 : 20,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 'bold',
+                  border: '2px solid white',
+                }}>
                   {messageUnreadCount > 99 ? '99+' : messageUnreadCount}
                 </span>
               )}
@@ -875,12 +916,32 @@ export default function AppHeader() {
               aria-haspopup="menu"
               aria-expanded={notifOpen}
               onClick={() => setNotifOpen(v => !v)}
-              className="relative p-2 bg-linear-to-br from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-2xl shadow-lg border-2 border-white/20 backdrop-blur-sm"
+              style={{
+                position: 'relative',
+                padding: isSmallMobile ? '6px' : '8px',
+                background: 'linear-gradient(to bottom right, #3b82f6, #9333ea)',
+                borderRadius: '12px',
+                transition: 'all 0.3s',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '2px solid rgba(255, 255, 255, 0.2)',
+                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'linear-gradient(to bottom right, #2563eb, #7c3aed)';
+                e.currentTarget.style.transform = 'scale(1.1)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'linear-gradient(to bottom right, #3b82f6, #9333ea)';
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
             >
               {/* Animated Bell Icon */}
               <div className="relative">
                 <svg 
-                  className={`w-6 h-6 text-white transform transition-all duration-500 ${notifOpen ? 'rotate-12 scale-110' : 'hover:rotate-6'}`}
+                  style={{ width: isSmallMobile ? 20 : 24, height: isSmallMobile ? 20 : 24, color: 'white', transform: notifOpen ? 'rotate(12deg) scale(1.1)' : '', transition: 'all 0.5s' }}
                   fill="none" 
                   stroke="currentColor" 
                   viewBox="0 0 24 24"
@@ -895,12 +956,31 @@ export default function AppHeader() {
                 
                 {/* Floating Notification Badge */}
                 {unreadCount > 0 && (
-                  <div className="absolute -top-2 -right-2">
+                  <div style={{ position: 'absolute', top: -8, right: -8 }}>
                     <div className="relative">
                       {/* Outer Pulse Effect */}
                       <div className="absolute inset-0 animate-ping bg-red-500 rounded-full opacity-75"></div>
                       {/* Main Badge */}
-                      <div className="relative bg-linear-to-r from-red-500 to-pink-600 text-white rounded-full min-w-6 h-6 flex items-center justify-center text-xs font-bold shadow-lg border-2 border-white transform hover:scale-110 transition-transform duration-200">
+                      <div style={{
+                        position: 'relative',
+                        background: 'linear-gradient(to right, #ef4444, #db2777)',
+                        color: 'white',
+                        borderRadius: '50%',
+                        minWidth: isSmallMobile ? 20 : 24,
+                        height: isSmallMobile ? 20 : 24,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: isSmallMobile ? '10px' : '12px',
+                        fontWeight: 'bold',
+                        boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+                        border: '2px solid white',
+                        transform: 'scale(1)',
+                        transition: 'transform 0.2s',
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
+                      onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                      >
                         {unreadCount > 99 ? '99+' : unreadCount}
                       </div>
                     </div>

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import VerticalNavigation from "@/app/components/sidebar/vertical-navigation";
-import { useIsMobile } from "@/app/hooks/use-mobile";
+import { useIsMobile, useIsSmallMobile } from "@/app/hooks/use-mobile";
 
 export default function SidebarContainer() {
   const pathname = usePathname();
@@ -19,6 +19,7 @@ export default function SidebarContainer() {
     pathname?.startsWith("/guest-complaint");
 
   const isMobile = useIsMobile();
+  const isSmallMobile = useIsSmallMobile();
   const [collapsed, setCollapsed] = useState(true); // Default to collapsed on mobile
   const [mounted, setMounted] = useState(false);
 
@@ -103,16 +104,16 @@ export default function SidebarContainer() {
       )}
       <div
         style={{
-          width: isMobile ? 280 : 280,
+          width: isSmallMobile ? 260 : 280,
           flexShrink: 0,
           transition: "width 0.3s ease",
           display: 'flex',
           flexDirection: 'column',
-          height: isMobile ? 'calc(100vh - 64px)' : '100vh',
+          height: isMobile ? `calc(100vh - ${isSmallMobile ? 56 : 64}px)` : '100vh',
           position: isMobile ? 'fixed' : 'relative',
           zIndex: isMobile ? 40 : 'auto',
           left: isMobile ? 0 : 'auto',
-          top: isMobile ? 64 : 'auto',
+          top: isMobile ? (isSmallMobile ? 56 : 64) : 'auto',
           bottom: isMobile ? 0 : 'auto',
         }}
       >
