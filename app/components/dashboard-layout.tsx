@@ -21,6 +21,7 @@ import { cn } from "@/backend/lib/utils"
 import { LanguageSelector } from "./language-selector"
 import { getCurrentUserRoles } from "@/app/lib/auth"
 import { useLocalization } from "@/app/hooks/use-localization"
+import { useIsMobile } from "@/app/hooks/use-mobile"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -158,6 +159,7 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
   const [roles, setRoles] = useState<string[]>([])
   const sidebarItems = buildSidebarItems(roles)
   const [forceShowMenu, setForceShowMenu] = useState(false)
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     setRoles(getCurrentUserRoles())
@@ -198,7 +200,7 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
         top: '50%',
         left: '50%',
         transform: 'translate(-50%, -50%) rotate(-30deg)',
-        fontSize: '4rem',
+        fontSize: isMobile ? '2rem' : '4rem',
         fontWeight: 'bold',
         color: 'rgba(0, 0, 0, 0.05)',  /* Very light gray */
         pointerEvents: 'none',  /* Allows clicks to pass through */
@@ -216,7 +218,7 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
           {sidebarCollapsed ? (
             <aside
               className="fixed left-0 z-40 transition-all duration-300"
-              style={{ background: "#135a98", top: 78, height: "calc(100vh - 78px)", width: 40 }}
+              style={{ background: "#135a98", top: isMobile ? 64 : 78, height: isMobile ? "calc(100vh - 64px)" : "calc(100vh - 78px)", width: isMobile ? 0 : 40 }}
             >
               <div className="flex h-full flex-col items-center py-2">
                 <button
@@ -239,7 +241,7 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
                 sidebarOpen ? "w-62.5" : "w-12",
                 languageConfig.direction === "rtl" && "right-0 left-auto",
               )}
-              style={{ background: "#135a98", top: 78, height: "calc(100vh - 78px)" }}
+              style={{ background: "#135a98", top: isMobile ? 64 : 78, height: isMobile ? "calc(100vh - 64px)" : "calc(100vh - 78px)" }}
             >
               <div className="flex h-full flex-col">
                 {/* Collapse button at top */}
@@ -301,11 +303,11 @@ export function DashboardLayout({ children, showHeading = true }: DashboardLayou
         )}
       >
         {/* Page Content */}
-        <main className="px-7 pb-6 pt-0 relative">
+        <main className={cn("pb-6 pt-0 relative", isMobile ? "px-4" : "px-7")}>
           {/* Removed 'Back to menu' button per request */}
           {showHeading && (
             <div className="w-full">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#0d47a1] mt-0 mb-2 text-left">
+              <h1 className={cn("font-extrabold text-[#0d47a1] mt-0 mb-2 text-left", isMobile ? "text-lg" : "text-xl sm:text-2xl")}>
 
               </h1>
             </div>

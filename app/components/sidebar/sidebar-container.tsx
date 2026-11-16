@@ -19,29 +19,46 @@ export default function SidebarContainer() {
     pathname?.startsWith("/guest-complaint");
 
   const isMobile = useIsMobile();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true); // Default to collapsed on mobile
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // On desktop, sidebar is always expanded by default
+  useEffect(() => {
+    if (!isMobile) {
+      setCollapsed(false);
+    } else {
+      setCollapsed(true);
+    }
+  }, [isMobile]);
+
   // Listen for mobile menu toggle from header
   useEffect(() => {
     const handleMobileMenuToggle = (e: CustomEvent) => {
-      setCollapsed(e.detail.collapsed);
+      setCollapsed(!e.detail.collapsed);
     };
     window.addEventListener('mobile-menu-toggle', handleMobileMenuToggle as EventListener);
     return () => {
       window.removeEventListener('mobile-menu-toggle', handleMobileMenuToggle as EventListener);
     };
-  }, []);
+  }, [collapsed]);
 
   if (!mounted) return null;
 
   const toggleCollapse = () => {
     setCollapsed(!collapsed);
     window.dispatchEvent(new CustomEvent('sidebar-toggle', { detail: { collapsed: !collapsed } }));
+  };
+
+  // Close sidebar when clicking outside on mobile
+  const handleBackdropClick = () => {
+    if (isMobile) {
+      setCollapsed(true);
+      window.dispatchEvent(new CustomEvent('mobile-menu-toggle', { detail: { collapsed: true } }));
+    }
   };
 
   // Currently we always show the main sidebar (except auth/about/guest pages), even on mobile,
@@ -55,7 +72,7 @@ export default function SidebarContainer() {
     return (
       <div
         style={{
-          width: 50,
+          width: isMobile ? 0 : 50,
           flexShrink: 0,
           transition: "width 0.3s ease",
           display: 'flex',
@@ -68,24 +85,41 @@ export default function SidebarContainer() {
   }
 
   return (
-    <div
-      style={{
-        width: isMobile ? '100%' : 280,
-        flexShrink: 0,
-        transition: "width 0.3s ease",
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100vh',
-        position: isMobile ? 'fixed' : 'relative',
-        zIndex: isMobile ? 40 : 'auto',
-        left: isMobile ? 0 : 'auto',
-        top: isMobile ? 78 : 'auto',
-        bottom: isMobile ? 0 : 'auto',
-      }}
-    >
-      <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
-        <VerticalNavigation />
+    <>
+      {/* Backdrop overlay for mobile */}
+      {isMobile && !collapsed && (
+        <div
+          onClick={handleBackdropClick}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 39,
+          }}
+        />
+      )}
+      <div
+        style={{
+          width: isMobile ? 280 : 280,
+          flexShrink: 0,
+          transition: "width 0.3s ease",
+          display: 'flex',
+          flexDirection: 'column',
+          height: isMobile ? 'calc(100vh - 64px)' : '100vh',
+          position: isMobile ? 'fixed' : 'relative',
+          zIndex: isMobile ? 40 : 'auto',
+          left: isMobile ? 0 : 'auto',
+          top: isMobile ? 64 : 'auto',
+          bottom: isMobile ? 0 : 'auto',
+        }}
+      >
+        <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
+          <VerticalNavigation />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

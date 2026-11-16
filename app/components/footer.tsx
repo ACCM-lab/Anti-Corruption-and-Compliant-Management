@@ -29,10 +29,11 @@ export default function Footer() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        fontSize: "0.9rem",
+        fontSize: "0.85rem",
+        textAlign: "center",
       }}
     >
-      <span>© Copyright - ፌዴራል ሲቪል ሰርቪስ ኮሚሽን</span>
+      <span style={{ wordBreak: "break-word" }}>© Copyright - ፌዴራል ሲቪል ሰርቪስ ኮሚሽን</span>
     </footer>
   );
 }
