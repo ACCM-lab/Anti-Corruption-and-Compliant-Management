@@ -233,11 +233,11 @@ function LoginPageInner() {
         background: "#F6F9FD",
       }}
     >
-      {/* Left Section - Hero - Hidden on mobile */}
+      {/* Left Section - Hero - Full Container */}
       {!isMobile && (
         <div
           style={{
-            width: "50%",
+            width: "100%",
             height: "100vh",
             position: "relative",
             overflow: "hidden",
@@ -333,37 +333,29 @@ function LoginPageInner() {
         </div>
       )}
 
-      {/* Right Section - Login */}
+      {/* Right Section - Login - Overlay on top of hero */}
       <div
         style={{
-          width: isMobile ? "100%" : "50%",
-          height: "100vh",
-          background: "#F6F9FD",
+          position: "absolute",
+          inset: 0,
           display: "flex",
-          flexDirection: "column",
-          position: "relative",
+          alignItems: "center",
+          justifyContent: "center",
+          zIndex: 20,
+          padding: isSmallMobile ? 16 : isMobile ? 24 : 32,
         }}
       >
         {/* Login Card */}
         <div
           style={{
-            flex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: isSmallMobile ? 16 : isMobile ? 24 : 32,
+            width: "100%",
+            maxWidth: isSmallMobile ? "100%" : "400px",
+            background: "#FFFFFF",
+            borderRadius: 20,
+            boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
+            padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
           }}
         >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: isSmallMobile ? "100%" : "400px",
-              background: "#FFFFFF",
-              borderRadius: 20,
-              boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
-              padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
-            }}
-          >
             {/* Welcome Logo */}
             <div
               style={{
@@ -749,7 +741,6 @@ function LoginPageInner() {
               </p>
             )}
           </div>
-        </div>
       </div>
     </div>
   );
