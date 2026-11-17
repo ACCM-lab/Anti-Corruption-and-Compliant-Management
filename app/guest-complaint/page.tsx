@@ -88,7 +88,7 @@ function GuestComplaintPageInner() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: 32,
+        padding: "clamp(16px, 5vw, 32px)",
       }}
     >
       <div
@@ -98,7 +98,7 @@ function GuestComplaintPageInner() {
           background: "#FFFFFF",
           borderRadius: 20,
           boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
-          padding: 40,
+          padding: "clamp(20px, 6vw, 40px)",
         }}
       >
         {/* Header */}

@@ -197,9 +197,9 @@ export default function GuestAntiCorruptionPage() {
             type="button"
             variant="outline"
             onClick={() => router.push("/track-complaint")}
-            className="aspect-square h-16 flex flex-col items-center justify-center text-sm mx-auto mb-4 font-bold text-green-600"
+            className="h-auto min-h-16 px-4 py-3 flex items-center justify-center text-sm mx-auto mb-4 font-bold text-green-600 max-w-full"
           >
-            ጥቆማዎን ይከታተሉ
+            <span className="whitespace-normal text-center leading-tight">ጥቆማዎን ይከታተሉ</span>
           </Button>
         </CardHeader>
         <CardContent>
@@ -239,7 +239,7 @@ export default function GuestAntiCorruptionPage() {
                 />
               </div>
 
-              <div>
+              <div className="flex flex-wrap items-center gap-2">
                 <input
                   type="file"
                   id="attachment"
@@ -251,16 +251,16 @@ export default function GuestAntiCorruptionPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => document.getElementById('attachment')?.click()}
-                  className="w-fit"
+                  className="w-fit max-w-full"
                 >
-                  <Paperclip className="h-4 w-4 mr-2" />
-                  {attachment ? attachment.name : "Attach File"}
+                  <Paperclip className="h-4 w-4 mr-2 shrink-0" />
+                  <span className="truncate max-w-[160px] sm:max-w-[280px]">{attachment ? attachment.name : "Attach File"}</span>
                 </Button>
                 {attachment && (
                   <button
                     type="button"
                     onClick={() => setAttachment(null)}
-                    className="ml-2 text-sm text-red-600 hover:text-red-800"
+                    className="text-sm text-red-600 hover:text-red-800"
                   >
                     Remove
                   </button>
@@ -431,7 +431,7 @@ export default function GuestAntiCorruptionPage() {
                 </div>
               </div>
 
-              <div className="flex gap-4 justify-center no-print">
+              <div className="flex flex-wrap gap-3 justify-center no-print">
                 <Button
                   variant="outline"
                   onClick={handlePrintCard}

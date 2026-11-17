@@ -227,7 +227,7 @@ function LoginPageInner() {
         position: "fixed",
         inset: 0,
         minHeight: "100vh",
-        width: "100vw",
+        width: "100%",
         overflow: "hidden",
         display: "flex",
         background: "#F6F9FD",
@@ -339,8 +339,10 @@ function LoginPageInner() {
           position: "absolute",
           inset: 0,
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
+          justifyContent: isMobile ? "flex-start" : "center",
+          overflowY: "auto",
           zIndex: 20,
           padding: isSmallMobile ? 16 : isMobile ? 24 : 32,
         }}
@@ -354,6 +356,7 @@ function LoginPageInner() {
             borderRadius: 20,
             boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
             padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
+            margin: isMobile ? '24px 0' : 0,
           }}
         >
             {/* Welcome Logo */}
@@ -514,12 +517,13 @@ function LoginPageInner() {
               </div>
             </form>
 
-            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative" }}>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative", flexDirection: isSmallMobile ? "column" : "row" }}>
               <button
                 type="button"
                 onClick={() => setShowGuestOptions(true)}
                 style={{
-                  flex: 1,
+                  flex: isSmallMobile ? "0 0 auto" : 1,
+                  width: isSmallMobile ? "100%" : "auto",
                   height: 48,
                   borderRadius: 8,
                   border: "1px solid #C9D9EF",
@@ -559,7 +563,8 @@ function LoginPageInner() {
                 type="button"
                 onClick={() => router.push("/track-feedback")}
                 style={{
-                  flex: 1,
+                  flex: isSmallMobile ? "0 0 auto" : 1,
+                  width: isSmallMobile ? "100%" : "auto",
                   height: 48,
                   borderRadius: 8,
                   border: "1px solid #C9D9EF",
@@ -630,14 +635,14 @@ function LoginPageInner() {
                   style={{
                     background: "#F5F0E6",
                     borderRadius: 12,
-                    padding: 32,
+                    padding: "clamp(20px, 6vw, 32px)",
                     maxWidth: 500,
                     width: "90%",
                     boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <h2 style={{ fontSize: 24, fontWeight: 700, color: "#0B3978", marginBottom: 8 }}>
+                  <h2 style={{ fontSize: "clamp(20px, 6vw, 24px)", fontWeight: 700, color: "#0B3978", marginBottom: 8 }}>
                     Choose Submission Type
                   </h2>
                   <p style={{ fontSize: 14, color: "#64748B", marginBottom: 24 }}>

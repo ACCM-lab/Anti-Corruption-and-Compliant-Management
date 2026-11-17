@@ -714,21 +714,21 @@ function TrackFeedbackContent() {
                 <MessageSquare className="h-6 w-6 text-blue-600" />
               </div>
               <div>
-                <CardTitle className="text-2xl">Track Feedback</CardTitle>
+                <CardTitle className="text-xl sm:text-2xl">Track Feedback</CardTitle>
                 <p className="text-gray-600">Enter your tracking ID to view feedback status and messages</p>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleTrack} className="mb-6">
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
                   value={trackingId}
                   onChange={(e) => setTrackingId(e.target.value)}
                   placeholder="Enter tracking ID"
-                  className="flex-1"
+                  className="flex-1 min-w-0"
                 />
-                <Button type="submit" disabled={loading}>
+                <Button type="submit" disabled={loading} className="w-full sm:w-auto">
                   {loading ? "Searching..." : (
                     <>
                       <Search className="mr-2 h-4 w-4" />
@@ -905,12 +905,12 @@ function TrackFeedbackContent() {
                 {isAdminComplaint && feedback.investigation && feedback.investigation.decision === 'Approved' && (
                   <Card>
                     <CardHeader>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <CardTitle className="flex items-center gap-2">
                           <FileText className="w-5 h-5" />
                           Administrative Complaints Approved Report
                         </CardTitle>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2 justify-end">
                           <Button
                             size="sm"
                             onClick={() => downloadApprovedReport()}
@@ -1052,12 +1052,12 @@ function TrackFeedbackContent() {
 
                       {/* Accept Response and Petition Buttons */}
                       {feedback.status === 'ለቅሬታ አቅራቢወ የተላከ' && (
-                        <div className="flex gap-3 pt-4 border-t">
-                          <Button onClick={handleAcceptResponse} className="flex-1 bg-green-600 hover:bg-green-700">
+                        <div className="flex flex-wrap gap-3 pt-4 border-t">
+                          <Button onClick={handleAcceptResponse} className="flex-1 min-w-[120px] bg-green-600 hover:bg-green-700">
                             <ThumbsUp className="mr-2 h-4 w-4" />
                             መቀበል
                           </Button>
-                          <Button onClick={() => setShowPetitionForm(!showPetitionForm)} variant="outline" className="flex-1">
+                          <Button onClick={() => setShowPetitionForm(!showPetitionForm)} variant="outline" className="flex-1 min-w-[120px]">
                             <FileEdit className="mr-2 h-4 w-4" />
                             አቤቱታ መፍጠር
                           </Button>
@@ -1111,11 +1111,11 @@ function TrackFeedbackContent() {
                                 rows={2}
                               />
                             </div>
-                            <div className="flex gap-3">
-                              <Button type="submit" disabled={submittingPetition} className="flex-1">
+                            <div className="flex flex-wrap gap-3">
+                              <Button type="submit" disabled={submittingPetition} className="flex-1 min-w-[120px]">
                                 {submittingPetition ? "Submitting..." : "አቤቱታዎን ይላኩ"}
                               </Button>
-                              <Button type="button" variant="outline" onClick={() => setShowPetitionForm(false)} className="flex-1">
+                              <Button type="button" variant="outline" onClick={() => setShowPetitionForm(false)} className="flex-1 min-w-[120px]">
                                 Cancel
                               </Button>
                             </div>
@@ -1192,12 +1192,12 @@ function TrackFeedbackContent() {
                 {commissionerDecision && commissionerDecision.commissionerDecision && (
                   <Card>
                     <CardHeader>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <CardTitle className="flex items-center gap-2">
                           <Gavel className="w-5 h-5" />
                           Commissioner Final Decision Details
                         </CardTitle>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2 justify-end">
                           <Button
                             size="sm"
                             onClick={downloadCommissionerDecision}
@@ -1279,7 +1279,7 @@ function TrackFeedbackContent() {
                         <div className="flex items-start gap-3">
                           <Bell className="w-5 h-5 text-blue-600 mt-0.5" />
                           <div>
-                            <div className="flex items-center gap-2 mb-2">
+                            <div className="flex flex-wrap items-center gap-2 mb-2">
                               <span className="font-medium text-sm text-blue-900">System</span>
                               <span className="text-xs text-gray-500">
                                 {new Date(feedback.createdAt).toLocaleString()}
@@ -1310,11 +1310,11 @@ function TrackFeedbackContent() {
                           key={msg.id}
                           className={`p-4 rounded-lg ${
                             msg.senderType === 'COMPLAINANT'
-                              ? 'bg-blue-50 ml-8'
-                              : 'bg-gray-100 mr-8'
+                              ? 'bg-blue-50 ml-4 sm:ml-8'
+                              : 'bg-gray-100 mr-4 sm:mr-8'
                           }`}
                         >
-                          <div className="flex items-center gap-2 mb-2">
+                          <div className="flex flex-wrap items-center gap-2 mb-2">
                             <User className="h-4 w-4" />
                             <span className="font-medium text-sm">
                               {msg.senderType === 'COMPLAINANT' ? 'You' : msg.senderRole}
@@ -1329,15 +1329,15 @@ function TrackFeedbackContent() {
                     )}
                   </div>
 
-                  <form onSubmit={handleSendMessage} className="flex gap-2">
+                  <form onSubmit={handleSendMessage} className="flex flex-col gap-2 sm:flex-row">
                     <Textarea
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder="Type your message..."
                       rows={3}
-                      className="flex-1"
+                      className="flex-1 min-w-0"
                     />
-                    <Button type="submit" disabled={sendingMessage || !newMessage.trim()} className="self-end">
+                    <Button type="submit" disabled={sendingMessage || !newMessage.trim()} className="self-end w-full sm:w-auto">
                       {sendingMessage ? "Sending..." : (
                         <>
                           <Send className="mr-2 h-4 w-4" />

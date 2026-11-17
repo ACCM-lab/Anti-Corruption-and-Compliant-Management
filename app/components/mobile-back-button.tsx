@@ -51,21 +51,21 @@ export function MobileBackButton({ fallbackPath, className = "" }: MobileBackBut
         display: "flex",
         alignItems: "center",
         gap: 8,
-        background: "rgba(255, 255, 255, 0.1)",
-        border: "1px solid rgba(255, 255, 255, 0.2)",
+        background: "#FFFFFF",
+        border: "1px solid #DCE6F4",
         borderRadius: "8px",
         padding: "8px 12px",
         cursor: "pointer",
-        color: "white",
+        color: "#0B3978",
         fontSize: "14px",
         fontWeight: 500,
         transition: "all 0.2s",
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.background = "rgba(255, 255, 255, 0.2)";
+        e.currentTarget.style.background = "#F8FAFC";
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.background = "rgba(255, 255, 255, 0.1)";
+        e.currentTarget.style.background = "#FFFFFF";
       }}
     >
       <ArrowLeft size={18} />

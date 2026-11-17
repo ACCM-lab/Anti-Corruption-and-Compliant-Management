@@ -208,7 +208,7 @@ function TrackComplaintContent() {
           boxShadow: "0 20px 60px rgba(0,0,0,0.3)",
           maxWidth: 600,
           width: "100%",
-          padding: 40,
+          padding: "clamp(20px, 6vw, 40px)",
         }}
       >
         <button
@@ -247,7 +247,7 @@ function TrackComplaintContent() {
           >
             <span style={{ fontSize: 36 }}>🔍</span>
           </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#0f172a", marginBottom: 8 }}>
+          <div style={{ fontSize: "clamp(22px, 6vw, 28px)", fontWeight: 800, color: "#0f172a", marginBottom: 8 }}>
             Track Your Complaint
           </div>
           <div style={{ fontSize: 14, color: "#64748b" }}>
@@ -668,11 +668,11 @@ function TrackComplaintContent() {
                 width: "100%",
                 maxHeight: "90vh",
                 overflowY: "auto",
-                padding: 32,
+                padding: "clamp(16px, 5vw, 32px)",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0f172a", margin: 0 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
+                <h2 style={{ fontSize: "clamp(18px, 5vw, 20px)", fontWeight: 800, color: "#0f172a", margin: 0 }}>
                   Petition - Final Decision Details
                 </h2>
                 <button

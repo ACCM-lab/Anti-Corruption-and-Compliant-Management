@@ -34,8 +34,8 @@ export default function ForgotPasswordPage() {
     <div
       style={{
         minHeight: "100vh",
-        width: "100vw",
-        marginLeft: "calc(50% - 50vw)",
+        width: "100%",
+        marginLeft: 0,
         backgroundColor: "#135a98",
         display: "flex",
         alignItems: "center",

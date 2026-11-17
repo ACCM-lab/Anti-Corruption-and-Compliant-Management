@@ -325,6 +325,17 @@ export default function AppHeader() {
   }, [])
 
   React.useEffect(() => {
+    const handleMobileMenuToggle = (e: Event) => {
+      const detail = (e as CustomEvent).detail
+      if (detail && typeof detail.collapsed === "boolean") {
+        setMobileMenuOpen(!detail.collapsed)
+      }
+    }
+    window.addEventListener("mobile-menu-toggle", handleMobileMenuToggle)
+    return () => window.removeEventListener("mobile-menu-toggle", handleMobileMenuToggle)
+  }, [])
+
+  React.useEffect(() => {
     try {
       const token = typeof window !== "undefined" ? (localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token")) : null
       if (token) {
@@ -769,7 +780,7 @@ export default function AppHeader() {
   }
 
   return (
-    <header style={{ width: "100vw", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: isSmallMobile ? 56 : isMobile ? 64 : 78 }}>
+    <header style={{ width: "100%", background: "#0E3561", borderBottom: "1px solid rgba(255,255,255,0.08)", margin: 0, padding: 0, height: isSmallMobile ? 56 : isMobile ? 64 : 78 }}>
       <div style={{
         display: "flex",
         alignItems: "center",
@@ -991,7 +1002,7 @@ export default function AppHeader() {
 
             {/* Notification Dropdown */}
             {notifOpen && (
-              <div className="absolute right-0 top-full mt-3 w-96 max-h-150 overflow-hidden z-50">
+              <div className="absolute right-0 top-full mt-3 w-[min(24rem,calc(100vw-1rem))] max-h-150 overflow-hidden z-50">
                 {/* Floating Card with Glass Effect */}
                 <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden animate-slide-down">
                   {/* Header */}
@@ -1033,8 +1044,8 @@ export default function AppHeader() {
                   {/* Report filters */}
                   {notifications.length > 0 && (
                     <div className="px-4 pt-3 pb-2 bg-white/90 border-b border-gray-100 flex flex-col gap-2">
-                      <div className="flex items-center justify-between gap-3 text-xs">
-                        <div className="flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div className="flex-1 min-w-[140px]">
                           <label className="block mb-1 text-[11px] text-gray-600">Report period</label>
                           <select
                             value={notifPeriod}
@@ -1048,7 +1059,7 @@ export default function AppHeader() {
                             <option value="year">This year</option>
                           </select>
                         </div>
-                        <div className="flex items-center gap-1">
+                        <div className="flex flex-wrap items-center gap-1">
                           <span className="text-[11px] text-gray-600 mr-1 hidden sm:inline">Export:</span>
                           <button
                             type="button"
@@ -1304,10 +1315,12 @@ export default function AppHeader() {
                   {userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'U'}
                 </span>
               </span>
-              <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
-                <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 13 }}>{roleLabel}</span>
-                <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>{userName}</span>
-              </span>
+              {!isSmallMobile && (
+                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
+                  <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 13 }}>{roleLabel}</span>
+                  <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }}>{userName}</span>
+                </span>
+              )}
             </span>
           </button>
           {menuOpen ? (

@@ -100,8 +100,8 @@ export default function RegisterPage() {
     <div
       style={{
         minHeight: "100vh",
-        width: "100vw",
-        marginLeft: "calc(50% - 50vw)",
+        width: "100%",
+        marginLeft: 0,
         backgroundColor: "#135a98",
         display: "flex",
         alignItems: "center",
@@ -146,7 +146,7 @@ export default function RegisterPage() {
           style={{
             display: "grid",
             gap: 12,
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
             alignItems: "start",
           }}
         >

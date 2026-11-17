@@ -528,13 +528,13 @@ export default function NotificationBell() {
 
       {isOpen && (
         <div
-          className="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl border border-gray-200 z-50"
+          className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-2rem))] bg-white rounded-lg shadow-xl border border-gray-200 z-50"
           style={{
             maxHeight: "400px",
             overflow: "auto"
           }}
         >
-          <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+          <div className="p-4 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold text-gray-900">Notifications</h3>
             {unreadCount > 0 && (
               <button
@@ -620,10 +620,10 @@ export default function NotificationBell() {
       {commissionerDecisionModal && commissionerDecisionData && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold text-gray-900">Notification to Concerned Department</h2>
-                <div className="flex gap-2">
+            <div className="p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 className="text-lg sm:text-xl font-bold text-gray-900">Notification to Concerned Department</h2>
+                <div className="flex flex-wrap gap-2 justify-end">
                   <button
                     onClick={() => downloadCommissionerDecision(commissionerDecisionData)}
                     className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded flex items-center gap-2 text-sm"

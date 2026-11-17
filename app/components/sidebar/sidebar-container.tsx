@@ -39,7 +39,7 @@ export default function SidebarContainer() {
   // Listen for mobile menu toggle from header
   useEffect(() => {
     const handleMobileMenuToggle = (e: CustomEvent) => {
-      setCollapsed(!e.detail.collapsed);
+      setCollapsed(e.detail.collapsed);
     };
     window.addEventListener('mobile-menu-toggle', handleMobileMenuToggle as EventListener);
     return () => {

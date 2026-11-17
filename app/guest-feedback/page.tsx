@@ -630,7 +630,7 @@ export default function GuestFeedbackPage() {
                 </div>
               </div>
 
-              <div className="flex gap-4 justify-center no-print">
+              <div className="flex flex-wrap gap-3 justify-center no-print">
                 <Button variant="outline" onClick={handlePrintCard}>
                   Print Card
                 </Button>

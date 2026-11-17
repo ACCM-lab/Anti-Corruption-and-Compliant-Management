@@ -224,10 +224,10 @@ export default function GuestComplaintDetailPage() {
           {/* Complaint Information */}
           <Card>
             <CardHeader>
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <CardTitle className="text-2xl mb-2">{complaint.subject}</CardTitle>
-                  <div className="flex items-center gap-2 mb-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <CardTitle className="text-xl sm:text-2xl mb-2">{complaint.subject}</CardTitle>
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <Badge className={getStatusColor(complaint.status)}>
                       {complaint.status.replace(/_/g, ' ')}
                     </Badge>
@@ -239,7 +239,7 @@ export default function GuestComplaintDetailPage() {
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <div className="flex items-center gap-2 text-sm text-gray-500 mb-1">
                     <Shield className="h-4 w-4" />
@@ -353,11 +353,11 @@ export default function GuestComplaintDetailPage() {
                       key={msg.id}
                       className={`p-4 rounded-lg ${
                         msg.senderType === 'COMPLAINANT'
-                          ? 'bg-blue-50 ml-8'
-                          : 'bg-gray-100 mr-8'
+                          ? 'bg-blue-50 ml-4 sm:ml-8'
+                          : 'bg-gray-100 mr-4 sm:mr-8'
                       }`}
                     >
-                      <div className="flex items-center gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
                         <User className="h-4 w-4" />
                         <span className="font-medium text-sm">
                           {msg.senderType === 'COMPLAINANT' ? 'You' : msg.senderRole}
@@ -372,15 +372,15 @@ export default function GuestComplaintDetailPage() {
                 )}
               </div>
 
-              <form onSubmit={handleSendMessage} className="flex gap-2">
+              <form onSubmit={handleSendMessage} className="flex flex-col gap-2 sm:flex-row">
                 <Textarea
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   placeholder="Type your message..."
                   rows={3}
-                  className="flex-1"
+                  className="flex-1 min-w-0"
                 />
-                <Button type="submit" disabled={sendingMessage || !newMessage.trim()} className="self-end">
+                <Button type="submit" disabled={sendingMessage || !newMessage.trim()} className="self-end w-full sm:w-auto">
                   {sendingMessage ? "Sending..." : (
                     <>
                       <Send className="mr-2 h-4 w-4" />
