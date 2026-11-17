@@ -986,9 +986,9 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
             {/* Complaint Details */}
             <Card>
               <CardHeader>
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
                       <Badge className={getStatusColor(complaint.status)}>
                         {complaint.status === 'Under Investigation' ? 'በምርመራ ላይ ነዉ' : 
                          complaint.status === 'Assigned to Department' ? 'ለስራ ክፍሉ የተላከ ቅሬታ' : 
@@ -999,7 +999,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                       </Badge>
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2 sm:justify-end">
                     {isFeedbackStaff && (
                       <>
                         {(complaint.category === 'Administrative Complaints' || complaint.category === 'አስተዳደራዊ ጥቆማ' || complaint.category === 'አስተዳደራዊ ቅሬታ') ? (

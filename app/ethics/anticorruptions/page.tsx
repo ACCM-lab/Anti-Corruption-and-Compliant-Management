@@ -882,9 +882,9 @@ export default function AntiCorruptionsPage() {
                       className="hover:shadow-lg transition-shadow"
                     >
                       <CardHeader className="pb-3">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1 cursor-pointer" onClick={() => router.push(`/ethics/anticorruption/${report.id}`)}>
-                            <div className="flex items-center gap-2 mb-2">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                          <div className="flex-1 min-w-0 cursor-pointer" onClick={() => router.push(`/ethics/anticorruption/${report.id}`)}>
+                            <div className="flex flex-wrap items-center gap-2 mb-2">
                               <Badge className={getStatusColor(report.status)}>
                                 {report.status.replace(/_/g, ' ')}
                               </Badge>
@@ -892,10 +892,10 @@ export default function AntiCorruptionsPage() {
                                 {report.priority}
                               </Badge>
                             </div>
-                            <CardTitle className="text-lg mb-1">{report.subject}</CardTitle>
-                            <p className="text-sm text-gray-600">{report.category}</p>
+                            <CardTitle className="text-lg mb-1 break-words">{report.subject}</CardTitle>
+                            <p className="text-sm text-gray-600 break-words">{report.category}</p>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                             <Button
                               variant="outline"
                               size="sm"

@@ -350,7 +350,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       <DashboardLayout>
         <div className="space-y-6">
           {/* Header */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
               variant="ghost"
               onClick={() => router.back()}
@@ -360,13 +360,13 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
               Back
             </Button>
             <div className="flex-1">
-              <h1 className="text-3xl font-bold text-gray-900">Complaint Details</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Complaint Details</h1>
               <p className="text-gray-600 mt-1">{complaint.referenceNumber}</p>
             </div>
             {isEthicsAntiCorruption() && (
               <>
                 {!isEditing ? (
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       onClick={handleEdit}
                       className="gap-2"
@@ -403,7 +403,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     )}
                   </div>
                 ) : (
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button
                       variant="outline"
                       onClick={handleCancelEdit}
