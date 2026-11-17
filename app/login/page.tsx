@@ -279,18 +279,6 @@ function LoginPageInner() {
               padding: "40px",
             }}
           >
-            {/* Organization Title */}
-            <div
-              style={{
-                fontSize: 28,
-                fontWeight: 700,
-                color: "#FFFFFF",
-                marginBottom: 8,
-                lineHeight: 1.3,
-              }}
-            >
-              Federal Civil Service Commission
-            </div>
 
             {/* System Title */}
             <div
@@ -398,15 +386,7 @@ function LoginPageInner() {
                   marginBottom: 8,
                 }}
               >
-                Welcome to FCSC
-              </div>
-              <div
-                style={{
-                  fontSize: 14,
-                  color: "#64748B",
-                }}
-              >
-                Federal Civil Service Commission
+                Welcome
               </div>
             </div>
 
