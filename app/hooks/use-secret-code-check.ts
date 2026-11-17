@@ -39,7 +39,7 @@ export function useSecretCodeCheck(currentPath: string) {
         isCheckingRef.current = true;
 
         const token = readToken();
-        const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
+        const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

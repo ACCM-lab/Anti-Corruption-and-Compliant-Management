@@ -43,7 +43,7 @@ export default function EndUserDashboardPage() {
       let unreadNotifications = 0;
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token');
-        const res = await fetch('${API_ORIGIN}/api/notifications/unread-count', {
+        const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok) {
@@ -59,7 +59,7 @@ export default function EndUserDashboardPage() {
       let recentNotifs: any[] = [];
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token');
-        const res = await fetch('${API_ORIGIN}/api/notifications?page=1&limit=3', {
+        const res = await fetch(`${API_ORIGIN}/api/notifications?page=1&limit=3`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok) {

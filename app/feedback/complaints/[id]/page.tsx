@@ -264,7 +264,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       
-      const response = await fetch('${API_ORIGIN}/api/users', {
+      const response = await fetch(`${API_ORIGIN}/api/users`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },

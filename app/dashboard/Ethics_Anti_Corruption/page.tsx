@@ -28,7 +28,7 @@ const checkSecretCodeAndNavigate = async (targetUrl: string, router: any) => {
   console.log('Not verified, checking secret code status...');
   try {
     const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-    const response = await fetch('${API_ORIGIN}/api/secret-code/status', {
+    const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
       headers: {
         'Authorization': `Bearer ${token}`,
       },

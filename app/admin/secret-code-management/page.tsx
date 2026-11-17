@@ -56,7 +56,7 @@ export default function SecretCodeManagementPage() {
     setLoading(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
-      const response = await fetch("${API_ORIGIN}/api/secret-code/users", {
+      const response = await fetch(`${API_ORIGIN}/api/secret-code/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

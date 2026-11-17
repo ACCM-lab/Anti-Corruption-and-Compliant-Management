@@ -227,7 +227,7 @@ export default function AppHeader() {
 
     try {
       // Fetch workflow notifications (includes commissioner decision notifications with type and relatedId)
-      const workflowRes = await fetch('${API_ORIGIN}/api/workflow/user-notifications', {
+      const workflowRes = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, {
         headers: {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),

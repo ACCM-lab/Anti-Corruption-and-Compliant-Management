@@ -38,7 +38,7 @@ export default function ReportsPage() {
       try {
         const token = readToken();
         // TODO: Create backend endpoint for reports
-        // const response = await fetch('${API_ORIGIN}/api/ethics/reports', {
+        // const response = await fetch(`${API_ORIGIN}/api/ethics/reports`, {
         //   headers: {
         //     'Authorization': `Bearer ${token}`,
         //   },

@@ -50,7 +50,7 @@ export default function DepartmentInboxPage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       const url = statusFilter === "all" 
-        ? '${API_ORIGIN}/api/ethics/department/complaints/inbox'
+        ? `${API_ORIGIN}/api/ethics/department/complaints/inbox`
         : `${API_ORIGIN}/api/ethics/department/complaints/inbox?status=${statusFilter}`;
       
       const response = await fetch(url, {

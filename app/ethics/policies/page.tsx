@@ -40,7 +40,7 @@ export default function PoliciesPage() {
     const fetchPolicies = async () => {
       try {
         const token = readToken();
-        const response = await fetch('${API_ORIGIN}/api/ethics/policies', {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/policies`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

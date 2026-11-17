@@ -63,7 +63,7 @@ export default function NewPolicyPage() {
 
       const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
-      const response = await fetch('${API_ORIGIN}/api/ethics/policies', {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/policies`, {
         method: 'POST',
         headers,
         body: formDataToSend,

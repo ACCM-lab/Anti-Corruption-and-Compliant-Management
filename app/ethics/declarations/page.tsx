@@ -43,7 +43,7 @@ export default function DeclarationsPage() {
     const fetchDeclarations = async () => {
       try {
         const token = readToken();
-        const response = await fetch('${API_ORIGIN}/api/ethics/declarations', {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/declarations`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

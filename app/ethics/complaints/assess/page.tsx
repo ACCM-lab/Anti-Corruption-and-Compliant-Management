@@ -49,7 +49,7 @@ export default function ComplaintAssessmentPage() {
   const fetchRegisteredComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || ""
-      const response = await fetch('${API_ORIGIN}/api/ethics/anticorruption/reports?status=Registered', {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=Registered`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },

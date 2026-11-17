@@ -535,6 +535,7 @@ export class FeedbackService {
         },
         departmentalResponse: true,
         attachments: true,
+        investigation: true,
       },
     });
 
