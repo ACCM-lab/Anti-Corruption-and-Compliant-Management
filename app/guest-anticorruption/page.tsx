@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/ca
 import { Send, CheckCircle, Paperclip } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { API_ORIGIN } from "@/app/lib/api";
+import { isValidEthiopianPhone, isValidGmail, isValidFullName } from "@/app/lib/validation";
 
 export default function GuestAntiCorruptionPage() {
   const router = useRouter();
@@ -63,6 +64,24 @@ export default function GuestAntiCorruptionPage() {
     if (!consentDeclaration) {
       console.log('Validation failed: Consent not checked');
       setReportMsg("You must agree to the declaration.");
+      setReportLoading(false);
+      return;
+    }
+
+    if (reportData.complainantName && !isValidFullName(reportData.complainantName)) {
+      setReportMsg("Full name must include first and last name (letters only).");
+      setReportLoading(false);
+      return;
+    }
+
+    if (reportData.complainantEmail && !isValidGmail(reportData.complainantEmail)) {
+      setReportMsg("Email must be a valid Gmail address (@gmail.com).");
+      setReportLoading(false);
+      return;
+    }
+
+    if (reportData.complainantPhone && !isValidEthiopianPhone(reportData.complainantPhone)) {
+      setReportMsg("Phone number must be Ethiopian format (+251... or 09...).");
       setReportLoading(false);
       return;
     }

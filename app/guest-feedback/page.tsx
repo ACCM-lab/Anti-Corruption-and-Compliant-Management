@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { API_ORIGIN } from "@/app/lib/api";
+import { isValidEthiopianPhone, isValidGmail, isValidFullName } from "@/app/lib/validation";
 
 export default function GuestFeedbackPage() {
   const router = useRouter();
@@ -93,6 +94,24 @@ export default function GuestFeedbackPage() {
 
     if (!feedbackData.consentDeclaration) {
       setFeedbackMsg("You must agree to the declaration.");
+      setFeedbackLoading(false);
+      return;
+    }
+
+    if (feedbackData.complainantName && !isValidFullName(feedbackData.complainantName)) {
+      setFeedbackMsg("Full name must include first and last name (letters only).");
+      setFeedbackLoading(false);
+      return;
+    }
+
+    if (feedbackData.complainantEmail && !isValidGmail(feedbackData.complainantEmail)) {
+      setFeedbackMsg("Email must be a valid Gmail address (@gmail.com).");
+      setFeedbackLoading(false);
+      return;
+    }
+
+    if (feedbackData.complainantPhone && !isValidEthiopianPhone(feedbackData.complainantPhone)) {
+      setFeedbackMsg("Phone number must be Ethiopian format (+251... or 09...).");
       setFeedbackLoading(false);
       return;
     }
