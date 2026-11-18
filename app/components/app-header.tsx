@@ -831,7 +831,7 @@ export default function AppHeader() {
             flexShrink: 0,
           }}>
             <img
-              src="/gallery/ecsc.jpg"
+              src="/gallery/cc.png"
               alt="FCSC Logo"
               style={{
                 width: '100%',
