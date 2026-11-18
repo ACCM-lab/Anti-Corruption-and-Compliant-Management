@@ -23,7 +23,9 @@ const KEY_TS = "auth:ts";
 export function saveAuthSession(token: string, user?: StoredUser | null) {
   if (typeof window === "undefined") return;
   try {
-    // Keep existing app's token keys for compatibility
+    // NOTE: During the cookie-auth migration the token is still mirrored to
+    // localStorage so existing Bearer-based API calls keep working. The
+    // httpOnly cookie set by the backend is the preferred auth path.
     window.localStorage.setItem(KEY_TOKEN_PRIMARY, token);
     window.localStorage.setItem(KEY_TOKEN_ALT_1, token);
     window.localStorage.setItem(KEY_TOKEN_ALT_2, token);
@@ -31,11 +33,22 @@ export function saveAuthSession(token: string, user?: StoredUser | null) {
     // Persist backend user object if provided
     if (user) {
       window.localStorage.setItem(KEY_USER, JSON.stringify(user));
-    }
 
-    // Persist decoded payload for quick access
-    const payload = decodeJwt(token);
-    if (payload) {
+      // Persist a payload-shaped object for quick client-side access
+      const payload = {
+        sub: user.id,
+        id: user.id,
+        userId: user.id,
+        email: user.email,
+        role: user.role,
+        roles: user.roles,
+        userType: user.userType,
+        departmentId: user.departmentId ?? null,
+        departmentName: user.departmentName ?? null,
+        position: user.position,
+        firstName: user.firstName,
+        lastName: user.lastName,
+      };
       window.localStorage.setItem(KEY_PAYLOAD, JSON.stringify(payload));
     }
 
@@ -53,7 +66,9 @@ export function clearAuthSession() {
     window.localStorage.removeItem(KEY_USER);
     window.localStorage.removeItem(KEY_PAYLOAD);
     window.localStorage.removeItem(KEY_TS);
-    // Don't remove tokens here in case the app controls sign-out elsewhere.
+    window.localStorage.removeItem(KEY_TOKEN_PRIMARY);
+    window.localStorage.removeItem(KEY_TOKEN_ALT_1);
+    window.localStorage.removeItem(KEY_TOKEN_ALT_2);
   } catch {}
 }
 

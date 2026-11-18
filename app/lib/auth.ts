@@ -115,29 +115,56 @@ function normalizeRoleString(r: string): UserRole | null {
   return null;
 }
 
-// Get all user roles from token
-export function getCurrentUserRoles(): UserRole[] {
-  const token = readToken();
-  if (!token) return [];
-  const decoded = decodeJwt(token);
-  if (!decoded) return [];
+// Read the stored user profile persisted at login (cookie-based sessions have no readable token)
+function getStoredUser(): any | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem("auth:user");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
+// Get all user roles
+export function getCurrentUserRoles(): UserRole[] {
   const candidates: string[] = [];
 
-  if (typeof decoded.role === "string") candidates.push(decoded.role);
-  if (Array.isArray(decoded.role)) candidates.push(...decoded.role);
-
-  if (Array.isArray(decoded.roles)) {
-    for (const r of decoded.roles) {
-      if (typeof r === "string") candidates.push(r);
-      else if (r && typeof r.name === "string") candidates.push(r.name);
+  // Prefer the stored user profile
+  const user = getStoredUser();
+  if (user) {
+    const roles = user.roles ?? user.role;
+    if (typeof roles === "string") candidates.push(roles);
+    else if (Array.isArray(roles)) {
+      for (const r of roles) {
+        if (typeof r === "string") candidates.push(r);
+        else if (r && typeof r.name === "string") candidates.push(r.name);
+      }
     }
   }
 
-  if (decoded.realm_access?.roles) candidates.push(...decoded.realm_access.roles);
-  if (decoded.resource_access) {
-    for (const v of Object.values(decoded.resource_access)) {
-      if (Array.isArray(v?.roles)) candidates.push(...v.roles);
+  // Fallback: decode roles from a legacy stored token
+  if (!candidates.length) {
+    const token = readToken();
+    if (!token) return [];
+    const decoded = decodeJwt(token);
+    if (!decoded) return [];
+
+    if (typeof decoded.role === "string") candidates.push(decoded.role);
+    if (Array.isArray(decoded.role)) candidates.push(...decoded.role);
+
+    if (Array.isArray(decoded.roles)) {
+      for (const r of decoded.roles) {
+        if (typeof r === "string") candidates.push(r);
+        else if (r && typeof r.name === "string") candidates.push(r.name);
+      }
+    }
+
+    if (decoded.realm_access?.roles) candidates.push(...decoded.realm_access.roles);
+    if (decoded.resource_access) {
+      for (const v of Object.values(decoded.resource_access)) {
+        if (Array.isArray(v?.roles)) candidates.push(...v.roles);
+      }
     }
   }
 
@@ -189,6 +216,8 @@ export function getCurrentUserPrimaryRole(): UserRole {
 
 // Get current user ID
 export function getCurrentUserId(): string | null {
+  const user = getStoredUser();
+  if (user?.id) return String(user.id);
   const token = readToken();
   if (!token) return null;
   const decoded = decodeJwt(token);
@@ -197,6 +226,8 @@ export function getCurrentUserId(): string | null {
 }
 
 export function getCurrentUserEmail(): string | null {
+  const user = getStoredUser();
+  if (user?.email) return String(user.email);
   const token = readToken();
   if (!token) return null;
   const decoded = decodeJwt(token);
@@ -205,6 +236,8 @@ export function getCurrentUserEmail(): string | null {
 }
 
 export function getCurrentUserPosition(): string | null {
+  const user = getStoredUser();
+  if (user?.position) return String(user.position);
   const token = readToken();
   if (!token) return null;
   const decoded = decodeJwt(token);
@@ -213,6 +246,12 @@ export function getCurrentUserPosition(): string | null {
 }
 
 export function getCurrentUserName(): string | null {
+  const user = getStoredUser();
+  if (user) {
+    const full = [user.firstName, user.lastName].filter(Boolean).join(" ").trim();
+    if (full) return full;
+    if (user.name) return String(user.name);
+  }
   const token = readToken();
   if (!token) return null;
   const decoded = decodeJwt(token);
@@ -227,6 +266,8 @@ export function getCurrentUserName(): string | null {
 }
 
 export function getCurrentUserPhone(): string | null {
+  const user = getStoredUser();
+  if (user?.phone) return String(user.phone);
   const token = readToken();
   if (!token) return null;
   const decoded = decodeJwt(token);

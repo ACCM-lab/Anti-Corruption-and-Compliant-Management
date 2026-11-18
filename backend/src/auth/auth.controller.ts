@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Res, UseGuards, Req } from "@nestjs/common"
+import { Controller, Post, Get, Body, Res, UseGuards, Req } from "@nestjs/common"
 import { ApiTags, ApiOperation, ApiResponse, ApiBody, ApiBearerAuth } from "@nestjs/swagger"
 import { AuthService } from "./auth.service"
 import { RegisterDto } from "./dto/register.dto"
@@ -70,6 +70,14 @@ async login(
   async logout(@Res({ passthrough: true }) res: Response) {
     res.clearCookie("access_token", { path: "/" })
     return { message: "Logged out successfully" }
+  }
+
+  @ApiOperation({ summary: "Get current authenticated user" })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @Get("me")
+  me(@Req() req: Request) {
+    return req.user;
   }
 
    @ApiOperation({ summary: "Change user password" })
