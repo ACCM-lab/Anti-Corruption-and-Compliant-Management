@@ -342,36 +342,12 @@ function LoginPageInner() {
             maxWidth: "min(400px, 66.6667%)",
             zoom: 1.5,
             background: "#FFFFFF",
-            borderRadius: 20,
+            borderRadius: 0,
             boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
             padding: isSmallMobile ? 24 : isMobile ? 32 : 40,
             margin: isMobile ? '24px 0' : 0,
           }}
         >
-            {/* Welcome Logo */}
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: "50%",
-                background: "#0B2F65",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                margin: "0 auto 24px",
-              }}
-            >
-              <img
-                src="/gallery/c.png"
-                alt="Government Icon"
-                style={{
-                  width: 36,
-                  height: 36,
-                  objectFit: "contain",
-                }}
-              />
-            </div>
-
             {/* Welcome Text */}
             <div
               style={{
