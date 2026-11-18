@@ -70,7 +70,11 @@ export function decodeJwt(token: string): DecodedJwt | null {
       typeof window !== "undefined"
         ? atob(payload)
         : Buffer.from(payload, "base64").toString("utf8");
-    return JSON.parse(json);
+    const parsed = JSON.parse(json);
+    if (parsed && typeof parsed.exp === "number" && parsed.exp * 1000 <= Date.now()) {
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -163,7 +167,7 @@ export function getCurrentUserRoles(): UserRole[] {
     if (frontendRole) mapped.add(frontendRole);
   }
 
-  return mapped.size ? Array.from(mapped) : ["employee"];
+  return Array.from(mapped);
 }
 
 // Get primary role (highest priority)
