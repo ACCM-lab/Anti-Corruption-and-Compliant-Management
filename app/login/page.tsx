@@ -592,7 +592,7 @@ function LoginPageInner() {
                 <div
                   style={{
                     background: "#F5F0E6",
-                    borderRadius: 12,
+                    borderRadius: 0,
                     padding: "clamp(20px, 6vw, 32px)",
                     maxWidth: 500,
                     width: "90%",
