@@ -54,7 +54,7 @@ export class SubmissionsController {
   @ApiOperation({ summary: 'List submissions (Ethics & Anti-Corruption only)' })
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(UserRole.Ethics_Anti_Corruption, UserRole.Commissioner)
+  @Roles(UserRole.Ethics_Anti_Corruption, UserRole.OrgHead)
   @Get()
   async list(
     @Query('type') type?: SubmissionType,

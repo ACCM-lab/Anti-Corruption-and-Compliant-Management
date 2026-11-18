@@ -107,9 +107,9 @@ export default function VoiceboxDashboardPage() {
 
       const apiBase = API_ORIGIN.replace(/\/$/, '');
 
-      // Oversight roles (admins, directors, department heads, commissioners)
+      // Oversight roles (admins, directors, department heads, org heads)
       // should be able to view all submissions, not just their own.
-      const isCommissioner = roles.some((r) => /(COMMISSIONER)/.test(r));
+      const isCommissioner = roles.some((r) => /(ORGHEAD|COMMISSIONER)/.test(r));
       const isOversightRole = isAdminOrDirector || isDeptHead || isCommissioner;
 
       // For regular feedback senders: "sent" tab shows their own submissions,

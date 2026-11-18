@@ -79,7 +79,7 @@ export default function VerticalNavigation() {
       );
       setIsHr(roles.includes("hr"));
       setIsCommissioner(
-        roles.includes("commissioner") ||
+        roles.includes("orghead") ||
         roles.includes("commissionor")
       );
       setIsEthicsOfficer(roles.includes("ethics_officer"));

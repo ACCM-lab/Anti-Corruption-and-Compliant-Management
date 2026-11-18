@@ -36,7 +36,7 @@ export default function CommissionerApprovedComplaintsPage() {
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
     // Allow access to commissioner role
-    if (role !== "commissioner" && role !== "admin") {
+    if (role !== "orghead" && role !== "admin") {
       router.replace("/dashboard/Commissioner");
     }
   }, [router]);

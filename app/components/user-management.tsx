@@ -121,7 +121,7 @@ export function UserManagement() {
     const roleMap: Partial<Record<UserRole, string>> = {
       ADMIN: language === "en" ? "Admin" : "አስተዳዳሪ",
       Department_Head: language === "en" ? "Department Head" : "የክፍል ኃላፊ",
-      Commissioner: language === "en" ? "Commissioner" : "ኮሚሽነር",
+      OrgHead: "OrgHead",
       END_USER: language === "en" ? "End User" : "የመጨረሻ ተጠቃሚ",
       Driver: language === "en" ? "Driver" : "ሹፌር",
       Maintenace_Team: language === "en" ? "Maintenance Team" : "የጥገና ቡድን",
@@ -142,7 +142,7 @@ export function UserManagement() {
         return "secondary"
       case "Department_Head":
         return "default"
-      case "Commissioner":
+      case "OrgHead":
         return "destructive"
       case "END_USER":
       default:
@@ -736,7 +736,7 @@ const handleDeleteUser = async (userId: string) => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{language === "en" ? "All Roles" : "ሁሉም"}</SelectItem>
-                  <SelectItem value="Commissioner">{language === "en" ? "Commissioner" : "ኮሚሽነር"}</SelectItem>
+                  <SelectItem value="OrgHead">OrgHead</SelectItem>
                   <SelectItem value="ADMIN">{language === "en" ? "Admin" : "አስተዳዳሪ"}</SelectItem>
                   <SelectItem value="END_USER">{language === "en" ? "User" : "ተጠቃሚ"}</SelectItem>
                   <SelectItem value="Department_Head">{language === "en" ? "Dept Head" : "ክፍል"}</SelectItem>

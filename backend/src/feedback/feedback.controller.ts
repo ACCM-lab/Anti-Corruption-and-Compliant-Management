@@ -93,7 +93,7 @@ export class FeedbackController {
     const isFeedbackManager = userRoles.includes('Feedback_Complaint_Manager') || userRoles.includes('feedback_complaint_manager');
     const isFeedbackOfficer = userRoles.includes('Feedback_Complaint_Officer') || userRoles.includes('feedback_complaint_officer');
     const isAdministrativeComplaintsTeam = userRoles.includes('Administrative_Complaints_Team');
-    const isCommissioner = userRoles.includes('Commissioner') || userRoles.includes('commissioner');
+    const isCommissioner = userRoles.includes('OrgHead') || userRoles.includes('orghead');
     const isFeedbackStaff = isFeedbackManager || isFeedbackOfficer || isAdministrativeComplaintsTeam || isCommissioner;
     const isDepartmentHead = userRoles.includes('Department_Head') || userRoles.includes('department_head');
     return this.feedbackService.findAllFeedback({ status, category, priority, search, userId, isFeedbackStaff, isDepartmentHead });

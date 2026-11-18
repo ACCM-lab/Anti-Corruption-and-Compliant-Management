@@ -43,7 +43,7 @@ export function UserDetails({ user, onClose }: UserDetailsProps) {
         return "secondary"
       case "Department_Head":
         return "default"
-      case "Commissioner":
+      case "OrgHead":
         return "destructive"
       case "END_USER":
         return "secondary"
@@ -56,7 +56,7 @@ export function UserDetails({ user, onClose }: UserDetailsProps) {
     const map: Partial<Record<UserRole, string>> = {
       ADMIN: "Admin",
       Department_Head: "Department Head",
-      Commissioner: "Commissioner",
+      OrgHead: "OrgHead",
       END_USER: "End User",
       Driver: "Driver",
       Maintenace_Team: "Maintenance Team",

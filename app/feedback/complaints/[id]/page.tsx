@@ -168,7 +168,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setIsFeedbackManager(roles.includes("feedback_complaint_manager"));
     setIsFeedbackOfficer(roles.includes("feedback_complaint_officer"));
     setIsAdministrativeComplaintsTeam(roles.some((r: string) => r.toLowerCase().includes("administrative")));
-    setIsCommissioner(roles.includes("commissioner"));
+    setIsCommissioner(roles.includes("orghead"));
     setIsDepartmentHead(roles.includes("department_head"));
     fetchComplaint();
   }, [params.id]);
@@ -1345,7 +1345,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                       const role = message.senderRole || '';
                       const roleLower = role.toLowerCase();
                       
-                      if (roleLower.includes('commissioner')) {
+                      if (roleLower.includes('orghead')) {
                         return 'Authorized Comment - Commissioner';
                       } else if (roleLower.includes('manager')) {
                         return 'Authorized Comment - Manager';

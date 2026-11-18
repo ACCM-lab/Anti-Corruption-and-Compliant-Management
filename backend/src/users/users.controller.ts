@@ -58,7 +58,7 @@ export class UsersController {
   @ApiQuery({ name: "limit", required: false, type: Number })
   @ApiQuery({ name: "role", required: false, enum: UserRole })
   @ApiQuery({ name: "search", required: false, type: String })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner, UserRole.Department_Head, UserRole.Ethics_Anti_Corruption, UserRole.END_USER, UserRole.Ethics_Officer, UserRole.Feedback_Complaint_Manager, UserRole.Feedback_Complaint_Officer, UserRole.Administrative_Complaints_Team)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead, UserRole.Department_Head, UserRole.Ethics_Anti_Corruption, UserRole.END_USER, UserRole.Ethics_Officer, UserRole.Feedback_Complaint_Manager, UserRole.Feedback_Complaint_Officer, UserRole.Administrative_Complaints_Team)
   @Get()
   findAll(
     @Query("page", new DefaultValuePipe(1), ParseIntPipe) page?: number,
@@ -140,7 +140,7 @@ export class UsersController {
   // Roles endpoints
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "List all available roles" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Get("roles")
   listRoles() {
     return { roles: Object.values(UserRole) };
@@ -149,7 +149,7 @@ export class UsersController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "Set a user's roles" })
   @ApiResponse({ status: 200, description: "User roles updated" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Patch(":id/role")
   setRole(@Param("id") id: string, @Body() dto: SetRoleDto) {
     return this.usersService.setRoles(id, [dto.role as any]);
@@ -168,7 +168,7 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "Update user" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Patch(":id")
   update(@Param("id") id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.update(id, updateUserDto);
@@ -176,7 +176,7 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "Reset user's password to default (password123)" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Patch(":id/reset-password")
   resetPassword(@Param("id") id: string) {
     return this.usersService.resetPasswordToDefault(id);
@@ -184,7 +184,7 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "Update user's account status (ENABLED/DISABLED)" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Patch(":id/account-status")
   updateAccountStatus(
     @Param("id") id: string,
@@ -198,7 +198,7 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @ApiOperation({ summary: "Deactivate user" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Delete(":id")
   remove(@Param("id") id: string) {
     return this.usersService.remove(id);

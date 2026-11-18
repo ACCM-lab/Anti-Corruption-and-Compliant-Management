@@ -1044,7 +1044,7 @@ export class EthicsService {
     const isInternalUser = userRoles && userRoles.some(role => 
       role.includes('Ethics_Anti_Corruption') ||
       role.includes('Ethics_Officer') ||
-      role.includes('Commissioner') ||
+      role.includes('OrgHead') ||
       role.includes('admin')
     );
 

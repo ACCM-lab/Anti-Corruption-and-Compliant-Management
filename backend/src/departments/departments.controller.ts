@@ -17,7 +17,7 @@ export class DepartmentsController {
 
   @ApiOperation({ summary: "Create a new department" })
   @ApiResponse({ status: 201, description: "Department created successfully" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Post()
   create(@Body() createDto: CreateDepartmentDto) {
     return this.departmentsService.create(createDto)
@@ -37,21 +37,21 @@ export class DepartmentsController {
   }
 
   @ApiOperation({ summary: 'Get department by ID' })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner, UserRole.Department_Head)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead, UserRole.Department_Head)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.departmentsService.findById(id);
   }
 
   @ApiOperation({ summary: "Update department" })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Patch(":id")
   update(@Param('id') id: string, @Body() updateDto: UpdateDepartmentDto) {
     return this.departmentsService.update(id, updateDto)
   }
 
   @ApiOperation({ summary: 'Deactivate department' })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead)
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.departmentsService.deactivate(id);

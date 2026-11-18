@@ -30,7 +30,7 @@ export default function EthicsOfficerDashboardPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "ethics_officer" && role !== "admin" && role !== "commissioner") {
+    if (role !== "ethics_officer" && role !== "admin" && role !== "orghead") {
       router.replace("/dashboard");
     }
   }, [router]);

@@ -102,7 +102,7 @@ export default function PetitionsPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "feedback_complaint_officer" && role !== "admin" && role !== "commissioner") {
+    if (role !== "feedback_complaint_officer" && role !== "admin" && role !== "orghead") {
       router.replace("/dashboard");
     }
   }, [router]);

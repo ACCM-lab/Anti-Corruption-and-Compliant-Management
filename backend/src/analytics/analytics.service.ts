@@ -12,8 +12,8 @@ export class AnalyticsService {
 
     // User metrics
     const [totalUsers, activeUsers] = await Promise.all([
-      userRole === UserRole.ADMIN || userRole === UserRole.Commissioner ? this.prisma.user.count() : 0,
-      userRole === UserRole.ADMIN || userRole === UserRole.Commissioner
+      userRole === UserRole.ADMIN || userRole === UserRole.OrgHead ? this.prisma.user.count() : 0,
+      userRole === UserRole.ADMIN || userRole === UserRole.OrgHead
         ? this.prisma.user.count({ where: { isActive: true } })
         : 0,
     ])

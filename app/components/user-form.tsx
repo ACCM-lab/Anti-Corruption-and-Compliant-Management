@@ -134,8 +134,8 @@ export function UserForm({ onClose, user }: UserFormProps) {
       for (const k of activities) if (mod.activities.some(a=>a.key===k)) map[moduleKey][k] = true
     }
 
-    // Commissioner: everything
-    if (role === 'Commissioner') {
+    // OrgHead: everything
+    if (role === 'OrgHead') {
       for (const mod of PERMISSION_MODULES) {
         map[mod.key] = Object.fromEntries(mod.activities.map(a => [a.key, true])) as Record<string, boolean>
       }
@@ -292,7 +292,7 @@ export function UserForm({ onClose, user }: UserFormProps) {
   }, [])
 
   const baseRoles = [
-    { value: "Commissioner", label: language === "en" ? "Commissioner" : "ኮሚሽነር" },
+    { value: "OrgHead", label: "OrgHead" },
     { value: "ADMIN", label: language === "en" ? "Admin" : "አስተዳዳሪ" },
     { value: "Department_Head", label: language === "en" ? "Department Head" : "የክፍል ኃላፊ" },
     { value: "END_USER", label: language === "en" ? "End User" : "የመጨረሻ ተጠቃሚ" },
@@ -878,7 +878,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-5 h-5 rounded-full ${
-                          role.value === 'Commissioner' ? 'bg-purple-500' :
+                          role.value === 'OrgHead' ? 'bg-purple-500' :
                           role.value === 'ADMIN' ? 'bg-red-500' :
                           role.value === 'Asset_Manager' ? 'bg-green-500' :
                           role.value === 'Department_Head' ? 'bg-blue-500' :

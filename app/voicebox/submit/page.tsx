@@ -28,7 +28,7 @@ export default function VoiceboxSubmitPage() {
   const [staffInvolved, setStaffInvolved] = useState("");
   const [desiredAction, setDesiredAction] = useState("");
   const [priority, setPriority] = useState("normal");
-  const [receiver, setReceiver] = useState<'user' | 'department_head' | 'commissioner'>('user');
+  const [receiver, setReceiver] = useState<'user' | 'department_head' | 'orghead'>('user');
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -147,7 +147,7 @@ const onSubmit = async (e: React.FormEvent) => {
             <select className="border rounded p-2" value={receiver} onChange={e=>setReceiver(e.target.value as any)}>
               <option value="user">User</option>
               <option value="department_head">Department Head</option>
-              <option value="commissioner">Commissioner</option>
+              <option value="orghead">Commissioner</option>
             </select>
           </div>
         </div>

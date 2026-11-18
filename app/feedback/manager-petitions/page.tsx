@@ -125,7 +125,7 @@ export default function ManagerPetitionsPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "commissioner") {
+    if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "orghead") {
       router.replace("/dashboard");
     }
   }, [router]);
@@ -170,7 +170,7 @@ export default function ManagerPetitionsPage() {
       const data = json.users || json.items || [];
       // Filter for commissioners on client side
       const commissioners = data.filter((user: any) =>
-        user.roles && (user.roles.includes('commissioner') || user.roles.includes('Commissioner'))
+        user.roles && (user.roles.includes('orghead') || user.roles.includes('OrgHead'))
       );
       setCommissioners(commissioners);
     } catch (error) {
@@ -1866,7 +1866,7 @@ export default function ManagerPetitionsPage() {
                               >
                                 <div className="flex items-center justify-between mb-1">
                                   <span className="font-medium text-sm">
-                                    {msg.senderType === 'DEPARTMENT' ? 'Manager' : 'Commissioner'}
+                                    {msg.senderType === 'DEPARTMENT' ? 'Manager' : 'OrgHead'}
                                   </span>
                                   <span className="text-xs text-gray-500">
                                     {new Date(msg.sentAt).toLocaleString()}

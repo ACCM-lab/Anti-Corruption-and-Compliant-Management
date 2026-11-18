@@ -105,7 +105,7 @@ export default function CommissionerReportsPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "commissioner" && role !== "admin") {
+    if (role !== "orghead" && role !== "admin") {
       router.replace("/dashboard");
     }
   }, [router]);

@@ -66,7 +66,7 @@ export default function ApprovedComplaintsPage() {
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
     // Allow access to ethics roles as well
-    if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "commissioner" && role !== "ethics_anti_corruption" && role !== "ethics_officer") {
+    if (role !== "feedback_complaint_manager" && role !== "admin" && role !== "orghead" && role !== "ethics_anti_corruption" && role !== "ethics_officer") {
       router.replace("/dashboard");
     }
   }, [router]);

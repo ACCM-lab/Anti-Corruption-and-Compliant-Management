@@ -269,7 +269,7 @@ export class FeedbackService {
     const commissioners = await this.prisma.user.findMany({
       where: {
         roles: {
-          has: 'Commissioner',
+          has: 'OrgHead',
         },
       },
       select: { id: true },
@@ -549,7 +549,7 @@ export class FeedbackService {
     const isInternalUser = userRoles && userRoles.some(role => 
       role.includes('Feedback_Complaint_Manager') ||
       role.includes('Feedback_Complaint_Officer') ||
-      role.includes('Commissioner') ||
+      role.includes('OrgHead') ||
       role.includes('Administrative_Complaints_Team') ||
       role.includes('Department_Head') ||
       role.includes('admin')
@@ -1531,8 +1531,8 @@ Closure Remarks: ${decisionData.closureRemarks || 'N/A'}`,
                   `Final Petition Status: ${decisionData.finalPetitionStatus}\n\n` +
                   `Closure Remarks:\n${decisionData.closureRemarks}`,
         senderId: userId,
-        senderRole: 'Commissioner',
-        senderType: 'COMMISSIONER',
+        senderRole: 'OrgHead',
+        senderType: 'ORGHEAD',
         messageType: 'SYSTEM',
         visibility: 'INTERNAL_ONLY',
       },
@@ -1844,7 +1844,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
     const commissioners = await this.prisma.user.findMany({
       where: {
         roles: {
-          has: 'Commissioner',
+          has: 'OrgHead',
         },
       },
       select: { id: true },
@@ -1890,7 +1890,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
           complaintId,
           message: `Commissioner approved the investigation report. Comments: ${comments}`,
           senderId: userId,
-          senderRole: 'Commissioner',
+          senderRole: 'OrgHead',
           senderType: 'INTERNAL',
           messageType: 'STATUS_UPDATE',
           visibility: 'INTERNAL_ONLY',
@@ -1936,7 +1936,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
           complaintId,
           message: `Commissioner returned the investigation report for further investigation. Comments: ${comments}`,
           senderId: userId,
-          senderRole: 'Commissioner',
+          senderRole: 'OrgHead',
           senderType: 'INTERNAL',
           messageType: 'STATUS_UPDATE',
           visibility: 'INTERNAL_ONLY',
@@ -1960,7 +1960,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
           complaintId,
           message: `Commissioner rejected the complaint. Comments: ${comments}`,
           senderId: userId,
-          senderRole: 'Commissioner',
+          senderRole: 'OrgHead',
           senderType: 'INTERNAL',
           messageType: 'STATUS_UPDATE',
           visibility: 'INTERNAL_ONLY',

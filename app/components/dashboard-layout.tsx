@@ -65,7 +65,7 @@ function buildSidebarItems(roles: string[]): SidebarItem[] {
 
   // Add GM Submissions for gm/admin
   const lower = roles.map((r) => r.toLowerCase())
-  if (lower.includes("commissioner") || lower.includes("admin")) {
+  if (lower.includes("orghead") || lower.includes("admin")) {
     base.splice(3, 0, { icon: ClipboardList, href: "/gm/submissions", labelKey: "nav.gm_submissions" })
   }
 

@@ -117,7 +117,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    if (role !== "ethics_anti_corruption" && role !== "admin" && role !== "commissioner") {
+    if (role !== "ethics_anti_corruption" && role !== "admin" && role !== "orghead") {
       router.replace("/dashboard");
     }
   }, [router]);

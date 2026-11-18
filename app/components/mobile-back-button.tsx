@@ -25,7 +25,7 @@ export function MobileBackButton({ fallbackPath, className = "" }: MobileBackBut
       
       if (role === "admin") {
         roleFallback = "/dashboard/admin";
-      } else if (role === "commissioner") {
+      } else if (role === "orghead") {
         roleFallback = "/dashboard/Commissioner";
       } else if (role === "feedback_complaint_manager") {
         roleFallback = "/dashboard/feedback-complaint-manager";

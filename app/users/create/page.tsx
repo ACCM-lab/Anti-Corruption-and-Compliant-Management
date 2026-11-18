@@ -13,7 +13,7 @@ export default function CreateUserPage() {
   // Check permissions once on mount
   useEffect(() => {
     const userRoles = getCurrentUserRoles().map(r=>r.toLowerCase())
-    const hasAccess = userRoles.includes("admin") || userRoles.includes("commissioner")
+    const hasAccess = userRoles.includes("admin") || userRoles.includes("orghead")
     
     if (hasAccess) {
       setAllowed(true)

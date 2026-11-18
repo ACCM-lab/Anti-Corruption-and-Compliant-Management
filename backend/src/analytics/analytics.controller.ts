@@ -43,7 +43,7 @@ export class AnalyticsController {
   }
 
   @ApiOperation({ summary: 'Get user analytics' })
-  @Roles(UserRole.ADMIN, UserRole.Commissioner, UserRole.Department_Head)
+  @Roles(UserRole.ADMIN, UserRole.OrgHead, UserRole.Department_Head)
   @Get('users')
   getUserAnalytics(@Request() req) {
     return this.analyticsService.getUserAnalytics();

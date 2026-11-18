@@ -15,7 +15,7 @@ export type UserRole =
   | "employee"
   | "department_head"
   | "manager"
-  | "commissioner"
+  | "orghead"
   | "admin"
   | "feedback_complaint_manager"
   | "feedback_complaint_officer"
@@ -27,7 +27,7 @@ export type UserRole =
 export enum BackendUserRole {
   ADMIN = "ADMIN",
   Department_Head = "Department_Head",
-  Commissioner = "Commissioner",
+  OrgHead = "OrgHead",
   END_USER = "END_USER",
   Feedback_Complaint_Manager = "Feedback_Complaint_Manager",
   Feedback_Complaint_Officer = "Feedback_Complaint_Officer",
@@ -40,7 +40,7 @@ export enum BackendUserRole {
 const backendToFrontendRoleMap: Record<BackendUserRole, UserRole> = {
   [BackendUserRole.ADMIN]: "admin",
   [BackendUserRole.Department_Head]: "department_head",
-  [BackendUserRole.Commissioner]: "commissioner",
+  [BackendUserRole.OrgHead]: "orghead",
   [BackendUserRole.END_USER]: "employee",
   [BackendUserRole.Feedback_Complaint_Manager]: "feedback_complaint_manager",
   [BackendUserRole.Feedback_Complaint_Officer]: "feedback_complaint_officer",
@@ -88,8 +88,8 @@ function normalizeRoleString(r: string): UserRole | null {
   const s = r.toLowerCase();
   // Direct check for Ethics_Officer (exact match from backend)
   if (r === "Ethics_Officer") return "ethics_officer";
-  // Direct check for Commissioner (exact match from backend)
-  if (r === "Commissioner") return "commissioner";
+  // Direct check for OrgHead (exact match from backend, with legacy Commissioner fallback)
+  if (r === "OrgHead" || r === "Commissioner") return "orghead";
   // Direct check for Feedback_Complaint_Manager (exact match from backend)
   if (r === "Feedback_Complaint_Manager") return "feedback_complaint_manager";
   // Direct check for Feedback_Complaint_Officer (exact match from backend)
@@ -100,7 +100,7 @@ function normalizeRoleString(r: string): UserRole | null {
   if (/(^|\W)(dept|department[_-]?head|head)(\W|$)/.test(s)) return "department_head";
   if (/(^|\W)(manager)(\W|$)/.test(s)) return "manager";
   if (/(^|\W)(team[_-]?lead(er)?)(\W|$)/.test(s)) return "manager";
-  if (/(^|\W)(gm|general[_-]?manager|commissioner)(\W|$)/i.test(s)) return "commissioner";
+  if (/(^|\W)(gm|general[_-]?manager|commissioner|orghead|org[_-]?head)(\W|$)/i.test(s)) return "orghead";
   if (/(^|\W)(admin|administrator)(\W|$)/.test(s)) return "admin";
   if (/(^|\W)(ethics[_-]?officer)(\W|$)/i.test(r)) return "ethics_officer";
   if (/(^|\W)(ethics|anti[_-]?corruption|ethics\s*&?\s*anti[- ]corruption)(\W|$)/.test(s)) return "ethics_anti_corruption";
@@ -170,7 +170,7 @@ export function getCurrentUserRoles(): UserRole[] {
 export function getCurrentUserPrimaryRole(): UserRole {
   const all = getCurrentUserRoles();
   if (all.includes("admin")) return "admin";
-  if (all.includes("commissioner")) return "commissioner";
+  if (all.includes("orghead")) return "orghead";
   if (all.includes("feedback_complaint_manager")) return "feedback_complaint_manager";
   if (all.includes("administrative_complaints_team")) return "administrative_complaints_team";
   if (all.includes("manager")) return "manager";

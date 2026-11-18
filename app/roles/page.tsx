@@ -13,7 +13,7 @@ interface RoleLink {
 
 const ROLE_LINKS: RoleLink[] = [
   { role: "admin", label: "Admin Dashboard", href: "/dashboard/admin", description: "System administration" },
-  { role: "commissioner", label: "Commissioner Dashboard", href: "/dashboard/Commissioner", description: "High-level overview" },
+  { role: "orghead", label: "OrgHead Dashboard", href: "/dashboard/Commissioner", description: "High-level overview" },
   { role: "department_head", label: "Department Head", href: "/dashboard/department-head", description: "Department approvals" },
   { role: "employee", label: "Employee Dashboard", href: "/feedback/complaints/approved", description: "Employee portal" },
 ];

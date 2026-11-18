@@ -1,6 +1,6 @@
 import { apiGet, apiPatch, apiPost } from "@/app/lib/api"
 
-export type UserRole = "ADMIN" | "Department_Head" | "Commissioner" | "END_USER" | "Driver" | "Maintenace_Team" | "Announcement_Creator" | "Women_Social_Inclusion" | "Ethics_Anti_Corruption" | "IT_Officer" | "Finance_Department" | "Vehicle_Inspector" | "Administrative_Complaints_Team"
+export type UserRole = "ADMIN" | "Department_Head" | "OrgHead" | "END_USER" | "Driver" | "Maintenace_Team" | "Announcement_Creator" | "Women_Social_Inclusion" | "Ethics_Anti_Corruption" | "IT_Officer" | "Finance_Department" | "Vehicle_Inspector" | "Administrative_Complaints_Team"
 
 export interface UserSummary {
   id: string

@@ -97,7 +97,7 @@ function LoginPageInner() {
       let target = "/dashboard/end-user";
       if (primary === "admin") {
         target = "/dashboard/admin";
-      } else if (primary === "commissioner") {
+      } else if (primary === "orghead") {
         target = "/dashboard/Commissioner";
       } else if (primary === "feedback_complaint_manager") {
         target = "/dashboard/feedback-complaint-manager";
