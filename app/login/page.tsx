@@ -339,7 +339,8 @@ function LoginPageInner() {
         <div
           style={{
             width: "100%",
-            maxWidth: isSmallMobile ? "100%" : "400px",
+            maxWidth: "min(400px, 66.6667%)",
+            zoom: 1.5,
             background: "#FFFFFF",
             borderRadius: 20,
             boxShadow: "0 4px 24px rgba(0, 0, 0, 0.08)",
