@@ -585,6 +585,7 @@ function LoginPageInner() {
                   alignItems: "center",
                   justifyContent: "center",
                   zIndex: 1000,
+                  zoom: 0.6667,
                 }}
                 onClick={() => setShowGuestOptions(false)}
               >
