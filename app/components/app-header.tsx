@@ -864,7 +864,7 @@ export default function AppHeader() {
                 overflow: 'hidden',
                 textOverflow: 'ellipsis'
               }}>
-                Feedback and Complaint Management System
+                Anti-Corruption and Complaints Management System
               </span>
             )}
           </div>
