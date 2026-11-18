@@ -14,9 +14,9 @@ import { QueryClientProvider } from "./components/query-client-provider"
 const HEADER_HEIGHT = 84
 
 export const metadata: Metadata = {
-  title: "ICSDS",
+  title: "ACCMS",
   icons: {
-    icon: "/gallery/ecsc.jpg",
+    icon: "/gallery/cc.png",
   },
 }
 
