@@ -75,7 +75,7 @@ export default function Header() {
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <img
           src="/gallery/ecsc.jpg"
-          alt="FCSC Logo"
+          alt="ACCMS Logo"
           style={{ height: 40, width: 40, objectFit: "cover", borderRadius: 6, border: '1px solid rgba(255,255,255,0.2)' }}
         />
         {/* Home */}

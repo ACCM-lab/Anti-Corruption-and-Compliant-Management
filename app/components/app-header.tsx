@@ -832,7 +832,7 @@ export default function AppHeader() {
           }}>
             <img
               src="/gallery/cc.png"
-              alt="FCSC Logo"
+              alt="ACCMS Logo"
               style={{
                 width: '100%',
                 height: '100%',
@@ -852,7 +852,7 @@ export default function AppHeader() {
               overflow: 'hidden',
               textOverflow: 'ellipsis'
             }}>
-              FCSC
+              ACCMS
             </span>
             {!isSmallMobile && !isMobile && (
               <span style={{ 
