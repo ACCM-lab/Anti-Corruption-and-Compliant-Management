@@ -107,7 +107,7 @@ export default function ComplaintsPage() {
         }
 
         const token = readToken();
-        const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
+        const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -140,7 +140,7 @@ export default function ComplaintsPage() {
       setLoading(true);
       try {
         const token = readToken();
-        const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -177,7 +177,7 @@ export default function ComplaintsPage() {
   const fetchEthicsOfficers = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/users?role=Ethics_Officer`, {
+      const response = await fetch(`${API_ORIGIN}/api/users?role=Ethics_Officer`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -208,7 +208,7 @@ export default function ComplaintsPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assign-investigator`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assign-investigator`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -223,7 +223,7 @@ export default function ComplaintsPage() {
 
       setShowAssignModal(false);
       // Refresh complaints list
-      const complaintsResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, {
+      const complaintsResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },

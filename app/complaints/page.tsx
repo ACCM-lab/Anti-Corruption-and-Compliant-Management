@@ -113,7 +113,7 @@ export default function ComplaintsPage() {
         createdBySub: jwt?.sub,
         department: officeOrDepartment,
       };
-      const r = await fetch('/api/complaints', { method: 'POST', headers, body: JSON.stringify(body) });
+      const r = await fetch('/api/complaints', { credentials: "include", method: 'POST', headers, body: JSON.stringify(body) });
       const d = await r.json();
       if (!r.ok) throw new Error(d?.error || 'Failed to submit');
       setConfirmation({ ref: d?.item?.ref });
@@ -141,7 +141,7 @@ export default function ComplaintsPage() {
       const qs = new URLSearchParams();
       if (statusFilter) qs.set('status', statusFilter);
       if (categoryFilter) qs.set('category', categoryFilter);
-      const r = await fetch(`/api/complaints${qs.toString() ? `?${qs.toString()}` : ''}`, { headers });
+      const r = await fetch(`/api/complaints${qs.toString() ? `?${qs.toString()}` : ''}`, { credentials: "include", headers });
       const d = await r.json();
       setList(Array.isArray(d?.items) ? d.items : []);
     } catch {

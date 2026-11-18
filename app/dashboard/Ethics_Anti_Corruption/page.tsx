@@ -28,7 +28,7 @@ const checkSecretCodeAndNavigate = async (targetUrl: string, router: any) => {
   console.log('Not verified, checking secret code status...');
   try {
     const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-    const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
+    const response = await fetch(`${API_ORIGIN}/api/secret-code/status`, { credentials: "include",
       headers: {
         'Authorization': `Bearer ${token}`,
       },
@@ -130,7 +130,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
           ? { Authorization: `Bearer ${token}` }
           : {};
 
-        const res = await fetch(`${API_BASE}/api/submissions`, { headers });
+        const res = await fetch(`${API_BASE}/api/submissions`, { credentials: "include", headers });
         const data = await res.json().catch(() => []);
         const items: any[] = Array.isArray(data)
           ? data
@@ -171,7 +171,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
           ? { Authorization: `Bearer ${token}` }
           : {};
 
-        const res = await fetch(`${API_BASE}/api/submissions`, { headers });
+        const res = await fetch(`${API_BASE}/api/submissions`, { credentials: "include", headers });
         if (!res.ok) return;
 
         const data = await res.json().catch(() => []);
@@ -212,7 +212,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
           : {};
 
         // Fetch all reports
-        const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { headers });
+        const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { credentials: "include", headers });
         
         if (reportsRes.ok) {
           const reportsData = await reportsRes.json();
@@ -244,7 +244,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
         }
 
         // Fetch investigations for accurate closed cases count
-        const invRes = await fetch(`${API_BASE}/api/ethics/investigations?bypassUserFilter=true`, { headers });
+        const invRes = await fetch(`${API_BASE}/api/ethics/investigations?bypassUserFilter=true`, { credentials: "include", headers });
         if (invRes.ok) {
           const invData = await invRes.json();
           const investigations = Array.isArray(invData) ? invData : [];
@@ -265,7 +265,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
         }
 
         // Fetch approved complaints count from feedback/complaints
-        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints?status=Closed`, { headers });
+        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints?status=Closed`, { credentials: "include", headers });
         let closedComplaintsCount = 0;
         if (complaintsRes.ok) {
           const complaintsData = await complaintsRes.json();

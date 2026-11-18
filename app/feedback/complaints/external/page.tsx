@@ -50,7 +50,7 @@ export default function ExternalComplaintsPage() {
   const fetchComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },

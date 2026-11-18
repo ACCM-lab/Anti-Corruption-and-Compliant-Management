@@ -37,7 +37,7 @@ export default function CommissionerDashboardPage() {
       if (!token) return 0;
       
       const headers: HeadersInit = { Authorization: `Bearer ${token}` };
-      const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+      const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
       if (!complaintsRes.ok) return 0;
       
       const complaintsData = await complaintsRes.json();
@@ -47,7 +47,7 @@ export default function CommissionerDashboardPage() {
       );
       
       // Fetch petitions to filter out complaints with petitions
-      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
       if (!petitionsRes.ok) return approvedComplaints.length;
       
       const petitionsData = await petitionsRes.json();
@@ -76,7 +76,7 @@ export default function CommissionerDashboardPage() {
       if (!token) return 0;
       
       const headers: HeadersInit = { Authorization: `Bearer ${token}` };
-      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
       if (!petitionsRes.ok) return 0;
       
       const petitionsData = await petitionsRes.json();
@@ -99,7 +99,7 @@ export default function CommissionerDashboardPage() {
       if (!token) return 0;
       
       const headers: HeadersInit = { Authorization: `Bearer ${token}` };
-      const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { headers });
+      const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { credentials: "include", headers });
       if (!reportsRes.ok) return 0;
       
       const reportsData = await reportsRes.json();
@@ -122,7 +122,7 @@ export default function CommissionerDashboardPage() {
       if (!token) return 0;
       
       const headers: HeadersInit = { Authorization: `Bearer ${token}` };
-      const adminComplaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+      const adminComplaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
       if (!adminComplaintsRes.ok) return 0;
       
       const adminComplaintsData = await adminComplaintsRes.json();
@@ -155,7 +155,7 @@ export default function CommissionerDashboardPage() {
       
       // Check complaints
       try {
-        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
         if (complaintsRes.ok) {
           const complaintsData = await complaintsRes.json();
           const complaintsArray = Array.isArray(complaintsData) ? complaintsData : (complaintsData?.items || []);
@@ -176,7 +176,7 @@ export default function CommissionerDashboardPage() {
       
       // Check petitions
       try {
-        const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+        const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
         if (petitionsRes.ok) {
           const petitionsData = await petitionsRes.json();
           const petitionsArray = Array.isArray(petitionsData) ? petitionsData : [];

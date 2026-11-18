@@ -73,7 +73,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
         'Content-Type': 'application/json',
       };
 
-      const response = await fetch(`${API_BASE}/api/feedback/complaints/${selectedComplaint.id}/commissioner-review-administrative`, {
+      const response = await fetch(`${API_BASE}/api/feedback/complaints/${selectedComplaint.id}/commissioner-review-administrative`, { credentials: "include",
         method: 'POST',
         headers,
         body: JSON.stringify(commissionerDecision),
@@ -114,7 +114,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
         Authorization: `Bearer ${token}`
       };
 
-      const response = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+      const response = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
       if (response.ok) {
         const data = await response.json();
         const complaintsArray = Array.isArray(data) ? data : (data?.items || []);

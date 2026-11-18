@@ -119,7 +119,7 @@ function LoginPageInner() {
       // Check secret code status before redirecting to dashboard
       console.log("Checking secret code status...");
       try {
-        const statusRes = await fetch(`${API_ORIGIN}/api/secret-code/status`, {
+        const statusRes = await fetch(`${API_ORIGIN}/api/secret-code/status`, { credentials: "include",
           headers: {
             "Authorization": `Bearer ${token}`,
           },
@@ -168,7 +168,7 @@ function LoginPageInner() {
     setComplaintLoading(true);
     setComplaintMsg("");
     try {
-      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/public`, {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/public`, { credentials: "include",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

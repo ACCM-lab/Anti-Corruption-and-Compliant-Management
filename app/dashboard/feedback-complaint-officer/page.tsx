@@ -45,7 +45,7 @@ export default function FeedbackComplaintOfficerDashboardPage() {
           : {};
 
         // Fetch feedback investigations assigned to this officer
-        const investigationsRes = await fetch(`${API_BASE}/api/feedback/investigations`, { headers });
+        const investigationsRes = await fetch(`${API_BASE}/api/feedback/investigations`, { credentials: "include", headers });
         const investigationsData = investigationsRes.ok ? await investigationsRes.json() : [];
         const investigationsCount = Array.isArray(investigationsData) ? investigationsData.length : 0;
 
@@ -57,7 +57,7 @@ export default function FeedbackComplaintOfficerDashboardPage() {
         }).length;
 
         // Fetch petition count
-        const petitionRes = await fetch(`${API_BASE}/api/feedback/petitions/count`, { headers });
+        const petitionRes = await fetch(`${API_BASE}/api/feedback/petitions/count`, { credentials: "include", headers });
         const petitionData = petitionRes.ok ? await petitionRes.json() : 0;
 
         setInvestigationsCount(investigationsCount);

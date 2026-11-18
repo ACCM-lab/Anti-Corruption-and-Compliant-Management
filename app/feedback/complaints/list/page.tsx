@@ -60,7 +60,7 @@ function FeedbackComplaintsListContent() {
   const fetchComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -82,7 +82,7 @@ function FeedbackComplaintsListContent() {
   const markAsViewed = async (complaintId: string) => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      await fetch(`${API_ORIGIN}/api/feedback/complaints/${complaintId}/mark-viewed`, {
+      await fetch(`${API_ORIGIN}/api/feedback/complaints/${complaintId}/mark-viewed`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

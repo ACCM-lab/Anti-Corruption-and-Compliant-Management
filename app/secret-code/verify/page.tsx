@@ -24,7 +24,7 @@ export default function VerifySecretCodePage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
       
-      const res = await fetch(`${API_ORIGIN}/api/secret-code/verify`, {
+      const res = await fetch(`${API_ORIGIN}/api/secret-code/verify`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

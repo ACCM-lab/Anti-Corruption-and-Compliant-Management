@@ -64,7 +64,7 @@ export default function ComplaintScreeningPage() {
   const fetchSubmittedComplaints = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=${filterStatus}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=${filterStatus}`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -83,7 +83,7 @@ export default function ComplaintScreeningPage() {
   const fetchMessages = async (complaintId: string) => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -119,7 +119,7 @@ export default function ComplaintScreeningPage() {
     setScreening(true);
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/screen`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/screen`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -154,7 +154,7 @@ export default function ComplaintScreeningPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/complaints/${selectedComplaint.id}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/complaints/${selectedComplaint.id}/messages`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

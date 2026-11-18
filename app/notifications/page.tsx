@@ -35,7 +35,7 @@ export default function NotificationsPage() {
       setLoading(true)
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching notifications with token:', token ? 'present' : 'missing')
-      const res = await fetch(`${API_ORIGIN}/api/notifications?page=${page}&limit=20`, {
+      const res = await fetch(`${API_ORIGIN}/api/notifications?page=${page}&limit=20`, { credentials: "include",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
       
@@ -60,7 +60,7 @@ export default function NotificationsPage() {
   async function markAsRead(notificationId: string) {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`${API_ORIGIN}/api/notifications/${notificationId}/read`, {
+      await fetch(`${API_ORIGIN}/api/notifications/${notificationId}/read`, { credentials: "include",
         method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
@@ -76,7 +76,7 @@ export default function NotificationsPage() {
   async function markAllAsRead() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`${API_ORIGIN}/api/notifications/read-all`, {
+      await fetch(`${API_ORIGIN}/api/notifications/read-all`, { credentials: "include",
         method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })

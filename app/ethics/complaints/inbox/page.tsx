@@ -53,7 +53,7 @@ export default function DepartmentInboxPage() {
         ? `${API_ORIGIN}/api/ethics/department/complaints/inbox`
         : `${API_ORIGIN}/api/ethics/department/complaints/inbox?status=${statusFilter}`;
       
-      const response = await fetch(url, {
+      const response = await fetch(url, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },

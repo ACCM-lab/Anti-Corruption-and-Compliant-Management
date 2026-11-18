@@ -44,7 +44,7 @@ export default function AntiCorruptionReportsPage() {
   const fetchReports = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },

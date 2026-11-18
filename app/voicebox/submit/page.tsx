@@ -56,7 +56,7 @@ const onSubmit = async (e: React.FormEvent) => {
     };
     console.log()
 
-    const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/submissions`, {
+    const r = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/submissions`, { credentials: "include",
       method: "POST",
       headers,
       body: JSON.stringify(body),

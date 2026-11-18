@@ -31,7 +31,7 @@ export default function CreateSecretCodePage() {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
       
-      const res = await fetch(`${API_ORIGIN}/api/secret-code/create`, {
+      const res = await fetch(`${API_ORIGIN}/api/secret-code/create`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

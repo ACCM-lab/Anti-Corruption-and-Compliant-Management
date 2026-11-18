@@ -43,7 +43,7 @@ export default function ReceivedReportsPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations?status=Report Submitted&bypassUserFilter=true`, { headers });
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations?status=Report Submitted&bypassUserFilter=true`, { credentials: "include", headers });
         if (!response.ok) {
           throw new Error('Failed to fetch investigations');
         }

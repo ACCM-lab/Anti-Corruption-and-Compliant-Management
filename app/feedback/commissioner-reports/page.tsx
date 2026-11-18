@@ -121,7 +121,7 @@ export default function CommissionerReportsPage() {
         ? { Authorization: `Bearer ${token}` }
         : {};
 
-      const response = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+      const response = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
       const data = response.ok ? await response.json() : [];
       // Filter only petitions with final decisions
       const petitionsWithDecisions = data.filter((p: Petition) => 

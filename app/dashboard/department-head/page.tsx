@@ -57,7 +57,7 @@ function DepartmentHeadDashboardContent() {
           const ideasTypes = new Set(["COMPLAINT", "SUGGESTION", "COMPLIMENT", "FEEDBACK"]);
 
           // 1) Submissions sent directly to me
-          const receivedRes = await fetch(`${API_BASE}/api/submissions/mine/received`, {
+          const receivedRes = await fetch(`${API_BASE}/api/submissions/mine/received`, { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           });
 
@@ -80,7 +80,7 @@ function DepartmentHeadDashboardContent() {
           }
 
           // 2) Submissions for my department with no explicit recipient
-          const deptRes = await fetch(`${API_BASE}/api/submissions/mine/department-unassigned`, {
+          const deptRes = await fetch(`${API_BASE}/api/submissions/mine/department-unassigned`, { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           });
 
@@ -109,7 +109,7 @@ function DepartmentHeadDashboardContent() {
 
         // --- Feedback complaints assigned to my department ---
         try {
-          const feedbackRes = await fetch(`${API_BASE}/api/feedback/complaints`, {
+          const feedbackRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           });
 
@@ -141,7 +141,7 @@ function DepartmentHeadDashboardContent() {
 
         // --- Commissioner Decision Notifications ---
         try {
-          const notificationsRes = await fetch(`${API_BASE}/api/user-notifications`, {
+          const notificationsRes = await fetch(`${API_BASE}/api/user-notifications`, { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           });
 

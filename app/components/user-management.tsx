@@ -443,7 +443,7 @@ const handleDeleteUser = async (userId: string) => {
   try {
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL || API_ORIGIN}/api/users/${userId}`,
-      {
+      { credentials: "include",
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -480,7 +480,7 @@ const handleDeleteUser = async (userId: string) => {
   // Reset password function
   const handleResetPassword = async (userEmail: string) => {
     try {
-      const resp = await fetch('/api/auth/forgot-password', {
+      const resp = await fetch('/api/auth/forgot-password', { credentials: "include",
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: userEmail }),

@@ -44,7 +44,7 @@ export default function EthicsOfficerDashboardPage() {
           : {};
 
         // Fetch investigations assigned to this officer
-        const investigationsRes = await fetch(`${API_BASE}/api/ethics/investigations`, { headers });
+        const investigationsRes = await fetch(`${API_BASE}/api/ethics/investigations`, { credentials: "include", headers });
         const investigationsData = investigationsRes.ok ? await investigationsRes.json() : [];
         const investigationsCount = Array.isArray(investigationsData) ? investigationsData.length : 0;
 

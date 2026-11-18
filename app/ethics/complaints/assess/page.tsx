@@ -49,7 +49,7 @@ export default function ComplaintAssessmentPage() {
   const fetchRegisteredComplaints = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || ""
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=Registered`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports?status=Registered`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -75,7 +75,7 @@ export default function ComplaintAssessmentPage() {
     setAssessing(true)
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || ""
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assess`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${selectedComplaint.id}/assess`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,

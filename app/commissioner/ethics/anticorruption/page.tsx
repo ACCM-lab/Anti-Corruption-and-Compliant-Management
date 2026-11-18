@@ -54,7 +54,7 @@ export default function CommissionerEthicsPage() {
         };
 
         // Fetch ethics reports
-        const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { 
+        const reportsRes = await fetch(`${API_BASE}/api/ethics/anticorruption/reports`, { credentials: "include", 
           headers,
           signal: abortController.signal
         });

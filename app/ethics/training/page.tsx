@@ -40,7 +40,7 @@ export default function TrainingPage() {
       try {
         const token = readToken();
         // TODO: Create backend endpoint for training
-        // const response = await fetch(`${API_ORIGIN}/api/ethics/training`, {
+        // const response = await fetch(`${API_ORIGIN}/api/ethics/training`, { credentials: "include",
         //   headers: {
         //     'Authorization': `Bearer ${token}`,
         //   },

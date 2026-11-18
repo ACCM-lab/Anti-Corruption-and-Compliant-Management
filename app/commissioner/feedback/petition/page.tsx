@@ -81,7 +81,7 @@ export default function CommissionerPetitionPage() {
         : {};
 
       // Fetch approved/closed complaints
-      const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { 
+      const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", 
         headers
       });
       if (complaintsRes.status === 401) {
@@ -110,7 +110,7 @@ export default function CommissionerPetitionPage() {
       setApprovedComplaints(approvedComplaintsData);
 
       // Fetch approved petitions
-      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { 
+      const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", 
         headers
       });
       if (petitionsRes.status === 401) {
@@ -638,7 +638,7 @@ export default function CommissionerPetitionPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/petitions/${petitionId}/commissioner-decision`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify(finalDecisionData),
@@ -656,7 +656,7 @@ export default function CommissionerPetitionPage() {
         fetchApprovedItems();
         // Keep form open to show saved data, refresh the selected item
         if (petitionId) {
-          const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+          const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
           if (petitionsRes.ok) {
             const petitionsData = await petitionsRes.json();
             const updatedPetition = Array.isArray(petitionsData)

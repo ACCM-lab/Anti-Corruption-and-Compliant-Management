@@ -69,7 +69,7 @@ export function UserForm({ onClose, user }: UserFormProps) {
   
         const res = await fetch(
           `${process.env.NEXT_PUBLIC_API_URL || API_ORIGIN}/api/departments?limit=100`,
-          {
+          { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : undefined,
           }
         )
@@ -225,7 +225,7 @@ export function UserForm({ onClose, user }: UserFormProps) {
       const formData = new FormData()
       formData.append("photo", file)
 
-      fetch(`${base}/api/users/${user.id}/photo`, {
+      fetch(`${base}/api/users/${user.id}/photo`, { credentials: "include",
         method: "POST",
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         body: formData,
@@ -391,7 +391,7 @@ const handleSubmit = async (e: React.FormEvent) => {
     console.log("Calling backend at:", url);
 
     // Make API request
-    const resp = await fetch(url, {
+    const resp = await fetch(url, { credentials: "include",
       method,
       headers,
       body: JSON.stringify(payload),

@@ -63,7 +63,7 @@ export default function NewDeclarationPage() {
 
       const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
-      const response = await fetch(`${API_ORIGIN}/api/ethics/declarations`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/declarations`, { credentials: "include",
         method: 'POST',
         headers,
         body: formDataToSend,

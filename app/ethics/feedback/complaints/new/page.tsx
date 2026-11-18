@@ -135,7 +135,7 @@ export default function NewFeedbackComplaintPage() {
 
       console.log("Submitting feedback complaint:", submitData);
 
-      const res = await fetch(`${base}/api/ethics/anticorruption/reports`, {
+      const res = await fetch(`${base}/api/ethics/anticorruption/reports`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -170,7 +170,7 @@ export default function VoiceboxDashboardPage() {
         ? `${apiBase}/api/submissions/mine/received`
         : `${apiBase}/api/submissions/mine/created`;
 
-      const r = await fetch(url, { headers });
+      const r = await fetch(url, { credentials: "include", headers });
       const raw = await r.json().catch(()=>([]));
       if (!r.ok) throw new Error(raw?.message || raw?.error || 'Failed');
 
@@ -280,7 +280,7 @@ export default function VoiceboxDashboardPage() {
       const headers: Record<string,string> = { 'Content-Type': 'application/json' };
       if (token) headers['authorization'] = `Bearer ${token}`;
       const apiBase = process.env.NEXT_PUBLIC_API_URL;
-      const r = await fetch(`${apiBase}/api/submissions/${id}`, { method: 'DELETE', headers });
+      const r = await fetch(`${apiBase}/api/submissions/${id}`, { credentials: "include", method: 'DELETE', headers });
       if (!r.ok) {
         const d = await r.json().catch(()=>({}));
         throw new Error(d?.message || 'Delete failed');
@@ -457,7 +457,7 @@ export default function VoiceboxDashboardPage() {
       const headers: Record<string,string> = { 'Content-Type': 'application/json' };
       if (token) headers['authorization'] = `Bearer ${token}`;
 
-      const res = await fetch(url, {
+      const res = await fetch(url, { credentials: "include",
         method: 'POST',
         headers,
         body: JSON.stringify({ message: body }),

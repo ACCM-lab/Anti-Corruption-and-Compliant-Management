@@ -148,7 +148,7 @@ export default function ManagerPetitionsPage() {
         ? { Authorization: `Bearer ${token}` }
         : {};
 
-      const response = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+      const response = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
       const data = response.ok ? await response.json() : [];
       setPetitions(data);
     } catch (error) {
@@ -185,7 +185,7 @@ export default function ManagerPetitionsPage() {
         ? { Authorization: `Bearer ${token}` }
         : {};
 
-      const response = await fetch(`${API_BASE}/api/feedback/complaints/${complaintId}/messages`, { headers });
+      const response = await fetch(`${API_BASE}/api/feedback/complaints/${complaintId}/messages`, { credentials: "include", headers });
       const data = response.ok ? await response.json() : [];
       setMessages(data);
     } catch (error) {
@@ -205,7 +205,7 @@ export default function ManagerPetitionsPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/complaints/${selectedPetition.complaint.id}/messages`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify({
@@ -400,7 +400,7 @@ export default function ManagerPetitionsPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/complaints/${selectedPetition.complaint.id}/final-decision`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify({
@@ -470,7 +470,7 @@ export default function ManagerPetitionsPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/petitions/${selectedPetition.id}/send-to-commissioner`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify({
@@ -919,7 +919,7 @@ export default function ManagerPetitionsPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/petitions/${selectedPetition.id}/send-notification`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify(notificationDetails),

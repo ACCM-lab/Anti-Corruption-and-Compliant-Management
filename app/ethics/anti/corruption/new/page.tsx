@@ -77,7 +77,7 @@ export default function NewAntiCorruptionPage() {
     const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
     const base = apiBase.replace(/\/$/, "");
 
-    fetch(`${base}/api/departments`, {
+    fetch(`${base}/api/departments`, { credentials: "include",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
@@ -100,7 +100,7 @@ export default function NewAntiCorruptionPage() {
     const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
     const base = apiBase.replace(/\/$/, "");
 
-    fetch(`${base}/api/users`, {
+    fetch(`${base}/api/users`, { credentials: "include",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
@@ -209,7 +209,7 @@ export default function NewAntiCorruptionPage() {
 
       console.log("Submitting data:", submitData);
 
-      const res = await fetch(`${base}/api/ethics/anticorruption/reports`, {
+      const res = await fetch(`${base}/api/ethics/anticorruption/reports`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -37,7 +37,7 @@ export default function EthicsAntiCorruptionDashboardPage() {
       const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
 
       // Fetch all reports
-      const reportsRes = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, { headers });
+      const reportsRes = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports`, { credentials: "include", headers });
       console.log('Reports response status:', reportsRes.status);
       
       if (reportsRes.ok) {

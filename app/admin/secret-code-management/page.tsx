@@ -56,7 +56,7 @@ export default function SecretCodeManagementPage() {
     setLoading(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token");
-      const response = await fetch(`${API_ORIGIN}/api/secret-code/users`, {
+      const response = await fetch(`${API_ORIGIN}/api/secret-code/users`, { credentials: "include",
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -90,7 +90,7 @@ export default function SecretCodeManagementPage() {
       
       // Handle single user reset
       if (!Array.isArray(resetDialog)) {
-        const response = await fetch(`${API_ORIGIN}/api/secret-code/reset/${resetDialog.userId}`, {
+        const response = await fetch(`${API_ORIGIN}/api/secret-code/reset/${resetDialog.userId}`, { credentials: "include",
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -105,7 +105,7 @@ export default function SecretCodeManagementPage() {
       } else {
         // Handle batch reset
         const promises = resetDialog.map(user =>
-          fetch(`${API_ORIGIN}/api/secret-code/reset/${user.userId}`, {
+          fetch(`${API_ORIGIN}/api/secret-code/reset/${user.userId}`, { credentials: "include",
             method: "POST",
             headers: {
               "Content-Type": "application/json",

@@ -203,7 +203,7 @@ export default function InvestigationDetailPage() {
       const investigationId = pathSegments[pathSegments.length - 1];
 
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigationId}`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -336,7 +336,7 @@ export default function InvestigationDetailPage() {
       const token = readToken();
       
       // First, submit the investigation plan
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/plan`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/plan`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -350,7 +350,7 @@ export default function InvestigationDetailPage() {
       }
 
       // Then, update the status to "Under Investigation"
-      const statusResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+      const statusResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -365,7 +365,7 @@ export default function InvestigationDetailPage() {
 
       setShowPlanModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -385,7 +385,7 @@ export default function InvestigationDetailPage() {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
       const newAllegations = [...allegations, {...allegationData}];
       
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -438,7 +438,7 @@ export default function InvestigationDetailPage() {
         });
         formData.append('evidenceData', JSON.stringify(evidenceData));
 
-        const uploadResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence/upload`, {
+        const uploadResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence/upload`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -464,7 +464,7 @@ export default function InvestigationDetailPage() {
 
         setEvidenceFiles([]);
       } else {
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -531,7 +531,7 @@ export default function InvestigationDetailPage() {
       console.log('Investigation ID:', investigation.id);
 
       // Update investigation with findings data
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -593,7 +593,7 @@ export default function InvestigationDetailPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/review`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/review`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -610,7 +610,7 @@ export default function InvestigationDetailPage() {
 
       setShowReviewModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -673,7 +673,7 @@ export default function InvestigationDetailPage() {
         }
       }
 
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -702,7 +702,7 @@ export default function InvestigationDetailPage() {
       console.log('=== Update Success ===');
       setIsEditingCaseDetails(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/investigations/${investigation.id}`, { credentials: "include",
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -734,7 +734,7 @@ export default function InvestigationDetailPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/close`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/close`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -751,7 +751,7 @@ export default function InvestigationDetailPage() {
 
       setShowCloseModal(false);
       // Refresh investigation
-      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+      const fetchResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (fetchResponse.ok) {
@@ -785,7 +785,7 @@ export default function InvestigationDetailPage() {
   const fetchMessages = async (complaintId: string) => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${complaintId}/messages`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -807,7 +807,7 @@ export default function InvestigationDetailPage() {
     setSending(true);
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}/messages`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -1485,7 +1485,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/findings`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/findings`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -1938,7 +1938,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/allegations`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2129,7 +2129,7 @@ export default function InvestigationDetailPage() {
       if (!investigation) return;
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence-batch`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}/evidence-batch`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2871,7 +2871,7 @@ export default function InvestigationDetailPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         
-        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
           method: 'PATCH',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -2916,7 +2916,7 @@ export default function InvestigationDetailPage() {
       try {
         const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
         
-        const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}`, { credentials: "include",
           method: 'PATCH',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -3412,7 +3412,7 @@ export default function InvestigationDetailPage() {
                         if (!investigation) return;
                         try {
                           const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-                          const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+                          const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
                             method: 'PATCH',
                             headers: {
                               'Authorization': `Bearer ${token}`,

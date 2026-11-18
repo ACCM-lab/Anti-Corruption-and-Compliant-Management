@@ -41,7 +41,7 @@ export default function RiskAssessmentsPage() {
       try {
         const token = readToken();
         // TODO: Create backend endpoint for risk assessments
-        // const response = await fetch(`${API_ORIGIN}/api/ethics/risk-assessments`, {
+        // const response = await fetch(`${API_ORIGIN}/api/ethics/risk-assessments`, { credentials: "include",
         //   headers: {
         //     'Authorization': `Bearer ${token}`,
         //   },

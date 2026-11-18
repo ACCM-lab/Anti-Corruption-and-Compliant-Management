@@ -118,7 +118,7 @@ export default function PetitionsPage() {
         ? { Authorization: `Bearer ${token}` }
         : {};
 
-      const response = await fetch(`${API_BASE}/api/feedback/petitions/assigned`, { headers });
+      const response = await fetch(`${API_BASE}/api/feedback/petitions/assigned`, { credentials: "include", headers });
       const data = response.ok ? await response.json() : [];
       setPetitions(data);
     } catch (error) {
@@ -140,7 +140,7 @@ export default function PetitionsPage() {
 
       const response = await fetch(
         `${API_BASE}/api/feedback/petitions/${selectedPetition.id}/investigation-report`,
-        {
+        { credentials: "include",
           method: "POST",
           headers,
           body: JSON.stringify(reportData),

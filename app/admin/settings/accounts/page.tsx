@@ -85,7 +85,7 @@ export default function AccountsSettingsPage() {
             localStorage.getItem("jwt") ||
             localStorage.getItem("token")
           : null
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${userId}/reset-password`, {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${userId}/reset-password`, { credentials: "include",
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -185,7 +185,7 @@ export default function AccountsSettingsPage() {
             localStorage.getItem("jwt") ||
             localStorage.getItem("token")
           : null
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${userId}/account-status`, {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${userId}/account-status`, { credentials: "include",
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

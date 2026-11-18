@@ -48,7 +48,7 @@ export default function AdministrativeComplaintsTeamDashboardPage() {
           : {};
 
         // Fetch administrative complaints (category = "Administrative Complaints" or "አስተዳደራዊ ጥቆማ")
-        const res = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+        const res = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
         const data = res.ok ? await res.json() : [];
         const complaintsArray = Array.isArray(data) ? data : [];
 

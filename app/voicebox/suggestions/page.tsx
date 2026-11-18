@@ -96,7 +96,7 @@ export default function SuggestionsPage() {
       const url = tab === 'mine'
         ? `${API_BASE}/api/submissions/mine/received?type=SUGGESTION`
         : `${API_BASE}/api/submissions/mine/department-unassigned?type=SUGGESTION`;
-      const res = await fetch(url, {
+      const res = await fetch(url, { credentials: "include",
         headers,
       });
       const data = await res.json();

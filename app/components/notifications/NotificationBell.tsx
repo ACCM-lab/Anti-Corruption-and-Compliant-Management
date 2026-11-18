@@ -73,7 +73,7 @@ export default function NotificationBell() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching notifications with token:', token ? 'present' : 'missing')
-      const res = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, {
+      const res = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, { credentials: "include",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
 
@@ -118,7 +118,7 @@ export default function NotificationBell() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
       console.log('Fetching unread count with token:', token ? 'present' : 'missing')
-      const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, {
+      const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, { credentials: "include",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
 
@@ -141,7 +141,7 @@ export default function NotificationBell() {
   async function markAsRead(notificationId: string) {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`${API_ORIGIN}/api/workflow/notifications/${notificationId}`, {
+      await fetch(`${API_ORIGIN}/api/workflow/notifications/${notificationId}`, { credentials: "include",
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
@@ -161,7 +161,7 @@ export default function NotificationBell() {
       const unreadIds = notifications.filter(n => !n.isRead).map(n => n.id)
       await Promise.all(
         unreadIds.map(id =>
-          fetch(`${API_ORIGIN}/api/workflow/notifications/${id}`, {
+          fetch(`${API_ORIGIN}/api/workflow/notifications/${id}`, { credentials: "include",
             method: 'DELETE',
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           })
@@ -426,7 +426,7 @@ export default function NotificationBell() {
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
         console.log('Fetching commissioner decision for petition:', notification.relatedId)
-        const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${notification.relatedId}/commissioner-decision`, {
+        const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${notification.relatedId}/commissioner-decision`, { credentials: "include",
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         })
 

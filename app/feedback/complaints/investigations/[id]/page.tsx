@@ -155,7 +155,7 @@ export default function FeedbackInvestigationDetailPage() {
   const fetchInvestigation = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -211,7 +211,7 @@ export default function FeedbackInvestigationDetailPage() {
         const formData = new FormData();
         evidenceFiles.forEach(file => formData.append('files', file));
         
-        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, {
+        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -222,7 +222,7 @@ export default function FeedbackInvestigationDetailPage() {
         setEvidenceFiles([]);
       }
 
-      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -291,7 +291,7 @@ export default function FeedbackInvestigationDetailPage() {
         const formData = new FormData();
         evidenceFiles.forEach(file => formData.append('files', file));
         
-        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, {
+        await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}/evidence`, { credentials: "include",
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -302,7 +302,7 @@ export default function FeedbackInvestigationDetailPage() {
         setEvidenceFiles([]);
       }
 
-      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -333,7 +333,7 @@ export default function FeedbackInvestigationDetailPage() {
   const handleConfirmApproval = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -373,7 +373,7 @@ export default function FeedbackInvestigationDetailPage() {
   const handleConfirmReturn = async () => {
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/feedback/investigations/${investigationId}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,

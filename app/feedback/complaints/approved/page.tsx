@@ -94,7 +94,7 @@ export default function ApprovedComplaintsPage() {
         };
 
         // Fetch approved/closed complaints
-        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { 
+        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", 
           headers,
           signal: abortController.signal
         });
@@ -114,7 +114,7 @@ export default function ApprovedComplaintsPage() {
         setApprovedComplaints(approvedComplaintsData);
 
         // Fetch approved petitions
-        const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { 
+        const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", 
           headers,
           signal: abortController.signal
         });

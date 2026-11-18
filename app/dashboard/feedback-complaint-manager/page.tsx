@@ -53,7 +53,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
           : {};
 
         // Fetch complaints
-        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { headers });
+        const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
         const complaintsData = complaintsRes.ok ? await complaintsRes.json() : [];
         const complaintsArray = Array.isArray(complaintsData) ? complaintsData : [];
         
@@ -76,7 +76,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
         }).length;
 
         // Fetch investigations (count only under investigation petitions)
-        const investigationsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { headers });
+        const investigationsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
         const investigationsData = investigationsRes.ok ? await investigationsRes.json() : [];
         const investigationsCount = Array.isArray(investigationsData) 
           ? investigationsData.filter((inv: any) => inv.status === 'Assigned for Investigation' || inv.status === 'Under Investigation').length 
@@ -118,7 +118,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
         const overdueCount = overduePetitionsCount + overdueComplaintsCount;
 
         // Fetch petition count
-        const petitionRes = await fetch(`${API_BASE}/api/feedback/petitions/count`, { headers });
+        const petitionRes = await fetch(`${API_BASE}/api/feedback/petitions/count`, { credentials: "include", headers });
         const petitionData = petitionRes.ok ? await petitionRes.json() : 0;
 
         // Count administrative complaints pending assignment (status: Submitted or Under_Manager_Review)

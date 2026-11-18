@@ -40,7 +40,7 @@ export default function PoliciesPage() {
     const fetchPolicies = async () => {
       try {
         const token = readToken();
-        const response = await fetch(`${API_ORIGIN}/api/ethics/policies`, {
+        const response = await fetch(`${API_ORIGIN}/api/ethics/policies`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -86,7 +86,7 @@ export default function PoliciesPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -119,7 +119,7 @@ export default function PoliciesPage() {
 
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/policies/${policy.id}/download`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },

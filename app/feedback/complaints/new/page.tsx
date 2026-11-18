@@ -52,7 +52,7 @@ export default function NewFeedbackComplaintPage() {
         const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
         const base = apiBase.replace(/\/$/, "");
         
-        const response = await fetch(`${base}/api/departments`, {
+        const response = await fetch(`${base}/api/departments`, { credentials: "include",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
@@ -82,7 +82,7 @@ export default function NewFeedbackComplaintPage() {
         const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN;
         const base = apiBase.replace(/\/$/, "");
         
-        const response = await fetch(`${base}/api/users?department=${encodeURIComponent(formData.department)}`, {
+        const response = await fetch(`${base}/api/users?department=${encodeURIComponent(formData.department)}`, { credentials: "include",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
@@ -205,7 +205,7 @@ export default function NewFeedbackComplaintPage() {
 
       console.log("Submitting feedback complaint:", submitData);
 
-      const res = await fetch(`${base}/api/feedback/complaints`, {
+      const res = await fetch(`${base}/api/feedback/complaints`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

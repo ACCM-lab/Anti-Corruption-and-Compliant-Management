@@ -133,7 +133,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
   const fetchComplaint = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -153,7 +153,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
   const fetchMessages = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}/messages`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -178,7 +178,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setSending(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}/messages`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}/messages`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -240,7 +240,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
         description: editedComplaint.description,
       };
 
-      const complaintResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}`, {
+      const complaintResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${params.id}`, { credentials: "include",
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -268,7 +268,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
 
         console.log('Saving investigation data:', investigationData);
 
-        const investigationResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${complaint.investigation.id}`, {
+        const investigationResponse = await fetch(`${API_ORIGIN}/api/ethics/investigations/${complaint.investigation.id}`, { credentials: "include",
           method: 'PATCH',
           headers: {
             'Authorization': `Bearer ${token}`,

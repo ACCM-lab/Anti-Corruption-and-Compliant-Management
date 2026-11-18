@@ -97,7 +97,7 @@ export default function NewComplaintPage() {
         const userId = getCurrentUserId();
         if (userId) {
           console.log('Fetching user data from backend for user ID:', userId);
-          const response = await fetch(`${API_ORIGIN}/api/users/${userId}`, {
+          const response = await fetch(`${API_ORIGIN}/api/users/${userId}`, { credentials: "include",
             headers: {
               'Authorization': `Bearer ${token}`,
             },
@@ -129,7 +129,7 @@ export default function NewComplaintPage() {
     const fetchDepartments = async () => {
       try {
         const token = readToken();
-        const response = await fetch(`${API_ORIGIN}/api/departments`, {
+        const response = await fetch(`${API_ORIGIN}/api/departments`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -157,7 +157,7 @@ export default function NewComplaintPage() {
     const fetchUsers = async () => {
       try {
         const token = readToken();
-        const response = await fetch(`${API_ORIGIN}/api/users`, {
+        const response = await fetch(`${API_ORIGIN}/api/users`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -265,7 +265,7 @@ export default function NewComplaintPage() {
       // Submit to backend API
       const token = readToken();
       console.log('Submitting complaint with data:', formData);
-      const response = await fetch(`${API_ORIGIN}/api/ethics/complaints`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/complaints`, { credentials: "include",
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -388,7 +388,7 @@ export default function NewComplaintPage() {
                         
                         // Try to fetch user data from backend
                         try {
-                          const response = await fetch(`${API_ORIGIN}/api/auth/me`, {
+                          const response = await fetch(`${API_ORIGIN}/api/auth/me`, { credentials: "include",
                             headers: {
                               'Authorization': `Bearer ${token}`,
                             },

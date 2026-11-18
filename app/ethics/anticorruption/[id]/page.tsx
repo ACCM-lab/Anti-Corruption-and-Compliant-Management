@@ -84,7 +84,7 @@ export default function AntiCorruptionReportDetailPage() {
   const fetchReportDetails = async () => {
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}`, {
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}`, { credentials: "include",
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -111,7 +111,7 @@ export default function AntiCorruptionReportDetailPage() {
     setSendingMessage(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${report.id}/messages`, {
+      const res = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${report.id}/messages`, { credentials: "include",
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -227,7 +227,7 @@ export default function AppHeader() {
 
     try {
       // Fetch workflow notifications (includes commissioner decision notifications with type and relatedId)
-      const workflowRes = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, {
+      const workflowRes = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, { credentials: "include",
         headers: {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -303,7 +303,7 @@ export default function AppHeader() {
         const token = typeof window !== "undefined" ? (localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token")) : null
         if (!token) return
         
-        const response = await fetch(`${API_ORIGIN}/api/messages/unread-count`, {
+        const response = await fetch(`${API_ORIGIN}/api/messages/unread-count`, { credentials: "include",
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -393,7 +393,7 @@ export default function AppHeader() {
         if (userId) {
           const apiBase = process.env.NEXT_PUBLIC_API_URL || API_ORIGIN
           const base = apiBase.replace(/\/$/, "")
-          fetch(`${base}/api/users/${userId}`, {
+          fetch(`${base}/api/users/${userId}`, { credentials: "include",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${token}`,
@@ -472,7 +472,7 @@ export default function AppHeader() {
         : null
 
     try {
-      const res = await fetch(`/api/notifications/asset/${notificationId}/read`, {
+      const res = await fetch(`/api/notifications/asset/${notificationId}/read`, { credentials: "include",
         method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
