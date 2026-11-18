@@ -339,7 +339,7 @@ function LoginPageInner() {
         <div
           style={{
             width: "100%",
-            maxWidth: "min(400px, 66.6667%)",
+            maxWidth: isMobile ? "100%" : "min(400px, 66.6667%)",
             zoom: 1.5,
             background: "#FFFFFF",
             borderRadius: 0,
@@ -480,6 +480,7 @@ function LoginPageInner() {
                 onClick={() => setShowGuestOptions(true)}
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   width: "auto",
                   height: isSmallMobile ? "auto" : 48,
                   minHeight: 48,
@@ -491,6 +492,7 @@ function LoginPageInner() {
                   fontWeight: 600,
                   fontSize: isSmallMobile ? 12 : 14,
                   whiteSpace: "normal",
+                  overflowWrap: "break-word",
                   textAlign: "center",
                   lineHeight: 1.2,
                   cursor: "pointer",
@@ -526,6 +528,7 @@ function LoginPageInner() {
                 onClick={() => router.push("/track-feedback")}
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   width: "auto",
                   height: isSmallMobile ? "auto" : 48,
                   minHeight: 48,
@@ -537,6 +540,7 @@ function LoginPageInner() {
                   fontWeight: 600,
                   fontSize: isSmallMobile ? 12 : 14,
                   whiteSpace: "normal",
+                  overflowWrap: "break-word",
                   textAlign: "center",
                   lineHeight: 1.2,
                   cursor: "pointer",
