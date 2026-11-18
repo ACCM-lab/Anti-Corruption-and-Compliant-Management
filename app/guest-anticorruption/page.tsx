@@ -209,7 +209,7 @@ export default function GuestAntiCorruptionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 to-white flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-white flex items-center justify-center p-2 pb-24 sm:p-4 sm:pb-4">
       <Card className="w-full max-w-3xl">
         <CardHeader className="text-center">
           <Button

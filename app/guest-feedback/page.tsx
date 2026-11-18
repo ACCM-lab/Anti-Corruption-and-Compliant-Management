@@ -243,7 +243,7 @@ export default function GuestFeedbackPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-indigo-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-slate-100 via-blue-50 to-indigo-100 flex items-center justify-center p-2 pb-24 sm:p-4 sm:pb-4">
       <Card className="w-full max-w-3xl shadow-2xl">
         <CardHeader className="text-center">
           <h1 className="text-2xl font-bold text-gray-900">የቅሬታ ማስረጫ ቅጽ</h1>
