@@ -332,7 +332,7 @@ function LoginPageInner() {
           justifyContent: isMobile ? "flex-start" : "center",
           overflowY: "auto",
           zIndex: 20,
-          padding: isSmallMobile ? 16 : isMobile ? 24 : 32,
+          padding: isMobile ? 0 : 32,
         }}
       >
         {/* Login Card */}
@@ -474,20 +474,25 @@ function LoginPageInner() {
               </div>
             </form>
 
-            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative", flexDirection: isSmallMobile ? "column" : "row" }}>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", position: "relative", flexDirection: "row" }}>
               <button
                 type="button"
                 onClick={() => setShowGuestOptions(true)}
                 style={{
-                  flex: isSmallMobile ? "0 0 auto" : 1,
-                  width: isSmallMobile ? "100%" : "auto",
-                  height: 48,
+                  flex: 1,
+                  width: "auto",
+                  height: isSmallMobile ? "auto" : 48,
+                  minHeight: 48,
+                  padding: isSmallMobile ? "8px 6px" : "0 12px",
                   borderRadius: 8,
                   border: "1px solid #C9D9EF",
                   background: "#FFFFFF",
                   color: "#0B3978",
                   fontWeight: 600,
-                  fontSize: 14,
+                  fontSize: isSmallMobile ? 12 : 14,
+                  whiteSpace: "normal",
+                  textAlign: "center",
+                  lineHeight: 1.2,
                   cursor: "pointer",
                   transition: "all 0.2s",
                   pointerEvents: "auto",
@@ -520,15 +525,20 @@ function LoginPageInner() {
                 type="button"
                 onClick={() => router.push("/track-feedback")}
                 style={{
-                  flex: isSmallMobile ? "0 0 auto" : 1,
-                  width: isSmallMobile ? "100%" : "auto",
-                  height: 48,
+                  flex: 1,
+                  width: "auto",
+                  height: isSmallMobile ? "auto" : 48,
+                  minHeight: 48,
+                  padding: isSmallMobile ? "8px 6px" : "0 12px",
                   borderRadius: 8,
                   border: "1px solid #C9D9EF",
                   background: "#FFFFFF",
                   color: "#0B3978",
                   fontWeight: 600,
-                  fontSize: 14,
+                  fontSize: isSmallMobile ? 12 : 14,
+                  whiteSpace: "normal",
+                  textAlign: "center",
+                  lineHeight: 1.2,
                   cursor: "pointer",
                   transition: "all 0.2s",
                   pointerEvents: "auto",
