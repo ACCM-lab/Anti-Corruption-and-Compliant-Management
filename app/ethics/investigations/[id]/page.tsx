@@ -18,6 +18,7 @@ interface Investigation {
   id: string;
   caseNumber: string;
   complaintId: string;
+  reportId?: string;
   complaintReference: string;
   category: string;
   status: string;
@@ -37,6 +38,17 @@ interface Investigation {
   investigationPlan?: string;
   activities?: any[];
   evidence?: any[];
+  report?: {
+    id: string;
+    referenceNumber: string;
+    complainantName?: string;
+    complainantEmail?: string;
+    description?: string;
+    subject?: string;
+    category?: string;
+    incidentDate?: string;
+    incidentLocation?: string;
+  };
   complaint?: {
     complainantName?: string;
     complainantEmail?: string;
