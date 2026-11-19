@@ -1333,6 +1333,7 @@ model AntiCorruptionInvestigation {
   // Findings and Recommendations
   findings              String?  @db.Text
   recommendation        String?  @db.Text
+  evidenceDetails       String?  @db.Text // JSON string of evidence records
   decision              String?  @db.Text
   decisionAuthority     String?
   decisionById          String?  @db.Uuid

@@ -14,7 +14,7 @@
 
 import { PrismaClient } from '@prisma/client';
 
-const prisma: any = new PrismaClient();
+const prisma = new PrismaClient();
 
 async function migrateAntiCorruptionData() {
   console.log('Starting anti-corruption data migration...');
