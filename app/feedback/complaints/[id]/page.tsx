@@ -39,6 +39,29 @@ interface Complaint {
     id: string;
     petitionNumber: string;
     status: string;
+    reasonForDissatisfaction?: string;
+    explanation?: string;
+    additionalInfo?: string;
+    requestedAction?: string;
+    investigationInstructions?: string;
+    investigationDeadline?: string;
+    createdAt?: string;
+    investigationReport?: {
+      id: string;
+      reportNumber: string;
+      background?: string;
+      objectives?: string;
+      activitiesPerformed?: string;
+      evidenceCollected?: string;
+      personsInterviewed?: string;
+      findings?: string;
+      observations?: string;
+      conclusions?: string;
+      recommendations?: string;
+      finalDecision?: string;
+      finalDecisionAt?: string;
+      finalDecisionBy?: { id: string; firstName: string; lastName: string } | null;
+    } | null;
   }>;
   departmentalResponse?: {
     summary?: string;
@@ -973,6 +996,20 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     );
   }
 
+  const petition = complaint.petitions?.[0];
+  const investigationReport = petition?.investigationReport;
+  let commissionerDecision: any = null;
+  if (investigationReport?.observations) {
+    try {
+      const parsed = JSON.parse(investigationReport.observations);
+      if (parsed && parsed.commissionerDecision) {
+        commissionerDecision = parsed.commissionerDecision;
+      }
+    } catch {
+      // observations is plain text, not commissioner decision JSON
+    }
+  }
+
   return (
     <AuthGuard>
       <DashboardLayout>
@@ -1315,6 +1352,186 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.recommendations}
                       </p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Petition */}
+            {petition && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Petition - {petition.petitionNumber}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold mb-2">Reason for Dissatisfaction</h4>
+                    <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petition.reasonForDissatisfaction}</p>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold mb-2">Explanation</h4>
+                    <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petition.explanation}</p>
+                  </div>
+                  {petition.additionalInfo && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Additional Information</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petition.additionalInfo}</p>
+                    </div>
+                  )}
+                  {petition.requestedAction && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Requested Action</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petition.requestedAction}</p>
+                    </div>
+                  )}
+                  <div>
+                    <h4 className="font-semibold mb-2">Status</h4>
+                    <Badge>{petition.status}</Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Investigation Report */}
+            {investigationReport && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5" />
+                    Investigation Report - {investigationReport.reportNumber}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {investigationReport.background && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Background</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.background}</p>
+                    </div>
+                  )}
+                  {investigationReport.objectives && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Objectives</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.objectives}</p>
+                    </div>
+                  )}
+                  {investigationReport.activitiesPerformed && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Activities Performed</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.activitiesPerformed}</p>
+                    </div>
+                  )}
+                  {investigationReport.evidenceCollected && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Evidence Collected</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.evidenceCollected}</p>
+                    </div>
+                  )}
+                  {investigationReport.personsInterviewed && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Persons Interviewed</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.personsInterviewed}</p>
+                    </div>
+                  )}
+                  {investigationReport.findings && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Findings</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.findings}</p>
+                    </div>
+                  )}
+                  {investigationReport.observations && !commissionerDecision && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Observations</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.observations}</p>
+                    </div>
+                  )}
+                  {investigationReport.conclusions && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Conclusions</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.conclusions}</p>
+                    </div>
+                  )}
+                  {investigationReport.recommendations && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Recommendations</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{investigationReport.recommendations}</p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Commissioner Final Decision */}
+            {commissionerDecision && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Check className="h-5 w-5" />
+                    Commissioner Final Decision
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {commissionerDecision.decisionType && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Decision Type</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.decisionType}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.disciplinaryAction && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Disciplinary Action</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.disciplinaryAction}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.responsibleDepartment && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Responsible Department</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.responsibleDepartment}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.implementationDeadline && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Implementation Deadline</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.implementationDeadline}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.commissionerObservations && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Commissioner's Observations</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.commissionerObservations}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.legalPolicyBasis && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Legal/Policy Basis</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.legalPolicyBasis}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.finalDecisionSummary && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Final Decision Summary</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.finalDecisionSummary}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.closureRemarks && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Closure Remarks</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.closureRemarks}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.commissionerName && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Commissioner</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.commissionerName}</p>
+                    </div>
+                  )}
+                  {commissionerDecision.decisionDate && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Decision Date</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerDecision.decisionDate}</p>
                     </div>
                   )}
                 </CardContent>

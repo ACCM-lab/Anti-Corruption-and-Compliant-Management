@@ -540,6 +540,21 @@ export class FeedbackService {
         departmentalResponse: true,
         attachments: true,
         investigation: true,
+        petitions: {
+          include: {
+            investigationReport: {
+              include: {
+                finalDecisionBy: {
+                  select: {
+                    id: true,
+                    firstName: true,
+                    lastName: true,
+                  },
+                },
+              },
+            },
+          },
+        },
       },
     });
 
