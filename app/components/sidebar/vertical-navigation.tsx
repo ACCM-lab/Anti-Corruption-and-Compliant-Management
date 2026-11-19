@@ -205,6 +205,24 @@ export default function VerticalNavigation() {
             <span style={{ flex: 1, fontSize: 15 }}>Feedback and Complaints</span>
           </div>
 
+          {(isFeedbackComplaintManager || isFeedbackComplaintOfficer || isAdmin) && (
+            <div
+              onClick={() => router.push("/feedback/reports")}
+              style={{
+                width: "100%",
+                color: "white",
+                padding: "12px 16px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <BarChart3 size={18} />
+              <span style={{ flex: 1, fontSize: 15 }}>Reports</span>
+            </div>
+          )}
+
           <div
             onClick={() => router.push("/ethics/policies")}
             style={{
