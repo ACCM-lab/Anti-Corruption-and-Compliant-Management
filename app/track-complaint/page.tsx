@@ -346,7 +346,7 @@ function TrackComplaintContent() {
                     value={trackingId}
                     onChange={(e) => setTrackingId(e.target.value)}
                     required
-                    placeholder="e.g., FCSC-2026-A8K7M2Q9"
+                    placeholder="e.g., ACCMS-1234"
                     style={{
                       width: "100%",
                       padding: "12px 16px",

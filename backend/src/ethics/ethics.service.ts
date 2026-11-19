@@ -30,13 +30,9 @@ export class EthicsService {
     let verificationSecret = null;
     let anonymousToken = null;
     
-    // Generate random tracking ID: FCSC-2026-A8K7M2Q9
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let randomPart = '';
-    for (let i = 0; i < 8; i++) {
-      randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    trackingId = `FCSC-${year}-${randomPart}`;
+    // Generate tracking ID: ACCMS-XXXX (four digits)
+    const randomPart = Math.floor(1000 + Math.random() * 9000).toString();
+    trackingId = `ACCMS-${randomPart}`;
     
     // Generate verification secret: 6-digit number
     verificationSecret = createComplaintDto.verificationSecret || 

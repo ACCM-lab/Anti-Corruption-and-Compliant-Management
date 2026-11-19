@@ -97,7 +97,7 @@ export default function MyComplaintsPage() {
                       type="text"
                       value={trackingId}
                       onChange={(e) => setTrackingId(e.target.value)}
-                      placeholder="e.g., FCSC-2026-A8K7M2Q9"
+                      placeholder="e.g., ACCMS-1234"
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     />
                   </div>

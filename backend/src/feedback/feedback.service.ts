@@ -21,7 +21,7 @@ export class FeedbackService {
     if (createComplaintDto.isInternal === false) {
       const year = new Date().getFullYear();
       const randomPart = Math.floor(1000 + Math.random() * 9000).toString();
-      trackingId = `FCSC-${year}-${randomPart}`;
+      trackingId = `ACCMS-${randomPart}`;
       
       verificationSecret = createComplaintDto.verificationSecret || 
         Math.floor(100000 + Math.random() * 900000).toString();
