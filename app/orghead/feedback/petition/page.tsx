@@ -14,7 +14,7 @@ import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { API_ORIGIN } from "@/app/lib/api";
 
-export default function CommissionerPetitionPage() {
+export default function OrgHeadPetitionPage() {
   const router = useRouter();
   const [approvedComplaints, setApprovedComplaints] = useState<any[]>([]);
   const [approvedPetitions, setApprovedPetitions] = useState<any[]>([]);
@@ -35,14 +35,14 @@ export default function CommissionerPetitionPage() {
     summaryOfFindings: '',
     evidenceReviewed: '',
     investigatorRecommendation: '',
-    commissionerObservations: '',
+    orgheadObservations: '',
     legalPolicyBasis: '',
     decisionType: '',
     disciplinaryAction: '',
     responsibleDepartment: '',
     implementationDeadline: '',
     finalDecisionSummary: '',
-    commissionerName: '',
+    orgheadName: '',
     decisionDate: '',
     decisionNotificationStatus: '',
     implementationStatus: '',
@@ -66,9 +66,9 @@ export default function CommissionerPetitionPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    // Allow access to commissioner role
+    // Allow access to orghead role
     if (role !== "orghead" && role !== "admin") {
-      router.replace("/dashboard/Commissioner");
+      router.replace("/dashboard/OrgHead");
     }
   }, [router]);
 
@@ -131,12 +131,12 @@ export default function CommissionerPetitionPage() {
         complaintId: p.complaintId
       })));
       
-      // Filter for petitions pending commissioner review (Approved, Under Final Decision Review, or Final Decision Issued)
+      // Filter for petitions pending orghead review (Approved, Under Final Decision Review, or Final Decision Issued)
       const approvedPetitionsData = petitionsArray.filter((p: any) =>
         p.status === 'Approved' || p.status === 'Under Final Decision Review' || p.status === 'Final Decision Issued'
       );
       
-      console.log('Petitions pending commissioner review:', approvedPetitionsData.map((p: any) => ({ 
+      console.log('Petitions pending orghead review:', approvedPetitionsData.map((p: any) => ({ 
         petitionNumber: p.petitionNumber, 
         status: p.status 
       })));
@@ -189,12 +189,12 @@ export default function CommissionerPetitionPage() {
     setSelectedItem({ ...item, type });
     setViewMode('detail');
 
-    // If it's a petition with a saved commissioner decision, auto-load the form
+    // If it's a petition with a saved orghead decision, auto-load the form
     if (type === 'petition' && item.investigationReport?.observations) {
       try {
         const observations = JSON.parse(item.investigationReport.observations);
-        if (observations.commissionerDecision) {
-          const savedDecision = observations.commissionerDecision;
+        if (observations.orgheadDecision) {
+          const savedDecision = observations.orgheadDecision;
           setFinalDecisionData({
             petitionId: savedDecision.petitionId || item.petitionNumber || '',
             petitionSubject: savedDecision.petitionSubject || item.complaint?.subject || '',
@@ -205,14 +205,14 @@ export default function CommissionerPetitionPage() {
             summaryOfFindings: savedDecision.summaryOfFindings || '',
             evidenceReviewed: savedDecision.evidenceReviewed || '',
             investigatorRecommendation: savedDecision.investigatorRecommendation || '',
-            commissionerObservations: savedDecision.commissionerObservations || '',
+            orgheadObservations: savedDecision.orgheadObservations || '',
             legalPolicyBasis: savedDecision.legalPolicyBasis || '',
             decisionType: savedDecision.decisionType || '',
             disciplinaryAction: savedDecision.disciplinaryAction || '',
             responsibleDepartment: savedDecision.responsibleDepartment || item.complaint?.departmentName || '',
             implementationDeadline: savedDecision.implementationDeadline || '',
             finalDecisionSummary: savedDecision.finalDecisionSummary || '',
-            commissionerName: savedDecision.commissionerName || '',
+            orgheadName: savedDecision.orgheadName || '',
             decisionDate: savedDecision.decisionDate || new Date().toISOString().split('T')[0],
             decisionNotificationStatus: savedDecision.decisionNotificationStatus || 'Pending',
             implementationStatus: savedDecision.implementationStatus || 'Pending',
@@ -234,7 +234,7 @@ export default function CommissionerPetitionPage() {
   };
 
   const handleDownloadDecision = (observations: any) => {
-    const decision = observations.commissionerDecision;
+    const decision = observations.orgheadDecision;
     const complaint = selectedItem?.complaint || {};
     const investigationReport = selectedItem?.investigationReport || {};
 
@@ -242,7 +242,7 @@ export default function CommissionerPetitionPage() {
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
 <head>
 <meta charset="utf-8">
-<title>Commissioner Final Decision</title>
+<title>OrgHead Final Decision</title>
 <style>
   body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; }
   h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; page-break-after: avoid; }
@@ -260,7 +260,7 @@ export default function CommissionerPetitionPage() {
 <body>
   <div class="header">
     <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-    <h2>COMMISSIONER FINAL DECISION DOCUMENT</h2>
+    <h2>ORGHEAD FINAL DECISION DOCUMENT</h2>
   </div>
 
   <div class="section">
@@ -339,7 +339,7 @@ export default function CommissionerPetitionPage() {
   </div>
 
   <div class="section">
-    <h3>7. COMMISSIONER FINAL DECISION DETAILS</h3>
+    <h3>7. ORGHEAD FINAL DECISION DETAILS</h3>
     <table>
       <tr><td class="label">Petition Number:</td><td class="value">${decision.petitionId || 'N/A'}</td></tr>
       <tr><td class="label">Petition Subject:</td><td class="value">${decision.petitionSubject || 'N/A'}</td></tr>
@@ -350,7 +350,7 @@ export default function CommissionerPetitionPage() {
       <tr><td class="label">Summary of Findings:</td><td class="value">${decision.summaryOfFindings || 'N/A'}</td></tr>
       <tr><td class="label">Evidence Reviewed:</td><td class="value">${decision.evidenceReviewed || 'N/A'}</td></tr>
       <tr><td class="label">Investigator Recommendation:</td><td class="value">${decision.investigatorRecommendation || 'N/A'}</td></tr>
-      <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision.commissionerObservations || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision.orgheadObservations || 'N/A'}</td></tr>
       <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision.legalPolicyBasis || 'N/A'}</td></tr>
       <tr><td class="label">Decision Type:</td><td class="value">${decision.decisionType || 'N/A'}</td></tr>
       <tr><td class="label">Disciplinary Action:</td><td class="value">${decision.disciplinaryAction || 'N/A'}</td></tr>
@@ -359,18 +359,18 @@ export default function CommissionerPetitionPage() {
       <tr><td class="label">Decision Notification Status:</td><td class="value">${decision.decisionNotificationStatus || 'N/A'}</td></tr>
       <tr><td class="label">Implementation Status:</td><td class="value">${decision.implementationStatus || 'N/A'}</td></tr>
       <tr><td class="label">Final Decision Summary:</td><td class="value">${decision.finalDecisionSummary || 'N/A'}</td></tr>
-      <tr><td class="label">Commissioner Name:</td><td class="value">${decision.commissionerName || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead Name:</td><td class="value">${decision.orgheadName || 'N/A'}</td></tr>
       <tr><td class="label">Decision Date:</td><td class="value">${decision.decisionDate || 'N/A'}</td></tr>
       <tr><td class="label">Final Petition Status:</td><td class="value">${decision.finalPetitionStatus || 'N/A'}</td></tr>
       <tr><td class="label">Closure Remarks:</td><td class="value">${decision.closureRemarks || 'N/A'}</td></tr>
       <tr><td class="label">Submitted At:</td><td class="value">${decision.submittedAt || 'N/A'}</td></tr>
-      <tr><td class="label">Submitted By Commissioner ID:</td><td class="value">${decision.submittedByCommissionerId || 'N/A'}</td></tr>
+      <tr><td class="label">Submitted By OrgHead ID:</td><td class="value">${decision.submittedByOrgHeadId || 'N/A'}</td></tr>
     </table>
   </div>
 
   <div class="footer">
     <p><strong>Ethics and Anti-Corruption Commission</strong></p>
-    <p>This document is an official record of the Commissioner's final decision.</p>
+    <p>This document is an official record of the OrgHead's final decision.</p>
     <p>Generated on: ${new Date().toLocaleString()}</p>
   </div>
 </body>
@@ -381,7 +381,7 @@ export default function CommissionerPetitionPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Commissioner_Decision_${decision.petitionId || 'Petition'}.doc`;
+    a.download = `OrgHead_Decision_${decision.petitionId || 'Petition'}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -389,14 +389,14 @@ export default function CommissionerPetitionPage() {
   };
 
   const handlePrintDecision = (observations: any) => {
-    const decision = observations.commissionerDecision;
+    const decision = observations.orgheadDecision;
     const complaint = selectedItem?.complaint || {};
     const investigationReport = selectedItem?.investigationReport || {};
 
     const printContent = `
       <html>
       <head>
-        <title>Commissioner Final Decision - Print</title>
+        <title>OrgHead Final Decision - Print</title>
         <style>
           body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; margin: 0; padding: 20px; }
           h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; text-align: center; margin-bottom: 5px; }
@@ -416,7 +416,7 @@ export default function CommissionerPetitionPage() {
       </head>
       <body>
         <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-        <h2>COMMISSIONER FINAL DECISION DOCUMENT</h2>
+        <h2>ORGHEAD FINAL DECISION DOCUMENT</h2>
 
         <div class="section">
           <h3>1. COMPLAINANT INFORMATION</h3>
@@ -494,7 +494,7 @@ export default function CommissionerPetitionPage() {
         </div>
 
         <div class="section">
-          <h3>7. COMMISSIONER FINAL DECISION DETAILS</h3>
+          <h3>7. ORGHEAD FINAL DECISION DETAILS</h3>
           <table>
             <tr><td class="label">Petition Number:</td><td class="value">${decision.petitionId || 'N/A'}</td></tr>
             <tr><td class="label">Petition Subject:</td><td class="value">${decision.petitionSubject || 'N/A'}</td></tr>
@@ -505,7 +505,7 @@ export default function CommissionerPetitionPage() {
             <tr><td class="label">Summary of Findings:</td><td class="value">${decision.summaryOfFindings || 'N/A'}</td></tr>
             <tr><td class="label">Evidence Reviewed:</td><td class="value">${decision.evidenceReviewed || 'N/A'}</td></tr>
             <tr><td class="label">Investigator Recommendation:</td><td class="value">${decision.investigatorRecommendation || 'N/A'}</td></tr>
-            <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision.commissionerObservations || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision.orgheadObservations || 'N/A'}</td></tr>
             <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision.legalPolicyBasis || 'N/A'}</td></tr>
             <tr><td class="label">Decision Type:</td><td class="value">${decision.decisionType || 'N/A'}</td></tr>
             <tr><td class="label">Disciplinary Action:</td><td class="value">${decision.disciplinaryAction || 'N/A'}</td></tr>
@@ -514,18 +514,18 @@ export default function CommissionerPetitionPage() {
             <tr><td class="label">Decision Notification Status:</td><td class="value">${decision.decisionNotificationStatus || 'N/A'}</td></tr>
             <tr><td class="label">Implementation Status:</td><td class="value">${decision.implementationStatus || 'N/A'}</td></tr>
             <tr><td class="label">Final Decision Summary:</td><td class="value">${decision.finalDecisionSummary || 'N/A'}</td></tr>
-            <tr><td class="label">Commissioner Name:</td><td class="value">${decision.commissionerName || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead Name:</td><td class="value">${decision.orgheadName || 'N/A'}</td></tr>
             <tr><td class="label">Decision Date:</td><td class="value">${decision.decisionDate || 'N/A'}</td></tr>
             <tr><td class="label">Final Petition Status:</td><td class="value">${decision.finalPetitionStatus || 'N/A'}</td></tr>
             <tr><td class="label">Closure Remarks:</td><td class="value">${decision.closureRemarks || 'N/A'}</td></tr>
             <tr><td class="label">Submitted At:</td><td class="value">${decision.submittedAt || 'N/A'}</td></tr>
-            <tr><td class="label">Submitted By Commissioner ID:</td><td class="value">${decision.submittedByCommissionerId || 'N/A'}</td></tr>
+            <tr><td class="label">Submitted By OrgHead ID:</td><td class="value">${decision.submittedByOrgHeadId || 'N/A'}</td></tr>
           </table>
         </div>
 
         <div class="footer">
           <p><strong>Ethics and Anti-Corruption Commission</strong></p>
-          <p>This document is an official record of the Commissioner's final decision.</p>
+          <p>This document is an official record of the OrgHead's final decision.</p>
           <p>Generated on: ${new Date().toLocaleString()}</p>
         </div>
       </body>
@@ -543,14 +543,14 @@ export default function CommissionerPetitionPage() {
   };
 
   const handleOpenFinalDecisionForm = () => {
-    // Pre-fill form with petition data or saved commissioner decision
+    // Pre-fill form with petition data or saved orghead decision
     if (selectedItem) {
-      // Check if there's already a saved commissioner decision
+      // Check if there's already a saved orghead decision
       let savedDecision = null;
       if (selectedItem.investigationReport?.observations) {
         try {
           const observations = JSON.parse(selectedItem.investigationReport.observations);
-          savedDecision = observations.commissionerDecision;
+          savedDecision = observations.orgheadDecision;
         } catch {
           // Not JSON, continue
         }
@@ -568,14 +568,14 @@ export default function CommissionerPetitionPage() {
           summaryOfFindings: savedDecision.summaryOfFindings || '',
           evidenceReviewed: savedDecision.evidenceReviewed || '',
           investigatorRecommendation: savedDecision.investigatorRecommendation || '',
-          commissionerObservations: savedDecision.commissionerObservations || '',
+          orgheadObservations: savedDecision.orgheadObservations || '',
           legalPolicyBasis: savedDecision.legalPolicyBasis || '',
           decisionType: savedDecision.decisionType || '',
           disciplinaryAction: savedDecision.disciplinaryAction || '',
           responsibleDepartment: savedDecision.responsibleDepartment || selectedItem.complaint?.departmentName || '',
           implementationDeadline: savedDecision.implementationDeadline || '',
           finalDecisionSummary: savedDecision.finalDecisionSummary || '',
-          commissionerName: savedDecision.commissionerName || '',
+          orgheadName: savedDecision.orgheadName || '',
           decisionDate: savedDecision.decisionDate || new Date().toISOString().split('T')[0],
           decisionNotificationStatus: savedDecision.decisionNotificationStatus || 'Pending',
           implementationStatus: savedDecision.implementationStatus || 'Pending',
@@ -594,14 +594,14 @@ export default function CommissionerPetitionPage() {
           summaryOfFindings: '',
           evidenceReviewed: '',
           investigatorRecommendation: '',
-          commissionerObservations: '',
+          orgheadObservations: '',
           legalPolicyBasis: '',
           decisionType: '',
           disciplinaryAction: '',
           responsibleDepartment: selectedItem.complaint?.institution || selectedItem.complaint?.departmentName || '',
           implementationDeadline: '',
           finalDecisionSummary: '',
-          commissionerName: '',
+          orgheadName: '',
           decisionDate: new Date().toISOString().split('T')[0],
           decisionNotificationStatus: 'Pending',
           implementationStatus: 'Pending',
@@ -624,11 +624,11 @@ export default function CommissionerPetitionPage() {
         : { "Content-Type": "application/json" };
 
       const petitionId = selectedItem.id || selectedItem.petitionId;
-      console.log('=== SUBMITTING COMMISSIONER DECISION ===');
+      console.log('=== SUBMITTING ORGHEAD DECISION ===');
       console.log('Petition ID:', petitionId);
       console.log('Selected Item:', selectedItem);
       console.log('Decision Data:', finalDecisionData);
-      console.log('API URL:', `${API_BASE}/api/feedback/petitions/${petitionId}/commissioner-decision`);
+      console.log('API URL:', `${API_BASE}/api/feedback/petitions/${petitionId}/orghead-decision`);
 
       if (!petitionId) {
         alert('Error: Petition ID is missing');
@@ -637,7 +637,7 @@ export default function CommissionerPetitionPage() {
       }
 
       const response = await fetch(
-        `${API_BASE}/api/feedback/petitions/${petitionId}/commissioner-decision`,
+        `${API_BASE}/api/feedback/petitions/${petitionId}/orghead-decision`,
         { credentials: "include",
           method: "POST",
           headers,
@@ -714,7 +714,7 @@ export default function CommissionerPetitionPage() {
     <AuthGuard>
       <DashboardLayout>
         <div className="p-6">
-          <Button variant="ghost" onClick={() => router.push("/dashboard/Commissioner")} className="mb-4">
+          <Button variant="ghost" onClick={() => router.push("/dashboard/OrgHead")} className="mb-4">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
@@ -888,104 +888,104 @@ export default function CommissionerPetitionPage() {
                         </div>
                       )}
 
-                      {/* 5. Commissioner Final Decision Display (from observations) */}
+                      {/* 5. OrgHead Final Decision Display (from observations) */}
                       {(() => {
                         if (selectedItem.investigationReport?.observations) {
                           try {
                             const observations = JSON.parse(selectedItem.investigationReport.observations);
-                            if (observations.commissionerDecision) {
+                            if (observations.orgheadDecision) {
                               return (
                                 <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
-                                  <h3 className="font-semibold text-lg mb-4 text-purple-800">Commissioner Final Decision Details</h3>
+                                  <h3 className="font-semibold text-lg mb-4 text-purple-800">OrgHead Final Decision Details</h3>
                                   <div className="space-y-3 text-sm">
-                                    {observations.commissionerDecision.petitionSubject && (
+                                    {observations.orgheadDecision.petitionSubject && (
                                       <div>
                                         <span className="text-gray-600">Petition Subject:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.petitionSubject}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.petitionSubject}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.petitionerName && (
+                                    {observations.orgheadDecision.petitionerName && (
                                       <div>
                                         <span className="text-gray-600">Petitioner Name:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.petitionerName}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.petitionerName}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.summaryOfFindings && (
+                                    {observations.orgheadDecision.summaryOfFindings && (
                                       <div>
                                         <span className="text-gray-600">Summary of Findings:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.summaryOfFindings}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.summaryOfFindings}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.evidenceReviewed && (
+                                    {observations.orgheadDecision.evidenceReviewed && (
                                       <div>
                                         <span className="text-gray-600">Evidence Reviewed:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.evidenceReviewed}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.evidenceReviewed}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.investigatorRecommendation && (
+                                    {observations.orgheadDecision.investigatorRecommendation && (
                                       <div>
                                         <span className="text-gray-600">Investigator Recommendation:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.investigatorRecommendation}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.investigatorRecommendation}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.commissionerObservations && (
+                                    {observations.orgheadDecision.orgheadObservations && (
                                       <div>
-                                        <span className="text-gray-600">Commissioner's Observations:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.commissionerObservations}</p>
+                                        <span className="text-gray-600">OrgHead's Observations:</span>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.orgheadObservations}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.legalPolicyBasis && (
+                                    {observations.orgheadDecision.legalPolicyBasis && (
                                       <div>
                                         <span className="text-gray-600">Legal/Policy Basis:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.legalPolicyBasis}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.legalPolicyBasis}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.decisionType && (
+                                    {observations.orgheadDecision.decisionType && (
                                       <div>
                                         <span className="text-gray-600">Decision Type:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.decisionType}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.decisionType}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.disciplinaryAction && (
+                                    {observations.orgheadDecision.disciplinaryAction && (
                                       <div>
                                         <span className="text-gray-600">Disciplinary Action:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.disciplinaryAction}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.disciplinaryAction}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.responsibleDepartment && (
+                                    {observations.orgheadDecision.responsibleDepartment && (
                                       <div>
                                         <span className="text-gray-600">Responsible Department:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.responsibleDepartment}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.responsibleDepartment}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.implementationDeadline && (
+                                    {observations.orgheadDecision.implementationDeadline && (
                                       <div>
                                         <span className="text-gray-600">Implementation Deadline:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.implementationDeadline}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.implementationDeadline}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.finalDecisionSummary && (
+                                    {observations.orgheadDecision.finalDecisionSummary && (
                                       <div>
                                         <span className="text-gray-600">Final Decision Summary:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.finalDecisionSummary}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.finalDecisionSummary}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.finalPetitionStatus && (
+                                    {observations.orgheadDecision.finalPetitionStatus && (
                                       <div>
                                         <span className="text-gray-600">Final Petition Status:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.finalPetitionStatus}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.finalPetitionStatus}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.decisionDate && (
+                                    {observations.orgheadDecision.decisionDate && (
                                       <div>
                                         <span className="text-gray-600">Decision Date:</span>
-                                        <p className="text-purple-700">{observations.commissionerDecision.decisionDate}</p>
+                                        <p className="text-purple-700">{observations.orgheadDecision.decisionDate}</p>
                                       </div>
                                     )}
-                                    {observations.commissionerDecision.closureRemarks && (
+                                    {observations.orgheadDecision.closureRemarks && (
                                       <div>
                                         <span className="text-gray-600">Closure Remarks:</span>
-                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.commissionerDecision.closureRemarks}</p>
+                                        <p className="text-purple-700 whitespace-pre-wrap">{observations.orgheadDecision.closureRemarks}</p>
                                       </div>
                                     )}
                                   </div>
@@ -993,18 +993,18 @@ export default function CommissionerPetitionPage() {
                               );
                             }
                           } catch {
-                            // Not JSON or no commissioner decision
+                            // Not JSON or no orghead decision
                           }
                         }
                         return null;
                       })()}
 
-                      {/* Commissioner Final Decision Form Button */}
+                      {/* OrgHead Final Decision Form Button */}
                       {!showFinalDecisionForm && (() => {
                         if (selectedItem.investigationReport?.observations) {
                           try {
                             const observations = JSON.parse(selectedItem.investigationReport.observations);
-                            if (observations.commissionerDecision) {
+                            if (observations.orgheadDecision) {
                               // Show "Petition" button with decision details, download and print buttons
                               return (
                                 <div className="mt-4 flex gap-2">
@@ -1047,10 +1047,10 @@ export default function CommissionerPetitionPage() {
                         );
                       })()}
 
-                      {/* Commissioner Final Decision Form */}
+                      {/* OrgHead Final Decision Form */}
                       {showFinalDecisionForm && (
                         <div className="mt-4 p-6 bg-white rounded-lg border-2 border-green-200">
-                          <h3 className="font-semibold text-xl mb-4 text-green-800">Commissioner Final Decision Form</h3>
+                          <h3 className="font-semibold text-xl mb-4 text-green-800">OrgHead Final Decision Form</h3>
                           
                           {/* Section 1: Petition Information */}
                           <div className="mb-6 p-4 bg-blue-50 rounded-lg">
@@ -1107,15 +1107,15 @@ export default function CommissionerPetitionPage() {
                             </div>
                           </div>
 
-                          {/* Section 2: Commissioner's Decision */}
+                          {/* Section 2: OrgHead's Decision */}
                           <div className="mb-6 p-4 bg-indigo-50 rounded-lg">
-                            <h4 className="font-semibold text-lg mb-3 text-indigo-800">2. Commissioner's Decision</h4>
+                            <h4 className="font-semibold text-lg mb-3 text-indigo-800">2. OrgHead's Decision</h4>
                             <div className="space-y-4">
                               <div>
-                                <Label>Commissioner's Observations</Label>
+                                <Label>OrgHead's Observations</Label>
                                 <Textarea 
-                                  value={finalDecisionData.commissionerObservations}
-                                  onChange={(e) => setFinalDecisionData({...finalDecisionData, commissionerObservations: e.target.value})}
+                                  value={finalDecisionData.orgheadObservations}
+                                  onChange={(e) => setFinalDecisionData({...finalDecisionData, orgheadObservations: e.target.value})}
                                   rows={3}
                                   placeholder="Enter your observations..."
                                 />
@@ -1289,7 +1289,7 @@ export default function CommissionerPetitionPage() {
                       {showDecisionDetails && selectedItem.investigationReport?.observations && (() => {
                         try {
                           const observations = JSON.parse(selectedItem.investigationReport.observations);
-                          if (observations.commissionerDecision) {
+                          if (observations.orgheadDecision) {
                             return (
                               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
                                 <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
@@ -1317,41 +1317,41 @@ export default function CommissionerPetitionPage() {
                                       <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
                                         <h3 className="font-semibold mb-4 text-blue-800">የኮሚሽነር የመጨረሻ ዉሳኔ</h3>
 
-                                        {observations.commissionerDecision.petitionSubject && (
-                                          <p className="mb-2"><strong>Petition Subject:</strong> {observations.commissionerDecision.petitionSubject}</p>
+                                        {observations.orgheadDecision.petitionSubject && (
+                                          <p className="mb-2"><strong>Petition Subject:</strong> {observations.orgheadDecision.petitionSubject}</p>
                                         )}
-                                        {observations.commissionerDecision.petitionerName && (
-                                          <p className="mb-2"><strong>አቤቱታ ያቀረበዉ አካል:</strong> {observations.commissionerDecision.petitionerName}</p>
+                                        {observations.orgheadDecision.petitionerName && (
+                                          <p className="mb-2"><strong>አቤቱታ ያቀረበዉ አካል:</strong> {observations.orgheadDecision.petitionerName}</p>
                                         )}
 
                                         <p className="mb-2 font-semibold">የኮሚሽነር ዉሳኔ :</p>
-                                        {observations.commissionerDecision.commissionerObservations && (
-                                          <p className="mb-2">- የኮሚሽነር ምልከታ: {observations.commissionerDecision.commissionerObservations}</p>
+                                        {observations.orgheadDecision.orgheadObservations && (
+                                          <p className="mb-2">- የኮሚሽነር ምልከታ: {observations.orgheadDecision.orgheadObservations}</p>
                                         )}
-                                        {observations.commissionerDecision.legalPolicyBasis && (
-                                          <p className="mb-2">- Legal/Policy Basis: {observations.commissionerDecision.legalPolicyBasis}</p>
+                                        {observations.orgheadDecision.legalPolicyBasis && (
+                                          <p className="mb-2">- Legal/Policy Basis: {observations.orgheadDecision.legalPolicyBasis}</p>
                                         )}
 
                                         <p className="mb-2 font-semibold">Decision Details:</p>
                                         <ul className="list-disc list-inside space-y-1 mb-2">
-                                          <li>Decision Type: {observations.commissionerDecision.decisionType || 'N/A'}</li>
-                                          <li>Disciplinary Action: {observations.commissionerDecision.disciplinaryAction || 'N/A'}</li>
-                                          <li>Responsible Department: {observations.commissionerDecision.responsibleDepartment || 'N/A'}</li>
-                                          <li>Implementation Deadline: {observations.commissionerDecision.implementationDeadline || 'N/A'}</li>
+                                          <li>Decision Type: {observations.orgheadDecision.decisionType || 'N/A'}</li>
+                                          <li>Disciplinary Action: {observations.orgheadDecision.disciplinaryAction || 'N/A'}</li>
+                                          <li>Responsible Department: {observations.orgheadDecision.responsibleDepartment || 'N/A'}</li>
+                                          <li>Implementation Deadline: {observations.orgheadDecision.implementationDeadline || 'N/A'}</li>
                                         </ul>
 
-                                        {observations.commissionerDecision.finalDecisionSummary && (
-                                          <p className="mb-2"><strong>Final Decision Summary:</strong> {observations.commissionerDecision.finalDecisionSummary}</p>
+                                        {observations.orgheadDecision.finalDecisionSummary && (
+                                          <p className="mb-2"><strong>Final Decision Summary:</strong> {observations.orgheadDecision.finalDecisionSummary}</p>
                                         )}
 
-                                        {observations.commissionerDecision.decisionDate && (
-                                          <p className="mb-2"><strong>Decision Date:</strong> {observations.commissionerDecision.decisionDate}</p>
+                                        {observations.orgheadDecision.decisionDate && (
+                                          <p className="mb-2"><strong>Decision Date:</strong> {observations.orgheadDecision.decisionDate}</p>
                                         )}
 
-                                        <p className="mb-2"><strong>Final Petition Status:</strong> {observations.commissionerDecision.finalPetitionStatus || 'Closed'}</p>
+                                        <p className="mb-2"><strong>Final Petition Status:</strong> {observations.orgheadDecision.finalPetitionStatus || 'Closed'}</p>
 
-                                        {observations.commissionerDecision.closureRemarks && (
-                                          <p className="mb-2"><strong>Closure Remarks:</strong> {observations.commissionerDecision.closureRemarks}</p>
+                                        {observations.orgheadDecision.closureRemarks && (
+                                          <p className="mb-2"><strong>Closure Remarks:</strong> {observations.orgheadDecision.closureRemarks}</p>
                                         )}
                                       </div>
                                     </div>
@@ -1361,7 +1361,7 @@ export default function CommissionerPetitionPage() {
                             );
                           }
                         } catch {
-                          // Not JSON or no commissioner decision
+                          // Not JSON or no orghead decision
                         }
                         return null;
                       })()}

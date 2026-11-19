@@ -44,7 +44,7 @@ export default function DashboardRouterPage() {
     } else if (primary === "administrative_complaints_team") {
       target = "/dashboard/administrative-complaints-team";
     } else if (primary === "admin") target = "/dashboard/admin";
-    else if (primary === "orghead") target = "/dashboard/Commissioner";
+    else if (primary === "orghead") target = "/dashboard/OrgHead";
     else if (primary === "department_head") target = "/dashboard/department-head";
 
     hasRedirectedRef.current = true;

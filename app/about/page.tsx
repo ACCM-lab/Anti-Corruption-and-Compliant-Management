@@ -106,7 +106,7 @@ export default function AboutPage() {
             <h2 style={{ marginTop: 0, color: "#111827", fontSize: "1.1rem" }}>Structure & Organization</h2>
             <ul style={{ margin: 0, paddingLeft: 18, color: "#374151", lineHeight: 1.65 }}>
               <li>The Commission is autonomous but accountable to the Council of Ministers.</li>
-              <li>Includes Commissioner/Chief Commissioner, Deputy Commissioners, and specialized units/divisions.</li>
+              <li>Includes OrgHead/Chief OrgHead, Deputy OrgHeads, and specialized units/divisions.</li>
               <li>Administrative Tribunal (Federal Civil Servants Administrative Tribunal) handles grievances under the Commission.</li>
             </ul>
           </section>

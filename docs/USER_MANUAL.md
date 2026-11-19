@@ -7,7 +7,7 @@
 1. [Getting Started](#getting-started)
 2. [Role-Based Manuals](#role-based-manuals)
    - [Admin Manual](#admin-manual)
-   - [Commissioner Manual](#commissioner-manual)
+   - [OrgHead Manual](#orghead-manual)
    - [Department Head Manual](#department-head-manual)
    - [Ethics Anti-Corruption Manual](#ethics-anti-corruption-manual)
    - [Ethics Officer Manual](#ethics-officer-manual)
@@ -160,11 +160,11 @@ As an Admin, you have full system administration capabilities including user man
 
 ---
 
-### Commissioner Manual
+### OrgHead Manual
 
 #### Overview
 
-As a Commissioner, you have the authority to review investigation reports, make final decisions on complaints, and oversee the ethics and anti-corruption process.
+As a OrgHead, you have the authority to review investigation reports, make final decisions on complaints, and oversee the ethics and anti-corruption process.
 
 #### Key Responsibilities
 
@@ -172,7 +172,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 
 1. **View Pending Decisions**
    - Navigate to "Ethics" → "Anti-Corruption"
-   - Filter by status "Pending Commissioner Review"
+   - Filter by status "Pending OrgHead Review"
    - View reports awaiting your decision
 
 2. **Review Investigation Report**
@@ -198,7 +198,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 ##### Petitions Review
 
 1. **View Pending Petitions**
-   - Navigate to "Commissioner" → "Petitions"
+   - Navigate to "OrgHead" → "Petitions"
    - View petitions awaiting your review
 
 2. **Review Petition Details**
@@ -215,8 +215,8 @@ As a Commissioner, you have the authority to review investigation reports, make 
 ##### Administrative Complaints
 
 1. **View Administrative Complaints**
-   - Navigate to "Commissioner" → "Administrative Complaints"
-   - View complaints escalated to commissioner level
+   - Navigate to "OrgHead" → "Administrative Complaints"
+   - View complaints escalated to orghead level
 
 2. **Review and Decide**
    - Review complaint details
@@ -228,7 +228,7 @@ As a Commissioner, you have the authority to review investigation reports, make 
 ##### Approving Investigation Report
 
 1. Go to Ethics → Anti-Corruption
-2. Filter by "Pending Commissioner Review"
+2. Filter by "Pending OrgHead Review"
 3. Click on the report
 4. Review all sections
 5. Click "Approve"
@@ -965,8 +965,8 @@ For technical support or system issues:
 - **Assigned**: Assigned to investigator or department
 - **Under Investigation**: Investigation in progress
 - **Investigation Completed**: Investigation finished, report submitted
-- **Pending Commissioner Review**: Awaiting commissioner decision
-- **Final Decision Issued**: Commissioner has made final decision
+- **Pending OrgHead Review**: Awaiting orghead decision
+- **Final Decision Issued**: OrgHead has made final decision
 - **Closed**: Case resolved and closed
 - **Reopened**: Case reopened for further review
 

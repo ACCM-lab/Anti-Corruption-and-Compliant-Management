@@ -156,8 +156,8 @@ export const translations: Partial<Record<string, TranslationEntry>> = {
     wo: "Ishinaashshiya Xeellanchcho",
   },
   // Role labels
-  "roles.commissioner": {
-    en: "Commissioner",
+  "roles.orghead": {
+    en: "OrgHead",
     am: "ኮሚሽነር",
   },
   "roles.announcement_creator": {
@@ -256,7 +256,7 @@ export const translations: Partial<Record<string, TranslationEntry>> = {
   // BCAS navigation
   "nav.bcas": { en: "Performance (BCAS)", am: "አፈፃፀም (BCAS)", or: "Raawwii (BCAS)", ti: "ስራሕ ኣፈፃፀም (BCAS)", so: "Waxqabad (BCAS)", sid: "Raawwii (BCAS)", wo: "Oosanchchuwa (BCAS)" },
   "nav.bcas_main": { en: "Balanced Scorecard Automation", am: "የተመጣጠነ ውጤት ካርድ ስርዓት", or: "Sirna Balanced Scorecard", ti: "ምንቅስቓስ ባላንስድ ስኮርካርድ", so: "Nidaamka Isku-dheelitirka Dhibcaha", sid: "Sirna Balanced Scorecard", wo: "Balanced Scorecard Sisttema" },
-  "nav.bcas_executive": { en: "Commissioner Dashboard", am: "የኮሚሽነር ዳሽቦርድ", or: "Daashboordii Komishinii", ti: "ዳሽቦርድ ኮሚሽነር", so: "Dashboard-ka Kormeeraha", sid: "Daashboordii Komishinii", wo: "Commissioner Dashbord" },
+  "nav.bcas_executive": { en: "OrgHead Dashboard", am: "የኮሚሽነር ዳሽቦርድ", or: "Daashboordii Komishinii", ti: "ዳሽቦርድ ኮሚሽነር", so: "Dashboard-ka Kormeeraha", sid: "Daashboordii Komishinii", wo: "OrgHead Dashbord" },
   "nav.bcas_manager": { en: "Manager Drill-down", am: "የማናጀር ዝርዝር እይታ", or: "Bulchaa Yaabbannoo", ti: "ዝርዝር ምርመራ ማናጀር", so: "Maareeye Drill-down", sid: "Bulchaa Yaabbannoo", wo: "Manager qaaqa" },
   "nav.bcas_employee": { en: "My Objectives", am: "የኔ ዓላማዎች", or: "Kaayyoo Koo", ti: "ዓላማታይ", so: "Hadafyadayda", sid: "Kaayyoo Koo", wo: "Ayiya Kaayi" },
   "nav.bcas_admin": { en: "KPI Management", am: "የKPI አስተዳደር", or: "Bulchiinsa KPI", ti: "ምምሕዳር KPI", so: "Maamulka KPI", sid: "Bulchiinsa KPI", wo: "KPI xeella" },
@@ -282,7 +282,7 @@ export const translations: Partial<Record<string, TranslationEntry>> = {
   "nav.bcas.analyst": { en: "Analyst Hub" },
 
   // BCAS page titles
-  "bcas.exec.title": { en: "Commissioner Dashboard", am: "የኮሚሽነር ዳሽቦርድ", or: "Daashboordii Komishinii", ti: "ዳሽቦርድ ኮሚሽነር", so: "Dashboard-ka Kormeeraha", sid: "Daashboordii Komishinii", wo: "Commissioner Dashbord" },
+  "bcas.exec.title": { en: "OrgHead Dashboard", am: "የኮሚሽነር ዳሽቦርድ", or: "Daashboordii Komishinii", ti: "ዳሽቦርድ ኮሚሽነር", so: "Dashboard-ka Kormeeraha", sid: "Daashboordii Komishinii", wo: "OrgHead Dashbord" },
   "bcas.manager.title": { en: "Manager Drill-down", am: "የማናጀር ዝርዝር እይታ", or: "Bulchaa Yaabbannoo", ti: "ዝርዝር ምርመራ ማናጀር", so: "Maareeye Drill-down", sid: "Bulchaa Yaabbannoo", wo: "Manager qaaqa" },
   "bcas.employee.title": { en: "My Objectives & KPIs", am: "ዓላማዬና KPI ዎቼ", or: "Kaayyoo koo fi KPI", ti: "ዓላማና KPI የብለይ", so: "Hadaygayga & KPIs", sid: "Kaayyoo koo fi KPI", wo: "Ayiya Kaayi & KPI" },
   "bcas.admin.kpis.title": { en: "KPI Management", am: "የKPI አስተዳደር", or: "Bulchiinsa KPI", ti: "ምምሕዳር KPI", so: "Maamulka KPI", sid: "Bulchiinsa KPI", wo: "KPI xeella" },

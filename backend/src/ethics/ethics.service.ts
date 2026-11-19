@@ -16,7 +16,7 @@ export class EthicsService {
   async createComplaint(createComplaintDto: CreateComplaintDto, userId: string, files?: Express.Multer.File[]) {
     // Generate reference number
     const year = new Date().getFullYear();
-    const count = await this.prisma.complaint.count({
+    const count = await this.prisma.antiCorruptionReport.count({
       where: {
         referenceNumber: {
           startsWith: `FCSC-${year}`,
@@ -50,7 +50,7 @@ export class EthicsService {
     const isInternal = createComplaintDto.isInternal ?? false;
     const initialStatus = isInternal ? 'የዉስጥ ቅሬታዎች' : 'የዉጭ ቅሬታዎች';
 
-    const complaint = await this.prisma.complaint.create({
+    const complaint = await this.prisma.antiCorruptionReport.create({
       data: {
         referenceNumber,
         trackingId,
@@ -95,9 +95,9 @@ export class EthicsService {
 
         fs.writeFileSync(filepath, file.buffer);
 
-        await this.prisma.complaintAttachment.create({
+        await this.prisma.antiCorruptionAttachment.create({
           data: {
-            complaintId: complaint.id,
+            reportId: complaint.id,
             fileName: file.originalname,
             storageKey: filename,
             fileSize: file.size,
@@ -139,7 +139,7 @@ export class EthicsService {
   }
 
   async trackComplaint(trackingId: string) {
-    const complaint = await this.prisma.complaint.findFirst({
+    const complaint = await this.prisma.antiCorruptionReport.findFirst({
       where: {
         trackingId: trackingId,
       },
@@ -172,7 +172,7 @@ export class EthicsService {
   }
 
   async getMessagesByTrackingId(trackingId: string) {
-    const complaint = await this.prisma.complaint.findFirst({
+    const complaint = await this.prisma.antiCorruptionReport.findFirst({
       where: {
         trackingId: trackingId,
       },
@@ -183,9 +183,9 @@ export class EthicsService {
       throw new NotFoundException('Invalid tracking ID');
     }
 
-    const messages = await this.prisma.complaintMessage.findMany({
+    const messages = await this.prisma.antiCorruptionMessage.findMany({
       where: {
-        complaintId: complaint.id,
+        reportId: complaint.id,
         visibility: 'COMPLAINANT_VISIBLE',
       },
       orderBy: {
@@ -235,7 +235,7 @@ export class EthicsService {
     console.log('[sendMessageByTrackingId] Looking up trackingId:', trackingId);
     
     try {
-      const complaint = await this.prisma.complaint.findFirst({
+      const complaint = await this.prisma.antiCorruptionReport.findFirst({
         where: {
           trackingId: trackingId,
         },
@@ -263,7 +263,7 @@ export class EthicsService {
         if (!complaint.anonymousToken) {
           // Generate anonymous token for old complaints that don't have one
           const newAnonymousToken = crypto.randomUUID();
-          await this.prisma.complaint.update({
+          await this.prisma.antiCorruptionReport.update({
             where: { id: complaint.id },
             data: { anonymousToken: newAnonymousToken },
           });
@@ -277,9 +277,9 @@ export class EthicsService {
       console.log('[sendMessageByTrackingId] Using senderId:', senderId, 'senderRole:', senderRole, 'createdBy:', complaint.createdBy, 'anonymousToken:', complaint.anonymousToken);
 
       // Create message from complainant
-      const newMessage = await this.prisma.complaintMessage.create({
+      const newMessage = await this.prisma.antiCorruptionMessage.create({
         data: {
-          complaintId: complaint.id,
+          reportId: complaint.id,
           senderId: senderId,
           senderType: 'COMPLAINANT',
           senderRole: senderRole,
@@ -334,7 +334,7 @@ export class EthicsService {
   }
 
   async screenComplaint(complaintId: string, screeningData: any, screenerId: string) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -343,7 +343,7 @@ export class EthicsService {
     }
 
     // Check for duplicates based on similar details
-    const duplicates = await this.prisma.complaint.findMany({
+    const duplicates = await this.prisma.antiCorruptionReport.findMany({
       where: {
         id: { not: complaintId },
         OR: [
@@ -368,7 +368,7 @@ export class EthicsService {
       newStatus = 'Registered'; // Register the case
     }
 
-    const updatedComplaint = await this.prisma.complaint.update({
+    const updatedComplaint = await this.prisma.antiCorruptionReport.update({
       where: { id: complaintId },
       data: {
         screeningNotes: screeningData.screeningNotes,
@@ -392,7 +392,7 @@ export class EthicsService {
 
   // Step 3: Initial Assessment (Assessment / Triage Officer)
   async assessComplaint(complaintId: string, assessmentData: any, assessorId: string) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -400,7 +400,7 @@ export class EthicsService {
       throw new NotFoundException('Complaint not found');
     }
 
-    const updatedComplaint = await this.prisma.complaint.update({
+    const updatedComplaint = await this.prisma.antiCorruptionReport.update({
       where: { id: complaintId },
       data: {
         assessmentNotes: assessmentData.assessmentNotes,
@@ -421,7 +421,7 @@ export class EthicsService {
 
   // Step 4: Approve Investigation Route (Investigation Supervisor)
   async approveInvestigationRoute(complaintId: string, approvalData: any, approverId: string) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -429,7 +429,7 @@ export class EthicsService {
       throw new NotFoundException('Complaint not found');
     }
 
-    const updatedComplaint = await this.prisma.complaint.update({
+    const updatedComplaint = await this.prisma.antiCorruptionReport.update({
       where: { id: complaintId },
       data: {
         status: approvalData.approved ? 'Under Investigation' : 'Under Assessment',
@@ -441,7 +441,7 @@ export class EthicsService {
 
   // Step 5: Assign Investigator (Investigation Supervisor)
   async assignInvestigator(complaintId: string, assigneeId: string, assignedById: string, assignmentData: any) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -450,16 +450,16 @@ export class EthicsService {
     }
 
     // Check if investigation already exists
-    const existingInvestigation = await this.prisma.investigation.findUnique({
-      where: { complaintId },
+    const existingInvestigation = await this.prisma.antiCorruptionInvestigation.findUnique({
+      where: { reportId: complaintId },
     });
 
     let investigation;
 
     if (existingInvestigation) {
       // Update existing investigation
-      investigation = await this.prisma.investigation.update({
-        where: { complaintId },
+      investigation = await this.prisma.antiCorruptionInvestigation.update({
+        where: { reportId: complaintId },
         data: {
           assignedInvestigatorId: assigneeId,
           assignedSupervisorId: assignedById,
@@ -473,7 +473,7 @@ export class EthicsService {
     } else {
       // Create new investigation record
       const year = new Date().getFullYear();
-      const count = await this.prisma.investigation.count({
+      const count = await this.prisma.antiCorruptionInvestigation.count({
         where: {
           caseNumber: {
             startsWith: `CASE-${year}`,
@@ -482,10 +482,10 @@ export class EthicsService {
       });
       const caseNumber = `CASE-${year}-${String(count + 1).padStart(4, '0')}`;
 
-      investigation = await this.prisma.investigation.create({
+      investigation = await this.prisma.antiCorruptionInvestigation.create({
         data: {
           caseNumber,
-          complaintId,
+          reportId: complaintId,
           assignedInvestigatorId: assigneeId,
           assignedSupervisorId: assignedById,
           assignedById: assignedById,
@@ -500,7 +500,7 @@ export class EthicsService {
     }
 
     // Update complaint status
-    await this.prisma.complaint.update({
+    await this.prisma.antiCorruptionReport.update({
       where: { id: complaintId },
       data: {
         status: 'Under Investigation',
@@ -509,9 +509,9 @@ export class EthicsService {
     });
 
     // Send system message about assignment
-    await this.prisma.complaintMessage.create({
+    await this.prisma.antiCorruptionMessage.create({
       data: {
-        complaintId,
+        reportId: complaintId,
         senderId: assignedById,
         senderType: 'DEPARTMENT',
         senderRole: 'Ethics_Anti_Corruption',
@@ -528,7 +528,7 @@ export class EthicsService {
 
   // Step 6: Investigator submits report
   async submitInvestigationReport(investigationId: string, reportData: any, investigatorId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -536,7 +536,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         findings: reportData.findings,
@@ -548,8 +548,8 @@ export class EthicsService {
     });
 
     // Update complaint status
-    await this.prisma.complaint.update({
-      where: { id: investigation.complaintId },
+    await this.prisma.antiCorruptionReport.update({
+      where: { id: investigation.reportId },
       data: {
         status: 'Report Submitted',
       },
@@ -560,7 +560,7 @@ export class EthicsService {
 
   // Step 7: Review Investigation Report (Reviewer / Supervisor)
   async reviewInvestigationReport(investigationId: string, reviewData: any, reviewerId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -569,7 +569,7 @@ export class EthicsService {
     }
 
     // Update investigation with findings, recommendation, decision, and outcome
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         findings: reviewData.findings,
@@ -582,8 +582,8 @@ export class EthicsService {
     });
 
     // Update complaint status
-    await this.prisma.complaint.update({
-      where: { id: investigation.complaintId },
+    await this.prisma.antiCorruptionReport.update({
+      where: { id: investigation.reportId },
       data: {
         status: 'Under Review',
       },
@@ -594,7 +594,7 @@ export class EthicsService {
 
   // Step 8: Approve Decision or Referral (Authorized Decision-Maker)
   async approveDecision(investigationId: string, decisionData: any, decisionMakerId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -602,7 +602,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         decision: decisionData.decision,
@@ -617,7 +617,7 @@ export class EthicsService {
 
     // Handle referral if applicable
     if (decisionData.isReferral) {
-      await this.prisma.investigation.update({
+      await this.prisma.antiCorruptionInvestigation.update({
         where: { id: investigationId },
         data: {
           referralInstitution: decisionData.referralInstitution,
@@ -629,8 +629,8 @@ export class EthicsService {
     }
 
     // Update complaint status
-    await this.prisma.complaint.update({
-      where: { id: investigation.complaintId },
+    await this.prisma.antiCorruptionReport.update({
+      where: { id: investigation.reportId },
       data: {
         status: decisionData.isReferral ? 'Referred' : 'Closed',
         closedAt: new Date(),
@@ -642,10 +642,10 @@ export class EthicsService {
 
   // Step 9: Close Case (Case Management Officer)
   async closeCase(investigationId: string, closureData: any, closerId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
       include: {
-        complaint: true,
+        report: true,
       },
     });
 
@@ -653,7 +653,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         closureReason: closureData.closureReason || 'Case closed by department',
@@ -665,8 +665,8 @@ export class EthicsService {
     });
 
     // Update complaint status
-    await this.prisma.complaint.update({
-      where: { id: investigation.complaintId },
+    await this.prisma.antiCorruptionReport.update({
+      where: { id: investigation.reportId },
       data: {
         status: 'Closed',
         closedAt: new Date(),
@@ -674,10 +674,10 @@ export class EthicsService {
     });
 
     // Send response message to complainant if provided
-    if (closureData.responseMessage && investigation.complaint) {
-      await this.prisma.complaintMessage.create({
+    if (closureData.responseMessage && investigation.report) {
+      await this.prisma.antiCorruptionMessage.create({
         data: {
-          complaintId: investigation.complaintId,
+          reportId: investigation.reportId,
           senderId: closerId,
           senderType: 'DEPARTMENT',
           senderRole: 'Ethics_Officer',
@@ -694,7 +694,7 @@ export class EthicsService {
   }
 
   async sendMessageToComplainant(complaintId: string, message: string, senderId: string, senderRole: string, senderType: string = 'DEPARTMENT', messageType: string = 'REPLY', visibility: string = 'COMPLAINANT_VISIBLE') {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -702,9 +702,9 @@ export class EthicsService {
       throw new NotFoundException('Complaint not found');
     }
 
-    const newMessage = await this.prisma.complaintMessage.create({
+    const newMessage = await this.prisma.antiCorruptionMessage.create({
       data: {
-        complaintId,
+        reportId: complaintId,
         senderId: senderId || null,
         senderType,
         senderRole,
@@ -720,7 +720,7 @@ export class EthicsService {
   }
 
   async getComplaintMessages(complaintId: string, userId?: string, userRoles?: string[]) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
       select: { createdBy: true, anonymousToken: true, complainantEmail: true },
     });
@@ -758,9 +758,9 @@ export class EthicsService {
       throw new NotFoundException('Access denied: You are not authorized to view messages for this complaint');
     }
 
-    const messages = await this.prisma.complaintMessage.findMany({
+    const messages = await this.prisma.antiCorruptionMessage.findMany({
       where: {
-        complaintId,
+        reportId: complaintId,
         // Complainants can only see COMPLAINANT_VISIBLE messages
         ...(isComplainant && !isDepartmentOfficer ? { visibility: 'COMPLAINANT_VISIBLE' } : {}),
       },
@@ -780,9 +780,9 @@ export class EthicsService {
   }
 
   async markMessageAsRead(messageId: string, userId: string) {
-    const message = await this.prisma.complaintMessage.findUnique({
+    const message = await this.prisma.antiCorruptionMessage.findUnique({
       where: { id: messageId },
-      include: { complaint: true },
+      include: { report: true },
     });
 
     if (!message) {
@@ -790,14 +790,14 @@ export class EthicsService {
     }
 
     // Security: Only the recipient can mark as read
-    const isComplainant = message.complaint.createdBy === userId;
+    const isComplainant = message.report.createdBy === userId;
     const isDepartmentOfficer = message.senderType === 'COMPLAINANT';
 
     if (!isComplainant && !isDepartmentOfficer) {
       throw new NotFoundException('Access denied');
     }
 
-    return this.prisma.complaintMessage.update({
+    return this.prisma.antiCorruptionMessage.update({
       where: { id: messageId },
       data: { readAt: new Date(), deliveryStatus: 'READ' },
     });
@@ -805,7 +805,7 @@ export class EthicsService {
 
   async getComplaintsByComplainant(userId: string) {
     console.log(`[getComplaintsByComplainant] Fetching complaints for user ID: ${userId}`);
-    const complaints = await this.prisma.complaint.findMany({
+    const complaints = await this.prisma.antiCorruptionReport.findMany({
       where: { createdBy: userId },
       orderBy: { createdAt: 'desc' },
       include: {
@@ -826,7 +826,7 @@ export class EthicsService {
       where.status = status;
     }
 
-    const result = await this.prisma.complaint.findMany({
+    const result = await this.prisma.antiCorruptionReport.findMany({
       where,
       orderBy: { createdAt: 'desc' },
       include: {
@@ -849,7 +849,7 @@ export class EthicsService {
 
   async getUnreadMessageCount() {
     // Count complaints where the latest message is from complainant and unread
-    const complaints = await this.prisma.complaint.findMany({
+    const complaints = await this.prisma.antiCorruptionReport.findMany({
       where: {
         messages: {
           some: {
@@ -877,7 +877,7 @@ export class EthicsService {
   }
 
   async assignComplaintForInvestigation(complaintId: string, assigneeId: string, assignedById: string) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id: complaintId },
     });
 
@@ -885,7 +885,7 @@ export class EthicsService {
       throw new NotFoundException('Complaint not found');
     }
 
-    const updatedComplaint = await this.prisma.complaint.update({
+    const updatedComplaint = await this.prisma.antiCorruptionReport.update({
       where: { id: complaintId },
       data: {
         assigneeId,
@@ -896,7 +896,7 @@ export class EthicsService {
 
     // Create investigation record
     const year = new Date().getFullYear();
-    const count = await this.prisma.investigation.count({
+    const count = await this.prisma.antiCorruptionInvestigation.count({
       where: {
         caseNumber: {
           startsWith: `CASE-${year}`,
@@ -905,10 +905,10 @@ export class EthicsService {
     });
     const caseNumber = `CASE-${year}-${String(count + 1).padStart(4, '0')}`;
 
-    const investigation = await this.prisma.investigation.create({
+    const investigation = await this.prisma.antiCorruptionInvestigation.create({
       data: {
         caseNumber,
-        complaintId,
+        reportId: complaintId,
         startDate: new Date(),
         targetCompletionDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
         status: 'Preliminary Assessment',
@@ -916,9 +916,9 @@ export class EthicsService {
     });
 
     // Send system message about assignment
-    await this.prisma.complaintMessage.create({
+    await this.prisma.antiCorruptionMessage.create({
       data: {
-        complaintId,
+        reportId: complaintId,
         senderId: assignedById,
         senderType: 'DEPARTMENT',
         senderRole: 'Department_Head',
@@ -977,7 +977,7 @@ export class EthicsService {
 
     console.log('[findAllComplaints] where clause:', where);
 
-    const result = await this.prisma.complaint.findMany({
+    const result = await this.prisma.antiCorruptionReport.findMany({
       where,
       orderBy: { createdAt: 'desc' },
       include: {
@@ -1005,7 +1005,7 @@ export class EthicsService {
   }
 
   async findComplaintById(id: string, userId?: string, userRoles?: string[]) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id },
       include: {
         assignee: {
@@ -1070,7 +1070,7 @@ export class EthicsService {
   }
 
   async updateComplaint(id: string, updateData: any) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id },
     });
 
@@ -1086,14 +1086,14 @@ export class EthicsService {
       }
     }
 
-    return this.prisma.complaint.update({
+    return this.prisma.antiCorruptionReport.update({
       where: { id },
       data: updateData,
     });
   }
 
   async assignComplaint(id: string, assigneeId: string) {
-    const complaint = await this.prisma.complaint.findUnique({
+    const complaint = await this.prisma.antiCorruptionReport.findUnique({
       where: { id },
     });
 
@@ -1109,7 +1109,7 @@ export class EthicsService {
       throw new BadRequestException('Assignee not found');
     }
 
-    return this.prisma.complaint.update({
+    return this.prisma.antiCorruptionReport.update({
       where: { id },
       data: {
         assigneeId,
@@ -1122,7 +1122,7 @@ export class EthicsService {
   async createInvestigation(data: any, userId: string) {
     // Generate case number
     const year = new Date().getFullYear();
-    const count = await this.prisma.investigation.count({
+    const count = await this.prisma.antiCorruptionInvestigation.count({
       where: {
         caseNumber: {
           startsWith: `CASE-${year}`,
@@ -1131,10 +1131,10 @@ export class EthicsService {
     });
     const caseNumber = `CASE-${year}-${String(count + 1).padStart(4, '0')}`;
 
-    return this.prisma.investigation.create({
+    return this.prisma.antiCorruptionInvestigation.create({
       data: {
         caseNumber,
-        complaintId: data.complaintId,
+        reportId: data.reportId || data.complaintId,
         assignedInvestigatorId: data.assignedInvestigatorId,
         assignedSupervisorId: data.assignedSupervisorId,
         status: 'Preliminary Assessment',
@@ -1145,7 +1145,7 @@ export class EthicsService {
   }
 
   async updateInvestigationPlan(investigationId: string, planData: any, investigatorId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1153,7 +1153,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         scope: planData.scope,
@@ -1176,11 +1176,7 @@ export class EthicsService {
     isInvestigator?: boolean;
     bypassUserFilter?: boolean;
   }) {
-    const where: any = {
-      complaint: {
-        isFeedback: false, // Only return ethics investigations (not feedback)
-      },
-    };
+    const where: any = {};
 
     console.log('[findAllInvestigations] filters:', filters);
 
@@ -1203,7 +1199,7 @@ export class EthicsService {
     if (filters.search) {
       where.OR = [
         { caseNumber: { contains: filters.search, mode: 'insensitive' } },
-        { complaint: { referenceNumber: { contains: filters.search, mode: 'insensitive' } } },
+        { report: { referenceNumber: { contains: filters.search, mode: 'insensitive' } } },
       ];
     }
     if (filters.overdue) {
@@ -1211,10 +1207,10 @@ export class EthicsService {
       where.targetCompletionDate = { lt: new Date() };
     }
 
-    const investigations = await this.prisma.investigation.findMany({
+    const investigations = await this.prisma.antiCorruptionInvestigation.findMany({
       where,
       include: {
-        complaint: {
+        report: {
           select: {
             referenceNumber: true,
             category: true,
@@ -1244,17 +1240,17 @@ export class EthicsService {
     // Flatten complaint fields to top level for frontend
     return investigations.map((investigation) => ({
       ...investigation,
-      complaintReference: investigation.complaint?.referenceNumber,
-      category: investigation.complaint?.category,
-      priority: investigation.complaint?.priority,
+      complaintReference: investigation.report?.referenceNumber,
+      category: investigation.report?.category,
+      priority: investigation.report?.priority,
     }));
   }
 
   async findInvestigationById(id: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id },
       include: {
-        complaint: true,
+        report: true,
         assignedInvestigator: true,
         assignedSupervisor: true,
         activities: true,
@@ -1275,14 +1271,14 @@ export class EthicsService {
     // Flatten complaint fields to top level for frontend
     return {
       ...sanitizedInvestigation,
-      complaintReference: investigation.complaint?.referenceNumber,
-      category: investigation.complaint?.category,
-      priority: investigation.complaint?.priority,
+      complaintReference: investigation.report?.referenceNumber,
+      category: investigation.report?.category,
+      priority: investigation.report?.priority,
     };
   }
 
   async updateInvestigation(id: string, updateData: any, userId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id },
     });
 
@@ -1290,7 +1286,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id },
       data: {
         ...(updateData.startDate && { startDate: new Date(updateData.startDate) }),
@@ -1319,10 +1315,10 @@ export class EthicsService {
     decision: string;
     outcome: string;
   }, userId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id },
       include: {
-        complaint: true,
+        report: true,
       },
     });
 
@@ -1331,7 +1327,7 @@ export class EthicsService {
     }
 
     // Update investigation with review data
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id },
       data: {
         findings: reviewData.findings,
@@ -1346,9 +1342,9 @@ export class EthicsService {
       },
     });
 
-    // Update complaint status
-    await this.prisma.complaint.update({
-      where: { id: investigation.complaintId },
+    // Update report status
+    await this.prisma.antiCorruptionReport.update({
+      where: { id: investigation.reportId },
       data: {
         status: 'Under Review',
       },
@@ -1358,7 +1354,7 @@ export class EthicsService {
   }
 
   async addEvidenceToInvestigation(investigationId: string, evidenceData: any, userId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1366,7 +1362,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const evidence = await this.prisma.evidence.create({
+    const evidence = await this.prisma.antiCorruptionEvidence.create({
       data: {
         investigationId,
         fileName: evidenceData.title || evidenceData.digitalFileName || 'Untitled',
@@ -1382,7 +1378,7 @@ export class EthicsService {
   }
 
   async addActivityToInvestigation(investigationId: string, activityData: any, userId: string) {
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1390,7 +1386,7 @@ export class EthicsService {
       throw new NotFoundException('Investigation not found');
     }
 
-    const activity = await this.prisma.investigationActivity.create({
+    const activity = await this.prisma.antiCorruptionInvestigationActivity.create({
       data: {
         investigationId,
         activityType: activityData.activityType || 'Interview',
@@ -1416,11 +1412,11 @@ export class EthicsService {
       complaintsByCategoryData,
       casesByStatusData,
     ] = await Promise.all([
-      this.prisma.complaint.count(),
-      this.prisma.investigation.count({
+      this.prisma.antiCorruptionReport.count(),
+      this.prisma.antiCorruptionInvestigation.count({
         where: { status: 'Under Investigation' },
       }),
-      this.prisma.investigation.count({
+      this.prisma.antiCorruptionInvestigation.count({
         where: {
           actualCompletionDate: null,
           targetCompletionDate: { lt: new Date() },
@@ -1432,20 +1428,20 @@ export class EthicsService {
       this.prisma.riskAssessment.count({
         where: { inherentRisk: 'Critical' },
       }),
-      this.prisma.investigation.count({
+      this.prisma.antiCorruptionInvestigation.count({
         where: {
           status: 'Report Submitted',
         },
       }),
       // Complaints by category
-      this.prisma.complaint.groupBy({
+      this.prisma.antiCorruptionReport.groupBy({
         by: ['category'],
         _count: {
           category: true,
         },
       }),
       // Cases by status (investigations)
-      this.prisma.investigation.groupBy({
+      this.prisma.antiCorruptionInvestigation.groupBy({
         by: ['status'],
         _count: {
           status: true,
@@ -1467,10 +1463,10 @@ export class EthicsService {
 
     // Calculate compliance score (0-100)
     // Based on: closed investigations, approved declarations
-    const closedInvestigations = await this.prisma.investigation.count({
+    const closedInvestigations = await this.prisma.antiCorruptionInvestigation.count({
       where: { status: 'Closed' },
     });
-    const totalInvestigations = await this.prisma.investigation.count();
+    const totalInvestigations = await this.prisma.antiCorruptionInvestigation.count();
     const investigationScore = totalInvestigations > 0 ? (closedInvestigations / totalInvestigations) * 50 : 0;
 
     const approvedDeclarations = await this.prisma.declaration.count({
@@ -1699,7 +1695,7 @@ export class EthicsService {
       fs.writeFileSync(filepath, file.buffer);
 
       // Create evidence record for each file
-      const evidence = await this.prisma.evidence.create({
+      const evidence = await this.prisma.antiCorruptionEvidence.create({
         data: {
           investigationId,
           fileName: file.originalname,
@@ -1718,7 +1714,7 @@ export class EthicsService {
 
   async saveAllegations(investigationId: string, allegations: any[]) {
     // Store allegations as JSON string in investigationPlan field
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1727,7 +1723,7 @@ export class EthicsService {
     }
 
     // Update investigation with allegations data as JSON string
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         investigationPlan: JSON.stringify(allegations),
@@ -1739,7 +1735,7 @@ export class EthicsService {
 
   async saveEvidenceBatch(investigationId: string, evidenceRecords: any[]) {
     // Store evidence records as JSON string in evidenceDetails field
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1748,7 +1744,7 @@ export class EthicsService {
     }
 
     // Update investigation with evidence records data as JSON string
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         evidenceDetails: JSON.stringify(evidenceRecords),
@@ -1760,7 +1756,7 @@ export class EthicsService {
 
   async saveFindings(investigationId: string, findingsRecords: any[]) {
     // Store findings records as JSON string in findings field
-    const investigation = await this.prisma.investigation.findUnique({
+    const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({
       where: { id: investigationId },
     });
 
@@ -1769,7 +1765,7 @@ export class EthicsService {
     }
 
     // Update investigation with findings records data as JSON string
-    const updatedInvestigation = await this.prisma.investigation.update({
+    const updatedInvestigation = await this.prisma.antiCorruptionInvestigation.update({
       where: { id: investigationId },
       data: {
         findings: JSON.stringify(findingsRecords),

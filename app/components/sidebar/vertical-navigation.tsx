@@ -48,7 +48,7 @@ export default function VerticalNavigation() {
   const [isTeamLead, setIsTeamLead] = useState(false);
   const [isEmployee, setIsEmployee] = useState(false);
   const [isHr, setIsHr] = useState(false);
-  const [isCommissioner, setIsCommissioner] = useState(false);
+  const [isOrgHead, setIsOrgHead] = useState(false);
   const [isEthicsOfficer, setIsEthicsOfficer] = useState(false);
   const [isEthicsAntiCorruption, setIsEthicsAntiCorruption] = useState(false);
   const [isFeedbackComplaintManager, setIsFeedbackComplaintManager] = useState(false);
@@ -78,7 +78,7 @@ export default function VerticalNavigation() {
         roles.includes("employee")
       );
       setIsHr(roles.includes("hr"));
-      setIsCommissioner(
+      setIsOrgHead(
         roles.includes("orghead") ||
         roles.includes("commissionor")
       );
@@ -125,7 +125,7 @@ export default function VerticalNavigation() {
   }, [mounted, isEthicsOfficer, isEthicsAntiCorruption]);
 
 
-  useEffect(() => { console.log('is commissioner (state)', isCommissioner); }, [isCommissioner]);
+  useEffect(() => { console.log('is orghead (state)', isOrgHead); }, [isOrgHead]);
 
   // Return null while loading to prevent flash of unauthorized content
   if (isLoading || !mounted) {
@@ -145,8 +145,8 @@ export default function VerticalNavigation() {
         {/* Dashboard Button */}
         <div
           onClick={() => {
-            if (isCommissioner) {
-              router.push("/dashboard/Commissioner");
+            if (isOrgHead) {
+              router.push("/dashboard/OrgHead");
             } else if (isFeedbackComplaintManager) {
               router.push("/dashboard/feedback-complaint-manager");
             } else if (isFeedbackComplaintOfficer) {

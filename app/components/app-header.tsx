@@ -63,8 +63,8 @@ export default function AppHeader() {
   const [roleLabel, setRoleLabel] = React.useState<string>("User")
   const [notifPeriod, setNotifPeriod] = React.useState<"all" | "day" | "week" | "month" | "year">("all")
   const [messageUnreadCount, setMessageUnreadCount] = React.useState(0)
-  const [commissionerDecisionModal, setCommissionerDecisionModal] = React.useState(false)
-  const [commissionerDecisionData, setCommissionerDecisionData] = React.useState<any>(null)
+  const [orgheadDecisionModal, setOrgHeadDecisionModal] = React.useState(false)
+  const [orgheadDecisionData, setOrgHeadDecisionData] = React.useState<any>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
   // Set mounted state on client
@@ -226,7 +226,7 @@ export default function AppHeader() {
     }
 
     try {
-      // Fetch workflow notifications (includes commissioner decision notifications with type and relatedId)
+      // Fetch workflow notifications (includes orghead decision notifications with type and relatedId)
       const workflowRes = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, { credentials: "include",
         headers: {
           "Content-Type": "application/json",
@@ -589,9 +589,9 @@ export default function AppHeader() {
     console.log('Notification type:', n?.type)
     console.log('Notification relatedId:', n?.relatedId)
 
-    // Handle commissioner decision notifications - navigate to notifications page
-    if (n?.type === 'COMMISSIONER_DECISION') {
-      console.log('Handling commissioner decision notification')
+    // Handle orghead decision notifications - navigate to notifications page
+    if (n?.type === 'ORGHEAD_DECISION') {
+      console.log('Handling orghead decision notification')
       setNotifOpen(false)
       router.push('/notifications')
       return
@@ -1207,15 +1207,15 @@ export default function AppHeader() {
             )}
           </div>
 
-          {/* Commissioner Decision Modal */}
-          {commissionerDecisionModal && commissionerDecisionData && (
+          {/* OrgHead Decision Modal */}
+          {orgheadDecisionModal && orgheadDecisionData && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
               <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-xl font-bold text-gray-900">Notification to Concerned Department</h2>
                     <button
-                      onClick={() => setCommissionerDecisionModal(false)}
+                      onClick={() => setOrgHeadDecisionModal(false)}
                       className="text-gray-500 hover:text-gray-700"
                     >
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1226,59 +1226,59 @@ export default function AppHeader() {
 
                   <div className="space-y-4 text-sm">
                     <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                      <p className="mb-2"><strong>To:</strong> {commissionerDecisionData.complaint?.institution || 'N/A'}</p>
-                      <p className="font-semibold mb-2 text-orange-900">=== COMMISSIONER FINAL DECISION - ACTION REQUIRED ===</p>
-                      <p className="mb-2">The Commissioner has issued a final decision on petition {commissionerDecisionData.petition?.petitionNumber} that requires your department's attention.</p>
+                      <p className="mb-2"><strong>To:</strong> {orgheadDecisionData.complaint?.institution || 'N/A'}</p>
+                      <p className="font-semibold mb-2 text-orange-900">=== ORGHEAD FINAL DECISION - ACTION REQUIRED ===</p>
+                      <p className="mb-2">The OrgHead has issued a final decision on petition {orgheadDecisionData.petition?.petitionNumber} that requires your department's attention.</p>
 
-                      {commissionerDecisionData.commissionerDecision?.petitionSubject && (
-                        <p className="mb-2"><strong>Petition Subject:</strong> {commissionerDecisionData.commissionerDecision.petitionSubject}</p>
+                      {orgheadDecisionData.orgheadDecision?.petitionSubject && (
+                        <p className="mb-2"><strong>Petition Subject:</strong> {orgheadDecisionData.orgheadDecision.petitionSubject}</p>
                       )}
-                      {commissionerDecisionData.commissionerDecision?.petitionerName && (
-                        <p className="mb-2"><strong>Petitioner Name:</strong> {commissionerDecisionData.commissionerDecision.petitionerName}</p>
+                      {orgheadDecisionData.orgheadDecision?.petitionerName && (
+                        <p className="mb-2"><strong>Petitioner Name:</strong> {orgheadDecisionData.orgheadDecision.petitionerName}</p>
                       )}
 
                       <p className="mb-2 font-semibold">Investigation Summary:</p>
-                      {commissionerDecisionData.commissionerDecision?.summaryOfFindings && (
-                        <p className="mb-2">- Summary of Findings: {commissionerDecisionData.commissionerDecision.summaryOfFindings}</p>
+                      {orgheadDecisionData.orgheadDecision?.summaryOfFindings && (
+                        <p className="mb-2">- Summary of Findings: {orgheadDecisionData.orgheadDecision.summaryOfFindings}</p>
                       )}
-                      {commissionerDecisionData.commissionerDecision?.evidenceReviewed && (
-                        <p className="mb-2">- Evidence Reviewed: {commissionerDecisionData.commissionerDecision.evidenceReviewed}</p>
+                      {orgheadDecisionData.orgheadDecision?.evidenceReviewed && (
+                        <p className="mb-2">- Evidence Reviewed: {orgheadDecisionData.orgheadDecision.evidenceReviewed}</p>
                       )}
-                      {commissionerDecisionData.commissionerDecision?.investigatorRecommendation && (
-                        <p className="mb-2">- Investigator Recommendation: {commissionerDecisionData.commissionerDecision.investigatorRecommendation}</p>
+                      {orgheadDecisionData.orgheadDecision?.investigatorRecommendation && (
+                        <p className="mb-2">- Investigator Recommendation: {orgheadDecisionData.orgheadDecision.investigatorRecommendation}</p>
                       )}
 
-                      <p className="mb-2 font-semibold">Commissioner's Decision:</p>
-                      {commissionerDecisionData.commissionerDecision?.commissionerObservations && (
-                        <p className="mb-2">- Commissioner's Observations: {commissionerDecisionData.commissionerDecision.commissionerObservations}</p>
+                      <p className="mb-2 font-semibold">OrgHead's Decision:</p>
+                      {orgheadDecisionData.orgheadDecision?.orgheadObservations && (
+                        <p className="mb-2">- OrgHead's Observations: {orgheadDecisionData.orgheadDecision.orgheadObservations}</p>
                       )}
-                      {commissionerDecisionData.commissionerDecision?.legalPolicyBasis && (
-                        <p className="mb-2">- Legal/Policy Basis: {commissionerDecisionData.commissionerDecision.legalPolicyBasis}</p>
+                      {orgheadDecisionData.orgheadDecision?.legalPolicyBasis && (
+                        <p className="mb-2">- Legal/Policy Basis: {orgheadDecisionData.orgheadDecision.legalPolicyBasis}</p>
                       )}
 
                       <p className="mb-2 font-semibold">Decision Details:</p>
                       <ul className="list-disc list-inside space-y-1 mb-2">
-                        <li>Decision Type: {commissionerDecisionData.commissionerDecision?.decisionType || 'N/A'}</li>
-                        <li>Disciplinary Action: {commissionerDecisionData.commissionerDecision?.disciplinaryAction || 'N/A'}</li>
-                        <li>Responsible Department: {commissionerDecisionData.commissionerDecision?.responsibleDepartment || 'N/A'}</li>
-                        <li>Implementation Deadline: {commissionerDecisionData.commissionerDecision?.implementationDeadline || 'N/A'}</li>
+                        <li>Decision Type: {orgheadDecisionData.orgheadDecision?.decisionType || 'N/A'}</li>
+                        <li>Disciplinary Action: {orgheadDecisionData.orgheadDecision?.disciplinaryAction || 'N/A'}</li>
+                        <li>Responsible Department: {orgheadDecisionData.orgheadDecision?.responsibleDepartment || 'N/A'}</li>
+                        <li>Implementation Deadline: {orgheadDecisionData.orgheadDecision?.implementationDeadline || 'N/A'}</li>
                       </ul>
 
-                      {commissionerDecisionData.commissionerDecision?.finalDecisionSummary && (
-                        <p className="mb-2"><strong>Final Decision Summary:</strong> {commissionerDecisionData.commissionerDecision.finalDecisionSummary}</p>
+                      {orgheadDecisionData.orgheadDecision?.finalDecisionSummary && (
+                        <p className="mb-2"><strong>Final Decision Summary:</strong> {orgheadDecisionData.orgheadDecision.finalDecisionSummary}</p>
                       )}
 
-                      {commissionerDecisionData.commissionerDecision?.commissionerName && (
-                        <p className="mb-2"><strong>Commissioner:</strong> {commissionerDecisionData.commissionerDecision.commissionerName}</p>
+                      {orgheadDecisionData.orgheadDecision?.orgheadName && (
+                        <p className="mb-2"><strong>OrgHead:</strong> {orgheadDecisionData.orgheadDecision.orgheadName}</p>
                       )}
-                      {commissionerDecisionData.commissionerDecision?.decisionDate && (
-                        <p className="mb-2"><strong>Decision Date:</strong> {commissionerDecisionData.commissionerDecision.decisionDate}</p>
+                      {orgheadDecisionData.orgheadDecision?.decisionDate && (
+                        <p className="mb-2"><strong>Decision Date:</strong> {orgheadDecisionData.orgheadDecision.decisionDate}</p>
                       )}
 
-                      <p className="mb-2"><strong>Final Petition Status:</strong> {commissionerDecisionData.commissionerDecision?.finalPetitionStatus || 'Closed'}</p>
+                      <p className="mb-2"><strong>Final Petition Status:</strong> {orgheadDecisionData.orgheadDecision?.finalPetitionStatus || 'Closed'}</p>
 
-                      {commissionerDecisionData.commissionerDecision?.closureRemarks && (
-                        <p className="mb-2"><strong>Closure Remarks:</strong> {commissionerDecisionData.commissionerDecision.closureRemarks}</p>
+                      {orgheadDecisionData.orgheadDecision?.closureRemarks && (
+                        <p className="mb-2"><strong>Closure Remarks:</strong> {orgheadDecisionData.orgheadDecision.closureRemarks}</p>
                       )}
 
                       <p className="font-bold text-red-700 mb-2 mt-4">ACTION REQUIRED:</p>

@@ -11,7 +11,7 @@ import { Badge } from "@/app/components/ui/badge";
 import { ArrowLeft, CheckCircle } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
-export default function CommissionerApprovedComplaintsPage() {
+export default function OrgHeadApprovedComplaintsPage() {
   const router = useRouter();
   const [approvedComplaints, setApprovedComplaints] = useState<any[]>([]);
   const [approvedPetitions, setApprovedPetitions] = useState<any[]>([]);
@@ -35,9 +35,9 @@ export default function CommissionerApprovedComplaintsPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    // Allow access to commissioner role
+    // Allow access to orghead role
     if (role !== "orghead" && role !== "admin") {
-      router.replace("/dashboard/Commissioner");
+      router.replace("/dashboard/OrgHead");
     }
   }, [router]);
 
@@ -179,7 +179,7 @@ export default function CommissionerApprovedComplaintsPage() {
     <AuthGuard>
       <DashboardLayout>
         <div className="p-6">
-          <Button variant="ghost" onClick={() => router.push("/dashboard/Commissioner")} className="mb-4">
+          <Button variant="ghost" onClick={() => router.push("/dashboard/OrgHead")} className="mb-4">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>

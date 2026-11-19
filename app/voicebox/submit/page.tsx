@@ -147,7 +147,7 @@ const onSubmit = async (e: React.FormEvent) => {
             <select className="border rounded p-2" value={receiver} onChange={e=>setReceiver(e.target.value as any)}>
               <option value="user">User</option>
               <option value="department_head">Department Head</option>
-              <option value="orghead">Commissioner</option>
+              <option value="orghead">OrgHead</option>
             </select>
           </div>
         </div>

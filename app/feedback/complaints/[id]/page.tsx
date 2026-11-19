@@ -90,7 +90,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
   const [isFeedbackManager, setIsFeedbackManager] = useState(false);
   const [isFeedbackOfficer, setIsFeedbackOfficer] = useState(false);
   const [isAdministrativeComplaintsTeam, setIsAdministrativeComplaintsTeam] = useState(false);
-  const [isCommissioner, setIsCommissioner] = useState(false);
+  const [isOrgHead, setIsOrgHead] = useState(false);
   const [showAssignModal, setShowAssignModal] = useState(false);
   const [investigators, setInvestigators] = useState<any[]>([]);
   const [selectedInvestigator, setSelectedInvestigator] = useState("");
@@ -158,12 +158,12 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     observations: '',
   });
   const [submittingAdminReport, setSubmittingAdminReport] = useState(false);
-  const [showCommissionerDecisionModal, setShowCommissionerDecisionModal] = useState(false);
-  const [commissionerDecision, setCommissionerDecision] = useState({
+  const [showOrgHeadDecisionModal, setShowOrgHeadDecisionModal] = useState(false);
+  const [orgheadDecision, setOrgHeadDecision] = useState({
     decision: 'approve' as 'approve' | 'reject' | 'return',
     comments: '',
   });
-  const [submittingCommissionerDecision, setSubmittingCommissionerDecision] = useState(false);
+  const [submittingOrgHeadDecision, setSubmittingOrgHeadDecision] = useState(false);
   const [showFinalResponseModal, setShowFinalResponseModal] = useState(false);
   const [finalResponse, setFinalResponse] = useState({
     officialResponse: '',
@@ -191,7 +191,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     setIsFeedbackManager(roles.includes("feedback_complaint_manager"));
     setIsFeedbackOfficer(roles.includes("feedback_complaint_officer"));
     setIsAdministrativeComplaintsTeam(roles.some((r: string) => r.toLowerCase().includes("administrative")));
-    setIsCommissioner(roles.includes("orghead"));
+    setIsOrgHead(roles.includes("orghead"));
     setIsDepartmentHead(roles.includes("department_head"));
     fetchComplaint();
   }, [params.id]);
@@ -738,30 +738,30 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
     }
   };
 
-  const handleCommissionerDecision = async () => {
-    if (!commissionerDecision.decision || !commissionerDecision.comments) {
+  const handleOrgHeadDecision = async () => {
+    if (!orgheadDecision.decision || !orgheadDecision.comments) {
       alert("Please provide decision and comments");
       return;
     }
 
-    setSubmittingCommissionerDecision(true);
+    setSubmittingOrgHeadDecision(true);
     try {
       const token = localStorage.getItem("accessToken") || localStorage.getItem("jwt") || localStorage.getItem("token") || "";
-      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/commissioner-review-administrative`, { credentials: "include",
+      const response = await fetch(`${API_ORIGIN}/api/feedback/complaints/${params.id}/orghead-review-administrative`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(commissionerDecision),
+        body: JSON.stringify(orgheadDecision),
       });
 
       if (!response.ok) {
         throw new Error('Failed to submit decision');
       }
 
-      setShowCommissionerDecisionModal(false);
-      setCommissionerDecision({
+      setShowOrgHeadDecisionModal(false);
+      setOrgHeadDecision({
         decision: 'approve',
         comments: '',
       });
@@ -771,7 +771,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
       console.error('Error submitting decision:', error);
       alert('Failed to submit decision');
     } finally {
-      setSubmittingCommissionerDecision(false);
+      setSubmittingOrgHeadDecision(false);
     }
   };
 
@@ -998,15 +998,15 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
 
   const petition = complaint.petitions?.[0];
   const petitionReport = petition?.investigationReport;
-  let commissionerFinalDecision: any = null;
+  let orgheadFinalDecision: any = null;
   if (petitionReport?.observations) {
     try {
       const parsed = JSON.parse(petitionReport.observations);
-      if (parsed && parsed.commissionerDecision) {
-        commissionerFinalDecision = parsed.commissionerDecision;
+      if (parsed && parsed.orgheadDecision) {
+        orgheadFinalDecision = parsed.orgheadDecision;
       }
     } catch {
-      // observations is plain text, not commissioner decision JSON
+      // observations is plain text, not orghead decision JSON
     }
   }
 
@@ -1130,8 +1130,8 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                         Submit Investigation Report
                       </Button>
                     )}
-                    {isCommissioner && (complaint.category === 'Administrative Complaints' || complaint.category === 'አስተዳደራዊ ጥቆማ' || complaint.category === 'አስተዳደራዊ ቅሬታ') && complaint.status === 'Investigation_Completed' && (
-                      <Button onClick={() => setShowCommissionerDecisionModal(true)}>
+                    {isOrgHead && (complaint.category === 'Administrative Complaints' || complaint.category === 'አስተዳደራዊ ጥቆማ' || complaint.category === 'አስተዳደራዊ ቅሬታ') && complaint.status === 'Investigation_Completed' && (
+                      <Button onClick={() => setShowOrgHeadDecisionModal(true)}>
                         <Check className="mr-2 h-4 w-4" />
                         Review and Decision
                       </Button>
@@ -1288,7 +1288,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Summary</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.summary.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.summary.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.summary}
                       </p>
@@ -1298,7 +1298,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Investigation Conducted</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.investigationConducted.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.investigationConducted.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.investigationConducted}
                       </p>
@@ -1308,7 +1308,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Findings</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.findings.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.findings.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.findings}
                       </p>
@@ -1318,7 +1318,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Actions Taken</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.actionsTaken.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.actionsTaken.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.actionsTaken}
                       </p>
@@ -1328,7 +1328,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Proposed Actions</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.proposedActions.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.proposedActions.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.proposedActions}
                       </p>
@@ -1338,7 +1338,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Official Response</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.officialResponse.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.officialResponse.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.officialResponse}
                       </p>
@@ -1348,7 +1348,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <div>
                       <h4 className="font-semibold mb-2">Recommendations</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">
-                        {complaint.departmentalResponse.recommendations.includes('=== COMMISSIONER FINAL DECISION ===') 
+                        {complaint.departmentalResponse.recommendations.includes('=== ORGHEAD FINAL DECISION ===') 
                           ? 'ቅሬታዉ ዉሳኔ አግኚቷል' 
                           : complaint.departmentalResponse.recommendations}
                       </p>
@@ -1442,7 +1442,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petitionReport.findings}</p>
                     </div>
                   )}
-                  {petitionReport.observations && !commissionerFinalDecision && (
+                  {petitionReport.observations && !orgheadFinalDecision && (
                     <div>
                       <h4 className="font-semibold mb-2">Observations</h4>
                       <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{petitionReport.observations}</p>
@@ -1464,74 +1464,74 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
               </Card>
             )}
 
-            {/* Commissioner Final Decision */}
-            {commissionerFinalDecision && (
+            {/* OrgHead Final Decision */}
+            {orgheadFinalDecision && (
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Check className="h-5 w-5" />
-                    Commissioner Final Decision
+                    OrgHead Final Decision
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {commissionerFinalDecision.decisionType && (
+                  {orgheadFinalDecision.decisionType && (
                     <div>
                       <h4 className="font-semibold mb-2">Decision Type</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.decisionType}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.decisionType}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.disciplinaryAction && (
+                  {orgheadFinalDecision.disciplinaryAction && (
                     <div>
                       <h4 className="font-semibold mb-2">Disciplinary Action</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.disciplinaryAction}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.disciplinaryAction}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.responsibleDepartment && (
+                  {orgheadFinalDecision.responsibleDepartment && (
                     <div>
                       <h4 className="font-semibold mb-2">Responsible Department</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.responsibleDepartment}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.responsibleDepartment}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.implementationDeadline && (
+                  {orgheadFinalDecision.implementationDeadline && (
                     <div>
                       <h4 className="font-semibold mb-2">Implementation Deadline</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.implementationDeadline}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.implementationDeadline}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.commissionerObservations && (
+                  {orgheadFinalDecision.orgheadObservations && (
                     <div>
-                      <h4 className="font-semibold mb-2">Commissioner's Observations</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.commissionerObservations}</p>
+                      <h4 className="font-semibold mb-2">OrgHead's Observations</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.orgheadObservations}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.legalPolicyBasis && (
+                  {orgheadFinalDecision.legalPolicyBasis && (
                     <div>
                       <h4 className="font-semibold mb-2">Legal/Policy Basis</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.legalPolicyBasis}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.legalPolicyBasis}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.finalDecisionSummary && (
+                  {orgheadFinalDecision.finalDecisionSummary && (
                     <div>
                       <h4 className="font-semibold mb-2">Final Decision Summary</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.finalDecisionSummary}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.finalDecisionSummary}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.closureRemarks && (
+                  {orgheadFinalDecision.closureRemarks && (
                     <div>
                       <h4 className="font-semibold mb-2">Closure Remarks</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.closureRemarks}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.closureRemarks}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.commissionerName && (
+                  {orgheadFinalDecision.orgheadName && (
                     <div>
-                      <h4 className="font-semibold mb-2">Commissioner</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.commissionerName}</p>
+                      <h4 className="font-semibold mb-2">OrgHead</h4>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.orgheadName}</p>
                     </div>
                   )}
-                  {commissionerFinalDecision.decisionDate && (
+                  {orgheadFinalDecision.decisionDate && (
                     <div>
                       <h4 className="font-semibold mb-2">Decision Date</h4>
-                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{commissionerFinalDecision.decisionDate}</p>
+                      <p className="text-gray-700 bg-gray-50 p-3 rounded-lg">{orgheadFinalDecision.decisionDate}</p>
                     </div>
                   )}
                 </CardContent>
@@ -1549,9 +1549,9 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
               <CardContent className="space-y-4">
                 {complaint.messages && complaint.messages.length > 0 ? (
                   complaint.messages.map((message: any) => {
-                    // Check if message contains commissioner decision details
-                    const isCommissionerDecision = message.message && message.message.includes('=== COMMISSIONER FINAL DECISION ===');
-                    const displayMessage = isCommissionerDecision ? 'ቅሬታዉ ዉሳኔ አግኚቷል' : message.message;
+                    // Check if message contains orghead decision details
+                    const isOrgHeadDecision = message.message && message.message.includes('=== ORGHEAD FINAL DECISION ===');
+                    const displayMessage = isOrgHeadDecision ? 'ቅሬታዉ ዉሳኔ አግኚቷል' : message.message;
                     
                     // Determine sender label based on role
                     const getSenderLabel = () => {
@@ -1563,7 +1563,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                       const roleLower = role.toLowerCase();
                       
                       if (roleLower.includes('orghead')) {
-                        return 'Authorized Comment - Commissioner';
+                        return 'Authorized Comment - OrgHead';
                       } else if (roleLower.includes('manager')) {
                         return 'Authorized Comment - Manager';
                       } else if (roleLower.includes('officer')) {
@@ -2413,14 +2413,14 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
               </Card>
             </div>
           )}
-          {/* Commissioner Decision Modal */}
-          {showCommissionerDecisionModal && (
+          {/* OrgHead Decision Modal */}
+          {showOrgHeadDecisionModal && (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto">
               <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
-                    <span>Commissioner Review and Decision</span>
-                    <Button variant="ghost" size="sm" onClick={() => setShowCommissionerDecisionModal(false)}>
+                    <span>OrgHead Review and Decision</span>
+                    <Button variant="ghost" size="sm" onClick={() => setShowOrgHeadDecisionModal(false)}>
                       <X className="h-4 w-4" />
                     </Button>
                   </CardTitle>
@@ -2429,8 +2429,8 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                   <div>
                     <label className="block text-sm font-medium mb-2">Decision *</label>
                     <Select
-                      value={commissionerDecision.decision}
-                      onValueChange={(value: 'approve' | 'reject' | 'return') => setCommissionerDecision({...commissionerDecision, decision: value})}
+                      value={orgheadDecision.decision}
+                      onValueChange={(value: 'approve' | 'reject' | 'return') => setOrgHeadDecision({...orgheadDecision, decision: value})}
                     >
                       <SelectTrigger>
                         <SelectValue />
@@ -2446,22 +2446,22 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                     <label className="block text-sm font-medium mb-2">Comments *</label>
                     <Textarea
                       placeholder="Provide your comments and rationale for the decision..."
-                      value={commissionerDecision.comments}
-                      onChange={(e) => setCommissionerDecision({...commissionerDecision, comments: e.target.value})}
+                      value={orgheadDecision.comments}
+                      onChange={(e) => setOrgHeadDecision({...orgheadDecision, comments: e.target.value})}
                       rows={5}
                     />
                   </div>
                   <div className="flex gap-2 pt-4">
                     <Button
-                      onClick={handleCommissionerDecision}
-                      disabled={submittingCommissionerDecision || !commissionerDecision.decision || !commissionerDecision.comments}
+                      onClick={handleOrgHeadDecision}
+                      disabled={submittingOrgHeadDecision || !orgheadDecision.decision || !orgheadDecision.comments}
                       className="flex-1"
                     >
-                      {submittingCommissionerDecision ? "Submitting..." : "Submit Decision"}
+                      {submittingOrgHeadDecision ? "Submitting..." : "Submit Decision"}
                     </Button>
                     <Button
                       variant="outline"
-                      onClick={() => setShowCommissionerDecisionModal(false)}
+                      onClick={() => setShowOrgHeadDecisionModal(false)}
                       className="flex-1"
                     >
                       Cancel
@@ -2487,7 +2487,7 @@ export default function ComplaintDetailPage({ params }: { params: { id: string }
                   <div>
                     <label className="block text-sm font-medium mb-2">Official Response *</label>
                     <Textarea
-                      placeholder="Provide the official response to the complainant based on the Commissioner's decision..."
+                      placeholder="Provide the official response to the complainant based on the OrgHead's decision..."
                       value={finalResponse.officialResponse}
                       onChange={(e) => setFinalResponse({...finalResponse, officialResponse: e.target.value})}
                       rows={6}

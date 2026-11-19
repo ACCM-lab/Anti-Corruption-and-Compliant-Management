@@ -14,7 +14,7 @@ export interface VoiceboxEntry {
   staffInvolved?: string;
   attachments?: string[];
   desiredAction?: string;
-  receiver?: 'user' | 'department_head' | 'commissioner';
+  receiver?: 'user' | 'department_head' | 'orghead';
 
   // submitter info
   submitterId?: string; // token sub

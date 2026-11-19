@@ -81,7 +81,7 @@ interface Petition {
   };
 }
 
-export default function CommissionerReportsPage() {
+export default function OrgHeadReportsPage() {
   const router = useRouter();
   const [petitions, setPetitions] = useState<Petition[]>([]);
   const [loading, setLoading] = useState(true);

@@ -18,7 +18,7 @@ function TrackComplaintContent() {
   const [newMessage, setNewMessage] = useState("");
   const [sendingMessage, setSendingMessage] = useState(false);
   const [showDecisionModal, setShowDecisionModal] = useState(false);
-  const [commissionerDecisionData, setCommissionerDecisionData] = useState<any>(null);
+  const [orgheadDecisionData, setOrgHeadDecisionData] = useState<any>(null);
 
   // Check for pre-filled tracking info from URL or sessionStorage
   useEffect(() => {
@@ -119,22 +119,22 @@ function TrackComplaintContent() {
     }
   };
 
-  const loadCommissionerDecision = async (petitionId: string) => {
+  const loadOrgHeadDecision = async (petitionId: string) => {
     try {
-      const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${petitionId}/commissioner-decision`, {
+      const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${petitionId}/orghead-decision`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
       });
       if (res.ok) {
         const data = await res.json();
-        setCommissionerDecisionData(data);
+        setOrgHeadDecisionData(data);
         setShowDecisionModal(true);
       } else {
-        alert('No commissioner decision found for this petition');
+        alert('No orghead decision found for this petition');
       }
     } catch (err) {
-      console.error('Error loading commissioner decision:', err);
-      alert('Failed to load commissioner decision');
+      console.error('Error loading orghead decision:', err);
+      alert('Failed to load orghead decision');
     }
   };
 
@@ -537,7 +537,7 @@ function TrackComplaintContent() {
                   PETITION - FINAL DECISION
                 </div>
                 <button
-                  onClick={() => loadCommissionerDecision(complaint.petitionId)}
+                  onClick={() => loadOrgHeadDecision(complaint.petitionId)}
                   style={{
                     width: "100%",
                     padding: "12px 20px",
@@ -550,7 +550,7 @@ function TrackComplaintContent() {
                     cursor: "pointer",
                   }}
                 >
-                  View Commissioner Final Decision Details
+                  View OrgHead Final Decision Details
                 </button>
               </div>
             )}
@@ -643,8 +643,8 @@ function TrackComplaintContent() {
           </div>
         )}
 
-        {/* Commissioner Decision Modal */}
-        {showDecisionModal && commissionerDecisionData && (
+        {/* OrgHead Decision Modal */}
+        {showDecisionModal && orgheadDecisionData && (
           <div
             style={{
               position: "fixed",
@@ -700,50 +700,50 @@ function TrackComplaintContent() {
                   }}
                 >
                   <div style={{ fontSize: 14, color: "#1e40af", marginBottom: 16, fontWeight: 700 }}>
-                    COMMISSIONER FINAL DECISION
+                    ORGHEAD FINAL DECISION
                   </div>
 
-                  {commissionerDecisionData.commissionerDecision?.petitionSubject && (
+                  {orgheadDecisionData.orgheadDecision?.petitionSubject && (
                     <div style={{ marginBottom: 8 }}>
-                      <strong>Petition Subject:</strong> {commissionerDecisionData.commissionerDecision.petitionSubject}
+                      <strong>Petition Subject:</strong> {orgheadDecisionData.orgheadDecision.petitionSubject}
                     </div>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.petitionerName && (
+                  {orgheadDecisionData.orgheadDecision?.petitionerName && (
                     <div style={{ marginBottom: 8 }}>
-                      <strong>Petitioner Name:</strong> {commissionerDecisionData.commissionerDecision.petitionerName}
+                      <strong>Petitioner Name:</strong> {orgheadDecisionData.orgheadDecision.petitionerName}
                     </div>
                   )}
 
                   <div style={{ fontSize: 14, color: "#1e40af", marginTop: 16, marginBottom: 8, fontWeight: 600 }}>
                     Investigation Summary:
                   </div>
-                  {commissionerDecisionData.commissionerDecision?.summaryOfFindings && (
+                  {orgheadDecisionData.orgheadDecision?.summaryOfFindings && (
                     <div style={{ marginBottom: 4 }}>
-                      • Summary of Findings: {commissionerDecisionData.commissionerDecision.summaryOfFindings}
+                      • Summary of Findings: {orgheadDecisionData.orgheadDecision.summaryOfFindings}
                     </div>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.evidenceReviewed && (
+                  {orgheadDecisionData.orgheadDecision?.evidenceReviewed && (
                     <div style={{ marginBottom: 4 }}>
-                      • Evidence Reviewed: {commissionerDecisionData.commissionerDecision.evidenceReviewed}
+                      • Evidence Reviewed: {orgheadDecisionData.orgheadDecision.evidenceReviewed}
                     </div>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.investigatorRecommendation && (
+                  {orgheadDecisionData.orgheadDecision?.investigatorRecommendation && (
                     <div style={{ marginBottom: 4 }}>
-                      • Investigator Recommendation: {commissionerDecisionData.commissionerDecision.investigatorRecommendation}
+                      • Investigator Recommendation: {orgheadDecisionData.orgheadDecision.investigatorRecommendation}
                     </div>
                   )}
 
                   <div style={{ fontSize: 14, color: "#1e40af", marginTop: 16, marginBottom: 8, fontWeight: 600 }}>
-                    Commissioner's Decision:
+                    OrgHead's Decision:
                   </div>
-                  {commissionerDecisionData.commissionerDecision?.commissionerObservations && (
+                  {orgheadDecisionData.orgheadDecision?.orgheadObservations && (
                     <div style={{ marginBottom: 4 }}>
-                      • Commissioner's Observations: {commissionerDecisionData.commissionerDecision.commissionerObservations}
+                      • OrgHead's Observations: {orgheadDecisionData.orgheadDecision.orgheadObservations}
                     </div>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.legalPolicyBasis && (
+                  {orgheadDecisionData.orgheadDecision?.legalPolicyBasis && (
                     <div style={{ marginBottom: 4 }}>
-                      • Legal/Policy Basis: {commissionerDecisionData.commissionerDecision.legalPolicyBasis}
+                      • Legal/Policy Basis: {orgheadDecisionData.orgheadDecision.legalPolicyBasis}
                     </div>
                   )}
 
@@ -751,36 +751,36 @@ function TrackComplaintContent() {
                     Decision Details:
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 20 }}>
-                    <li>Decision Type: {commissionerDecisionData.commissionerDecision?.decisionType || 'N/A'}</li>
-                    <li>Disciplinary Action: {commissionerDecisionData.commissionerDecision?.disciplinaryAction || 'N/A'}</li>
-                    <li>Responsible Department: {commissionerDecisionData.commissionerDecision?.responsibleDepartment || 'N/A'}</li>
-                    <li>Implementation Deadline: {commissionerDecisionData.commissionerDecision?.implementationDeadline || 'N/A'}</li>
+                    <li>Decision Type: {orgheadDecisionData.orgheadDecision?.decisionType || 'N/A'}</li>
+                    <li>Disciplinary Action: {orgheadDecisionData.orgheadDecision?.disciplinaryAction || 'N/A'}</li>
+                    <li>Responsible Department: {orgheadDecisionData.orgheadDecision?.responsibleDepartment || 'N/A'}</li>
+                    <li>Implementation Deadline: {orgheadDecisionData.orgheadDecision?.implementationDeadline || 'N/A'}</li>
                   </ul>
 
-                  {commissionerDecisionData.commissionerDecision?.finalDecisionSummary && (
+                  {orgheadDecisionData.orgheadDecision?.finalDecisionSummary && (
                     <div style={{ marginTop: 16, marginBottom: 8 }}>
-                      <strong>Final Decision Summary:</strong> {commissionerDecisionData.commissionerDecision.finalDecisionSummary}
+                      <strong>Final Decision Summary:</strong> {orgheadDecisionData.orgheadDecision.finalDecisionSummary}
                     </div>
                   )}
 
-                  {commissionerDecisionData.commissionerDecision?.commissionerName && (
+                  {orgheadDecisionData.orgheadDecision?.orgheadName && (
                     <div style={{ marginBottom: 8 }}>
-                      <strong>Commissioner:</strong> {commissionerDecisionData.commissionerDecision.commissionerName}
+                      <strong>OrgHead:</strong> {orgheadDecisionData.orgheadDecision.orgheadName}
                     </div>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.decisionDate && (
+                  {orgheadDecisionData.orgheadDecision?.decisionDate && (
                     <div style={{ marginBottom: 8 }}>
-                      <strong>Decision Date:</strong> {commissionerDecisionData.commissionerDecision.decisionDate}
+                      <strong>Decision Date:</strong> {orgheadDecisionData.orgheadDecision.decisionDate}
                     </div>
                   )}
 
                   <div style={{ marginTop: 16, marginBottom: 8 }}>
-                    <strong>Final Petition Status:</strong> {commissionerDecisionData.commissionerDecision?.finalPetitionStatus || 'Closed'}
+                    <strong>Final Petition Status:</strong> {orgheadDecisionData.orgheadDecision?.finalPetitionStatus || 'Closed'}
                   </div>
 
-                  {commissionerDecisionData.commissionerDecision?.closureRemarks && (
+                  {orgheadDecisionData.orgheadDecision?.closureRemarks && (
                     <div style={{ marginTop: 16 }}>
-                      <strong>Closure Remarks:</strong> {commissionerDecisionData.commissionerDecision.closureRemarks}
+                      <strong>Closure Remarks:</strong> {orgheadDecisionData.orgheadDecision.closureRemarks}
                     </div>
                   )}
                 </div>

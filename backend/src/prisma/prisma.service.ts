@@ -15,6 +15,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   searchQuery: any;
   searchInteraction: any;
   post: any;
+  antiCorruptionReport: any;
+  antiCorruptionAttachment: any;
+  antiCorruptionEvidence: any;
+  antiCorruptionInvestigation: any;
+  antiCorruptionInvestigationActivity: any;
+  antiCorruptionMessage: any;
   async onModuleInit() {
     await this.$connect();
   }

@@ -138,7 +138,7 @@ export default function ApprovedComplaintsPage() {
           const ir = p.investigationReport;
           if (!ir) return false;
           if (ir.finalDecisionById || ir.finalDecisionAt) return true;
-          if (ir.observations && String(ir.observations).includes('commissionerDecision')) return true;
+          if (ir.observations && String(ir.observations).includes('orgheadDecision')) return true;
           return false;
         });
         

@@ -32,8 +32,8 @@ export default function NotificationBell() {
   const [isFetching, setIsFetching] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
-  const [commissionerDecisionModal, setCommissionerDecisionModal] = useState(false)
-  const [commissionerDecisionData, setCommissionerDecisionData] = useState<any>(null)
+  const [orgheadDecisionModal, setOrgHeadDecisionModal] = useState(false)
+  const [orgheadDecisionData, setOrgHeadDecisionData] = useState<any>(null)
 
   console.log('[NotificationBell] Component mounted, notifications count:', notifications.length)
 
@@ -174,15 +174,15 @@ export default function NotificationBell() {
     }
   }
 
-  const downloadCommissionerDecision = (data: any) => {
-    const decision = data.commissionerDecision;
+  const downloadOrgHeadDecision = (data: any) => {
+    const decision = data.orgheadDecision;
     const petition = data.petition;
 
     const content = `
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
 <head>
 <meta charset="utf-8">
-<title>Commissioner Decision Notification</title>
+<title>OrgHead Decision Notification</title>
 <style>
   body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; }
   h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; page-break-after: avoid; }
@@ -200,7 +200,7 @@ export default function NotificationBell() {
 <body>
   <div class="header">
     <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-    <h2>COMMISSIONER FINAL DECISION NOTIFICATION</h2>
+    <h2>ORGHEAD FINAL DECISION NOTIFICATION</h2>
   </div>
 
   <div class="section">
@@ -210,8 +210,8 @@ export default function NotificationBell() {
       <tr><td class="label">Petition Number:</td><td class="value">${petition?.petitionNumber || 'N/A'}</td></tr>
     </table>
     <div style="margin-top: 15px; padding: 15px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 5px;">
-      <p style="font-weight: bold; color: #c2410c; margin-bottom: 10px;">=== COMMISSIONER FINAL DECISION - ACTION REQUIRED ===</p>
-      <p>The Commissioner has issued a final decision on petition ${petition?.petitionNumber} that requires your department's attention.</p>
+      <p style="font-weight: bold; color: #c2410c; margin-bottom: 10px;">=== ORGHEAD FINAL DECISION - ACTION REQUIRED ===</p>
+      <p>The OrgHead has issued a final decision on petition ${petition?.petitionNumber} that requires your department's attention.</p>
     </div>
   </div>
 
@@ -235,9 +235,9 @@ export default function NotificationBell() {
   </div>
 
   <div class="section">
-    <h3>COMMISSIONER'S DECISION</h3>
+    <h3>ORGHEAD'S DECISION</h3>
     <table>
-      <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision?.commissionerObservations || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision?.orgheadObservations || 'N/A'}</td></tr>
       <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision?.legalPolicyBasis || 'N/A'}</td></tr>
     </table>
   </div>
@@ -260,7 +260,7 @@ export default function NotificationBell() {
   <div class="section">
     <h3>DECISION AUTHORIZATION</h3>
     <table>
-      <tr><td class="label">Commissioner Name:</td><td class="value">${decision?.commissionerName || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead Name:</td><td class="value">${decision?.orgheadName || 'N/A'}</td></tr>
       <tr><td class="label">Decision Date:</td><td class="value">${decision?.decisionDate || 'N/A'}</td></tr>
       <tr><td class="label">Final Petition Status:</td><td class="value">${decision?.finalPetitionStatus || 'N/A'}</td></tr>
       <tr><td class="label">Closure Remarks:</td><td class="value">${decision?.closureRemarks || 'N/A'}</td></tr>
@@ -287,21 +287,21 @@ export default function NotificationBell() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Commissioner_Decision_Notification_${petition?.petitionNumber || 'Petition'}.doc`;
+    a.download = `OrgHead_Decision_Notification_${petition?.petitionNumber || 'Petition'}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
 
-  const printCommissionerDecision = (data: any) => {
-    const decision = data.commissionerDecision;
+  const printOrgHeadDecision = (data: any) => {
+    const decision = data.orgheadDecision;
     const petition = data.petition;
 
     const printContent = `
       <html>
       <head>
-        <title>Commissioner Decision Notification - Print</title>
+        <title>OrgHead Decision Notification - Print</title>
         <style>
           body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; margin: 0; padding: 20px; }
           h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; text-align: center; margin-bottom: 5px; }
@@ -321,7 +321,7 @@ export default function NotificationBell() {
       </head>
       <body>
         <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-        <h2>COMMISSIONER FINAL DECISION NOTIFICATION</h2>
+        <h2>ORGHEAD FINAL DECISION NOTIFICATION</h2>
 
         <div class="section">
           <h3>NOTIFICATION TO CONCERNED DEPARTMENT</h3>
@@ -330,8 +330,8 @@ export default function NotificationBell() {
             <tr><td class="label">Petition Number:</td><td class="value">${petition?.petitionNumber || 'N/A'}</td></tr>
           </table>
           <div style="margin-top: 15px; padding: 15px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 5px;">
-            <p style="font-weight: bold; color: #c2410c; margin-bottom: 10px;">=== COMMISSIONER FINAL DECISION - ACTION REQUIRED ===</p>
-            <p>The Commissioner has issued a final decision on petition ${petition?.petitionNumber} that requires your department's attention.</p>
+            <p style="font-weight: bold; color: #c2410c; margin-bottom: 10px;">=== ORGHEAD FINAL DECISION - ACTION REQUIRED ===</p>
+            <p>The OrgHead has issued a final decision on petition ${petition?.petitionNumber} that requires your department's attention.</p>
           </div>
         </div>
 
@@ -355,9 +355,9 @@ export default function NotificationBell() {
         </div>
 
         <div class="section">
-          <h3>COMMISSIONER'S DECISION</h3>
+          <h3>ORGHEAD'S DECISION</h3>
           <table>
-            <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision?.commissionerObservations || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision?.orgheadObservations || 'N/A'}</td></tr>
             <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision?.legalPolicyBasis || 'N/A'}</td></tr>
           </table>
         </div>
@@ -380,7 +380,7 @@ export default function NotificationBell() {
         <div class="section">
           <h3>DECISION AUTHORIZATION</h3>
           <table>
-            <tr><td class="label">Commissioner Name:</td><td class="value">${decision?.commissionerName || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead Name:</td><td class="value">${decision?.orgheadName || 'N/A'}</td></tr>
             <tr><td class="label">Decision Date:</td><td class="value">${decision?.decisionDate || 'N/A'}</td></tr>
             <tr><td class="label">Final Petition Status:</td><td class="value">${decision?.finalPetitionStatus || 'N/A'}</td></tr>
             <tr><td class="label">Closure Remarks:</td><td class="value">${decision?.closureRemarks || 'N/A'}</td></tr>
@@ -420,29 +420,29 @@ export default function NotificationBell() {
 
     markAsRead(notification.id)
 
-    // Handle commissioner decision notifications - show modal with details
-    if (notification.type === 'COMMISSIONER_DECISION' && notification.relatedId) {
-      console.log('Handling commissioner decision notification')
+    // Handle orghead decision notifications - show modal with details
+    if (notification.type === 'ORGHEAD_DECISION' && notification.relatedId) {
+      console.log('Handling orghead decision notification')
       try {
         const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-        console.log('Fetching commissioner decision for petition:', notification.relatedId)
-        const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${notification.relatedId}/commissioner-decision`, { credentials: "include",
+        console.log('Fetching orghead decision for petition:', notification.relatedId)
+        const res = await fetch(`${API_ORIGIN}/api/feedback/petitions/${notification.relatedId}/orghead-decision`, { credentials: "include",
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         })
 
         console.log('Response status:', res.status)
         if (res.ok) {
           const data = await res.json()
-          console.log('Commissioner decision data:', data)
-          setCommissionerDecisionData(data)
-          setCommissionerDecisionModal(true)
+          console.log('OrgHead decision data:', data)
+          setOrgHeadDecisionData(data)
+          setOrgHeadDecisionModal(true)
           setIsOpen(false)
           console.log('Modal should now be open')
         } else {
-          console.error('Failed to fetch commissioner decision, status:', res.status)
+          console.error('Failed to fetch orghead decision, status:', res.status)
         }
       } catch (error) {
-        console.error('Failed to fetch commissioner decision:', error)
+        console.error('Failed to fetch orghead decision:', error)
       }
     } else if (notification.referenceUrl) {
       console.log('Navigating to reference URL:', notification.referenceUrl)
@@ -454,8 +454,8 @@ export default function NotificationBell() {
   }
 
   function getEventIcon(event: string, type?: string) {
-    // Use custom image for commissioner decision notifications
-    if (type === 'COMMISSIONER_DECISION') {
+    // Use custom image for orghead decision notifications
+    if (type === 'ORGHEAD_DECISION') {
       return <img src="/pt.png" alt="Petition" className="w-6 h-6 object-contain" />
     }
 
@@ -616,8 +616,8 @@ export default function NotificationBell() {
         </div>
       )}
 
-      {/* Commissioner Decision Modal */}
-      {commissionerDecisionModal && commissionerDecisionData && (
+      {/* OrgHead Decision Modal */}
+      {orgheadDecisionModal && orgheadDecisionData && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-4 sm:p-6">
@@ -625,21 +625,21 @@ export default function NotificationBell() {
                 <h2 className="text-lg sm:text-xl font-bold text-gray-900">Notification to Concerned Department</h2>
                 <div className="flex flex-wrap gap-2 justify-end">
                   <button
-                    onClick={() => downloadCommissionerDecision(commissionerDecisionData)}
+                    onClick={() => downloadOrgHeadDecision(orgheadDecisionData)}
                     className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded flex items-center gap-2 text-sm"
                   >
                     <Download className="w-4 h-4" />
                     Download
                   </button>
                   <button
-                    onClick={() => printCommissionerDecision(commissionerDecisionData)}
+                    onClick={() => printOrgHeadDecision(orgheadDecisionData)}
                     className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded flex items-center gap-2 text-sm"
                   >
                     <Printer className="w-4 h-4" />
                     Print
                   </button>
                   <button
-                    onClick={() => setCommissionerDecisionModal(false)}
+                    onClick={() => setOrgHeadDecisionModal(false)}
                     className="text-gray-500 hover:text-gray-700"
                   >
                     <X className="w-6 h-6" />
@@ -649,59 +649,59 @@ export default function NotificationBell() {
 
               <div className="space-y-4 text-sm">
                 <div className="bg-orange-50 p-4 rounded-lg border border-orange-200">
-                  <p className="mb-2"><strong>To:</strong> {commissionerDecisionData.complaint?.institution || 'N/A'}</p>
-                  <p className="font-semibold mb-2 text-orange-900">=== COMMISSIONER FINAL DECISION - ACTION REQUIRED ===</p>
-                  <p className="mb-2">The Commissioner has issued a final decision on petition {commissionerDecisionData.petition?.petitionNumber} that requires your department's attention.</p>
+                  <p className="mb-2"><strong>To:</strong> {orgheadDecisionData.complaint?.institution || 'N/A'}</p>
+                  <p className="font-semibold mb-2 text-orange-900">=== ORGHEAD FINAL DECISION - ACTION REQUIRED ===</p>
+                  <p className="mb-2">The OrgHead has issued a final decision on petition {orgheadDecisionData.petition?.petitionNumber} that requires your department's attention.</p>
 
-                  {commissionerDecisionData.commissionerDecision?.petitionSubject && (
-                    <p className="mb-2"><strong>Petition Subject:</strong> {commissionerDecisionData.commissionerDecision.petitionSubject}</p>
+                  {orgheadDecisionData.orgheadDecision?.petitionSubject && (
+                    <p className="mb-2"><strong>Petition Subject:</strong> {orgheadDecisionData.orgheadDecision.petitionSubject}</p>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.petitionerName && (
-                    <p className="mb-2"><strong>Petitioner Name:</strong> {commissionerDecisionData.commissionerDecision.petitionerName}</p>
+                  {orgheadDecisionData.orgheadDecision?.petitionerName && (
+                    <p className="mb-2"><strong>Petitioner Name:</strong> {orgheadDecisionData.orgheadDecision.petitionerName}</p>
                   )}
 
                   <p className="mb-2 font-semibold">Investigation Summary:</p>
-                  {commissionerDecisionData.commissionerDecision?.summaryOfFindings && (
-                    <p className="mb-2">- Summary of Findings: {commissionerDecisionData.commissionerDecision.summaryOfFindings}</p>
+                  {orgheadDecisionData.orgheadDecision?.summaryOfFindings && (
+                    <p className="mb-2">- Summary of Findings: {orgheadDecisionData.orgheadDecision.summaryOfFindings}</p>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.evidenceReviewed && (
-                    <p className="mb-2">- Evidence Reviewed: {commissionerDecisionData.commissionerDecision.evidenceReviewed}</p>
+                  {orgheadDecisionData.orgheadDecision?.evidenceReviewed && (
+                    <p className="mb-2">- Evidence Reviewed: {orgheadDecisionData.orgheadDecision.evidenceReviewed}</p>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.investigatorRecommendation && (
-                    <p className="mb-2">- Investigator Recommendation: {commissionerDecisionData.commissionerDecision.investigatorRecommendation}</p>
+                  {orgheadDecisionData.orgheadDecision?.investigatorRecommendation && (
+                    <p className="mb-2">- Investigator Recommendation: {orgheadDecisionData.orgheadDecision.investigatorRecommendation}</p>
                   )}
 
-                  <p className="mb-2 font-semibold">Commissioner's Decision:</p>
-                  {commissionerDecisionData.commissionerDecision?.commissionerObservations && (
-                    <p className="mb-2">- Commissioner's Observations: {commissionerDecisionData.commissionerDecision.commissionerObservations}</p>
+                  <p className="mb-2 font-semibold">OrgHead's Decision:</p>
+                  {orgheadDecisionData.orgheadDecision?.orgheadObservations && (
+                    <p className="mb-2">- OrgHead's Observations: {orgheadDecisionData.orgheadDecision.orgheadObservations}</p>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.legalPolicyBasis && (
-                    <p className="mb-2">- Legal/Policy Basis: {commissionerDecisionData.commissionerDecision.legalPolicyBasis}</p>
+                  {orgheadDecisionData.orgheadDecision?.legalPolicyBasis && (
+                    <p className="mb-2">- Legal/Policy Basis: {orgheadDecisionData.orgheadDecision.legalPolicyBasis}</p>
                   )}
 
                   <p className="mb-2 font-semibold">Decision Details:</p>
                   <ul className="list-disc list-inside space-y-1 mb-2">
-                    <li>Decision Type: {commissionerDecisionData.commissionerDecision?.decisionType || 'N/A'}</li>
-                    <li>Disciplinary Action: {commissionerDecisionData.commissionerDecision?.disciplinaryAction || 'N/A'}</li>
-                    <li>Responsible Department: {commissionerDecisionData.commissionerDecision?.responsibleDepartment || 'N/A'}</li>
-                    <li>Implementation Deadline: {commissionerDecisionData.commissionerDecision?.implementationDeadline || 'N/A'}</li>
+                    <li>Decision Type: {orgheadDecisionData.orgheadDecision?.decisionType || 'N/A'}</li>
+                    <li>Disciplinary Action: {orgheadDecisionData.orgheadDecision?.disciplinaryAction || 'N/A'}</li>
+                    <li>Responsible Department: {orgheadDecisionData.orgheadDecision?.responsibleDepartment || 'N/A'}</li>
+                    <li>Implementation Deadline: {orgheadDecisionData.orgheadDecision?.implementationDeadline || 'N/A'}</li>
                   </ul>
 
-                  {commissionerDecisionData.commissionerDecision?.finalDecisionSummary && (
-                    <p className="mb-2"><strong>Final Decision Summary:</strong> {commissionerDecisionData.commissionerDecision.finalDecisionSummary}</p>
+                  {orgheadDecisionData.orgheadDecision?.finalDecisionSummary && (
+                    <p className="mb-2"><strong>Final Decision Summary:</strong> {orgheadDecisionData.orgheadDecision.finalDecisionSummary}</p>
                   )}
 
-                  {commissionerDecisionData.commissionerDecision?.commissionerName && (
-                    <p className="mb-2"><strong>Commissioner:</strong> {commissionerDecisionData.commissionerDecision.commissionerName}</p>
+                  {orgheadDecisionData.orgheadDecision?.orgheadName && (
+                    <p className="mb-2"><strong>OrgHead:</strong> {orgheadDecisionData.orgheadDecision.orgheadName}</p>
                   )}
-                  {commissionerDecisionData.commissionerDecision?.decisionDate && (
-                    <p className="mb-2"><strong>Decision Date:</strong> {commissionerDecisionData.commissionerDecision.decisionDate}</p>
+                  {orgheadDecisionData.orgheadDecision?.decisionDate && (
+                    <p className="mb-2"><strong>Decision Date:</strong> {orgheadDecisionData.orgheadDecision.decisionDate}</p>
                   )}
 
-                  <p className="mb-2"><strong>Final Petition Status:</strong> {commissionerDecisionData.commissionerDecision?.finalPetitionStatus || 'Closed'}</p>
+                  <p className="mb-2"><strong>Final Petition Status:</strong> {orgheadDecisionData.orgheadDecision?.finalPetitionStatus || 'Closed'}</p>
 
-                  {commissionerDecisionData.commissionerDecision?.closureRemarks && (
-                    <p className="mb-2"><strong>Closure Remarks:</strong> {commissionerDecisionData.commissionerDecision.closureRemarks}</p>
+                  {orgheadDecisionData.orgheadDecision?.closureRemarks && (
+                    <p className="mb-2"><strong>Closure Remarks:</strong> {orgheadDecisionData.orgheadDecision.closureRemarks}</p>
                   )}
 
                   <p className="font-bold text-red-700 mb-2 mt-4">ACTION REQUIRED:</p>

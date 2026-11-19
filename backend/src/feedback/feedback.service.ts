@@ -257,7 +257,7 @@ export class FeedbackService {
       },
     });
 
-    // Send notifications to Feedback Manager, Department Head, and Commissioner
+    // Send notifications to Feedback Manager, Department Head, and OrgHead
     const notificationMessage = 'ቅሬታ አቅራቢዉ በመልሡ ተስማምቷል';
     
     // Find users with relevant roles
@@ -270,7 +270,7 @@ export class FeedbackService {
       select: { id: true },
     });
 
-    const commissioners = await this.prisma.user.findMany({
+    const orgheads = await this.prisma.user.findMany({
       where: {
         roles: {
           has: 'OrgHead',
@@ -303,10 +303,10 @@ export class FeedbackService {
       });
     });
 
-    // Commissioner notifications
-    commissioners.forEach((commissioner) => {
+    // OrgHead notifications
+    orgheads.forEach((orghead) => {
       notificationData.push({
-        userId: commissioner.id,
+        userId: orghead.id,
         message: notificationMessage,
         type: 'COMPLAINT_RESPONSE_ACCEPTED',
         relatedId: complaint.id,
@@ -1318,10 +1318,10 @@ export class FeedbackService {
     };
   }
 
-  async sendPetitionToCommissioner(
+  async sendPetitionToOrgHead(
     petitionId: string,
     data: {
-      commissionerId: string;
+      orgheadId: string;
       managerConclusion: string;
     },
     userId: string
@@ -1335,7 +1335,7 @@ export class FeedbackService {
       throw new Error('Petition not found');
     }
 
-    // Update petition status to indicate it's with commissioner
+    // Update petition status to indicate it's with orghead
     await (this.prisma as any).petition.update({
       where: { id: petitionId },
       data: {
@@ -1344,7 +1344,7 @@ export class FeedbackService {
       },
     });
 
-    // Create a message for the commissioner
+    // Create a message for the orghead
     await this.prisma.complaintMessage.create({
       data: {
         complaintId: petition.complaintId,
@@ -1357,10 +1357,10 @@ export class FeedbackService {
       },
     });
 
-    return { message: 'Petition sent to commissioner successfully' };
+    return { message: 'Petition sent to orghead successfully' };
   }
 
-  async getCommissionerDecision(petitionId: string) {
+  async getOrgHeadDecision(petitionId: string) {
     const petition = await (this.prisma as any).petition.findUnique({
       where: { id: petitionId },
       include: {
@@ -1374,13 +1374,13 @@ export class FeedbackService {
     }
 
     if (!petition.investigationReport?.observations) {
-      throw new Error('No commissioner decision found');
+      throw new Error('No orghead decision found');
     }
 
     try {
       const observations = JSON.parse(petition.investigationReport.observations);
-      if (!observations.commissionerDecision) {
-        throw new Error('No commissioner decision found in observations');
+      if (!observations.orgheadDecision) {
+        throw new Error('No orghead decision found in observations');
       }
 
       return {
@@ -1393,14 +1393,14 @@ export class FeedbackService {
           complainantName: petition.complaint.complainantName,
           complainantEmail: petition.complaint.complainantEmail,
         },
-        commissionerDecision: observations.commissionerDecision,
+        orgheadDecision: observations.orgheadDecision,
       };
     } catch (error) {
-      throw new Error('Failed to parse commissioner decision');
+      throw new Error('Failed to parse orghead decision');
     }
   }
 
-  async submitCommissionerDecision(
+  async submitOrgHeadDecision(
     petitionId: string,
     decisionData: any,
     userId: string
@@ -1417,7 +1417,7 @@ export class FeedbackService {
       throw new Error('Petition not found');
     }
 
-    // Update investigation report with commissioner decision and all form data
+    // Update investigation report with orghead decision and all form data
     if (petition.investigationReport) {
       await (this.prisma as any).investigationReport.update({
         where: { id: petition.investigationReport.id },
@@ -1426,9 +1426,9 @@ export class FeedbackService {
           status: 'Final Decision Issued',
           reviewedById: userId,
           reviewedAt: new Date(),
-          // Store commissioner decision data as JSON in observations or create new fields
+          // Store orghead decision data as JSON in observations or create new fields
           observations: JSON.stringify({
-            commissionerDecision: {
+            orgheadDecision: {
               petitionId: decisionData.petitionId,
               petitionSubject: decisionData.petitionSubject,
               petitionerName: decisionData.petitionerName,
@@ -1438,20 +1438,20 @@ export class FeedbackService {
               summaryOfFindings: decisionData.summaryOfFindings,
               evidenceReviewed: decisionData.evidenceReviewed,
               investigatorRecommendation: decisionData.investigatorRecommendation,
-              commissionerObservations: decisionData.commissionerObservations,
+              orgheadObservations: decisionData.orgheadObservations,
               legalPolicyBasis: decisionData.legalPolicyBasis,
               decisionType: decisionData.decisionType,
               disciplinaryAction: decisionData.disciplinaryAction,
               responsibleDepartment: decisionData.responsibleDepartment,
               implementationDeadline: decisionData.implementationDeadline,
               finalDecisionSummary: decisionData.finalDecisionSummary,
-              commissionerName: decisionData.commissionerName,
+              orgheadName: decisionData.orgheadName,
               decisionDate: decisionData.decisionDate,
               decisionNotificationStatus: decisionData.decisionNotificationStatus,
               implementationStatus: decisionData.implementationStatus,
               closureRemarks: decisionData.closureRemarks,
               finalPetitionStatus: decisionData.finalPetitionStatus,
-              submittedByCommissionerId: userId,
+              submittedByOrgHeadId: userId,
               submittedAt: new Date().toISOString(),
             }
           }),
@@ -1506,7 +1506,7 @@ Petition Subject: ${petitionSubject}
 
 የኮሚሽነር ዉሳኔ :
 
-- የኮሚሽነር ምልከታ: ${decisionData.commissionerObservations || 'N/A'}
+- የኮሚሽነር ምልከታ: ${decisionData.orgheadObservations || 'N/A'}
 
 - Legal/Policy Basis: ${decisionData.legalPolicyBasis || 'N/A'}
 
@@ -1523,7 +1523,7 @@ Decision Date: ${decisionData.decisionDate || 'N/A'}
 Final Petition Status: ${decisionData.finalPetitionStatus || 'Closed'}
 
 Closure Remarks: ${decisionData.closureRemarks || 'N/A'}`,
-            type: 'COMMISSIONER_DECISION',
+            type: 'ORGHEAD_DECISION',
             relatedId: petition.id,
             isRead: false,
           })),
@@ -1533,19 +1533,19 @@ Closure Remarks: ${decisionData.closureRemarks || 'N/A'}`,
       console.error('Error creating department notification:', error);
     }
 
-    // Store commissioner decision as a detailed message
+    // Store orghead decision as a detailed message
     await this.prisma.complaintMessage.create({
       data: {
         complaintId: petition.complaintId,
-        message: `=== COMMISSIONER FINAL DECISION ===\n\n` +
+        message: `=== ORGHEAD FINAL DECISION ===\n\n` +
                   `Decision Type: ${decisionData.decisionType}\n` +
                   `Disciplinary Action: ${decisionData.disciplinaryAction}\n` +
                   `Responsible Department: ${decisionData.responsibleDepartment}\n` +
                   `Implementation Deadline: ${decisionData.implementationDeadline}\n\n` +
-                  `Commissioner's Observations:\n${decisionData.commissionerObservations}\n\n` +
+                  `OrgHead's Observations:\n${decisionData.orgheadObservations}\n\n` +
                   `Legal/Policy Basis:\n${decisionData.legalPolicyBasis}\n\n` +
                   `Final Decision Summary:\n${decisionData.finalDecisionSummary}\n\n` +
-                  `Commissioner: ${decisionData.commissionerName}\n` +
+                  `OrgHead: ${decisionData.orgheadName}\n` +
                   `Decision Date: ${decisionData.decisionDate}\n` +
                   `Final Petition Status: ${decisionData.finalPetitionStatus}\n\n` +
                   `Closure Remarks:\n${decisionData.closureRemarks}`,
@@ -1566,7 +1566,7 @@ Closure Remarks: ${decisionData.closureRemarks || 'N/A'}`,
     };
   }
 
-  async sendCommissionerDecisionNotification(
+  async sendOrgHeadDecisionNotification(
     petitionId: string,
     notificationData: any,
     userId: string
@@ -1583,39 +1583,39 @@ Closure Remarks: ${decisionData.closureRemarks || 'N/A'}`,
       throw new Error('Petition not found');
     }
 
-    const { commissionerDecision, complainantEmail, complainantName, concernedDepartment, petitionNumber } = notificationData;
+    const { orgheadDecision, complainantEmail, complainantName, concernedDepartment, petitionNumber } = notificationData;
 
     // Create notification message for complainant
     if (complainantEmail && complainantName) {
       const complainantMessage = `
-=== COMMISSIONER FINAL DECISION NOTIFICATION ===
+=== ORGHEAD FINAL DECISION NOTIFICATION ===
 
 Dear ${complainantName},
 
-The Commissioner has issued a final decision on your petition (${petitionNumber}).
+The OrgHead has issued a final decision on your petition (${petitionNumber}).
 
 Decision Details:
-- Decision Type: ${commissionerDecision?.decisionType || 'N/A'}
-- Disciplinary Action: ${commissionerDecision?.disciplinaryAction || 'N/A'}
-- Responsible Department: ${commissionerDecision?.responsibleDepartment || 'N/A'}
-- Implementation Deadline: ${commissionerDecision?.implementationDeadline || 'N/A'}
+- Decision Type: ${orgheadDecision?.decisionType || 'N/A'}
+- Disciplinary Action: ${orgheadDecision?.disciplinaryAction || 'N/A'}
+- Responsible Department: ${orgheadDecision?.responsibleDepartment || 'N/A'}
+- Implementation Deadline: ${orgheadDecision?.implementationDeadline || 'N/A'}
 
-Commissioner's Observations:
-${commissionerDecision?.commissionerObservations || 'N/A'}
+OrgHead's Observations:
+${orgheadDecision?.orgheadObservations || 'N/A'}
 
 Legal/Policy Basis:
-${commissionerDecision?.legalPolicyBasis || 'N/A'}
+${orgheadDecision?.legalPolicyBasis || 'N/A'}
 
 Final Decision Summary:
-${commissionerDecision?.finalDecisionSummary || 'N/A'}
+${orgheadDecision?.finalDecisionSummary || 'N/A'}
 
-Commissioner: ${commissionerDecision?.commissionerName || 'N/A'}
-Decision Date: ${commissionerDecision?.decisionDate || 'N/A'}
+OrgHead: ${orgheadDecision?.orgheadName || 'N/A'}
+Decision Date: ${orgheadDecision?.decisionDate || 'N/A'}
 
-Final Petition Status: ${commissionerDecision?.finalPetitionStatus || 'Closed'}
+Final Petition Status: ${orgheadDecision?.finalPetitionStatus || 'Closed'}
 
 Closure Remarks:
-${commissionerDecision?.closureRemarks || 'N/A'}
+${orgheadDecision?.closureRemarks || 'N/A'}
 
 This decision has been communicated to the concerned department for implementation.
 
@@ -1648,27 +1648,27 @@ To: ${concernedDepartment}
 
 Petition Subject: ${petitionSubject}
 
-አቤቱታ ያቀረበዉ አካል: ${commissionerDecision?.petitionerName || 'N/A'}
+አቤቱታ ያቀረበዉ አካል: ${orgheadDecision?.petitionerName || 'N/A'}
 
 የኮሚሽነር ዉሳኔ :
 
-- የኮሚሽነር ምልከታ: ${commissionerDecision?.commissionerObservations || 'N/A'}
+- የኮሚሽነር ምልከታ: ${orgheadDecision?.orgheadObservations || 'N/A'}
 
-- Legal/Policy Basis: ${commissionerDecision?.legalPolicyBasis || 'N/A'}
+- Legal/Policy Basis: ${orgheadDecision?.legalPolicyBasis || 'N/A'}
 
 Decision Details:
 
-Decision Type: ${commissionerDecision?.decisionType || 'N/A'}
-Disciplinary Action: ${commissionerDecision?.disciplinaryAction || 'N/A'}
-Responsible Department: ${commissionerDecision?.responsibleDepartment || concernedDepartment}
-Implementation Deadline: ${commissionerDecision?.implementationDeadline || 'N/A'}
-Final Decision Summary: ${commissionerDecision?.finalDecisionSummary || 'N/A'}
+Decision Type: ${orgheadDecision?.decisionType || 'N/A'}
+Disciplinary Action: ${orgheadDecision?.disciplinaryAction || 'N/A'}
+Responsible Department: ${orgheadDecision?.responsibleDepartment || concernedDepartment}
+Implementation Deadline: ${orgheadDecision?.implementationDeadline || 'N/A'}
+Final Decision Summary: ${orgheadDecision?.finalDecisionSummary || 'N/A'}
 
-Decision Date: ${commissionerDecision?.decisionDate || 'N/A'}
+Decision Date: ${orgheadDecision?.decisionDate || 'N/A'}
 
-Final Petition Status: ${commissionerDecision?.finalPetitionStatus || 'Closed'}
+Final Petition Status: ${orgheadDecision?.finalPetitionStatus || 'Closed'}
 
-Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
+Closure Remarks: ${orgheadDecision?.closureRemarks || 'N/A'}`;
 
       await this.prisma.complaintMessage.create({
         data: {
@@ -1859,8 +1859,8 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
       },
     });
 
-    // Send notification to Commissioner
-    const commissioners = await this.prisma.user.findMany({
+    // Send notification to OrgHead
+    const orgheads = await this.prisma.user.findMany({
       where: {
         roles: {
           has: 'OrgHead',
@@ -1869,8 +1869,8 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
       select: { id: true },
     });
 
-    const notificationData = commissioners.map((commissioner) => ({
-      userId: commissioner.id,
+    const notificationData = orgheads.map((orghead) => ({
+      userId: orghead.id,
       message: 'Administrative complaint investigation report ready for review',
       type: 'ADMINISTRATIVE_COMPLAINT_REPORT_SUBMITTED',
       relatedId: complaintId,
@@ -1885,7 +1885,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
     return { message: 'Investigation report submitted successfully' };
   }
 
-  async commissionerReviewAdministrativeComplaint(complaintId: string, decision: 'approve' | 'reject' | 'return', comments: string, userId: string) {
+  async orgheadReviewAdministrativeComplaint(complaintId: string, decision: 'approve' | 'reject' | 'return', comments: string, userId: string) {
     const complaint = await this.prisma.complaint.findUnique({
       where: { id: complaintId },
     });
@@ -1907,7 +1907,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
       await this.prisma.complaintMessage.create({
         data: {
           complaintId,
-          message: `Commissioner approved the investigation report. Comments: ${comments}`,
+          message: `OrgHead approved the investigation report. Comments: ${comments}`,
           senderId: userId,
           senderRole: 'OrgHead',
           senderType: 'INTERNAL',
@@ -1928,7 +1928,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
 
       const notificationData = feedbackManagers.map((manager) => ({
         userId: manager.id,
-        message: 'Commissioner approved administrative complaint investigation report',
+        message: 'OrgHead approved administrative complaint investigation report',
         type: 'ADMINISTRATIVE_COMPLAINT_DECISION_APPROVED',
         relatedId: complaintId,
       }));
@@ -1953,7 +1953,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
       await this.prisma.complaintMessage.create({
         data: {
           complaintId,
-          message: `Commissioner returned the investigation report for further investigation. Comments: ${comments}`,
+          message: `OrgHead returned the investigation report for further investigation. Comments: ${comments}`,
           senderId: userId,
           senderRole: 'OrgHead',
           senderType: 'INTERNAL',
@@ -1977,7 +1977,7 @@ Closure Remarks: ${commissionerDecision?.closureRemarks || 'N/A'}`;
       await this.prisma.complaintMessage.create({
         data: {
           complaintId,
-          message: `Commissioner rejected the complaint. Comments: ${comments}`,
+          message: `OrgHead rejected the complaint. Comments: ${comments}`,
           senderId: userId,
           senderRole: 'OrgHead',
           senderType: 'INTERNAL',

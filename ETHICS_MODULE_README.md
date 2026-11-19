@@ -35,7 +35,7 @@ This module implements a comprehensive Ethics & Anti-Corruption Management Syste
 
 5. **Sidebar Navigation** (`app/components/dashboard-layout.tsx`) ✅
    - Added Ethics Dashboard, Complaints, and Investigations navigation items
-   - Role-based visibility (ethics_anti_corruption, admin, commissioner)
+   - Role-based visibility (ethics_anti_corruption, admin, orghead)
 
 ### Backend (NestJS)
 

@@ -18,7 +18,7 @@ function DepartmentHeadDashboardContent() {
 
   const [ideasBoxCount, setIdeasBoxCount] = useState<number | null>(null);
   const [feedbackComplaintsCount, setFeedbackComplaintsCount] = useState<number | null>(null);
-  const [commissionerDecisionCount, setCommissionerDecisionCount] = useState<number | null>(null);
+  const [orgheadDecisionCount, setOrgHeadDecisionCount] = useState<number | null>(null);
   const [additionalCounts, setAdditionalCounts] = useState({});
   const deptInfo = getDepartmentInfo();
 
@@ -139,7 +139,7 @@ function DepartmentHeadDashboardContent() {
           setFeedbackComplaintsCount(0);
         }
 
-        // --- Commissioner Decision Notifications ---
+        // --- OrgHead Decision Notifications ---
         try {
           const notificationsRes = await fetch(`${API_BASE}/api/user-notifications`, { credentials: "include",
             headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -149,18 +149,18 @@ function DepartmentHeadDashboardContent() {
             const notificationsJson = await notificationsRes.json().catch(() => ({}));
             const notificationsItems: any[] = Array.isArray(notificationsJson) ? notificationsJson : [];
 
-            // Filter for commissioner decision notifications
-            const commissionerDecisions = notificationsItems.filter((n: any) => {
-              return n.type === 'COMMISSIONER_DECISION' && !n.isRead;
+            // Filter for orghead decision notifications
+            const orgheadDecisions = notificationsItems.filter((n: any) => {
+              return n.type === 'ORGHEAD_DECISION' && !n.isRead;
             });
 
-            setCommissionerDecisionCount(commissionerDecisions.length);
+            setOrgHeadDecisionCount(orgheadDecisions.length);
           } else {
-            setCommissionerDecisionCount(0);
+            setOrgHeadDecisionCount(0);
           }
         } catch (error) {
-          console.error('Error fetching commissioner decision notifications:', error);
-          setCommissionerDecisionCount(0);
+          console.error('Error fetching orghead decision notifications:', error);
+          setOrgHeadDecisionCount(0);
         }
 
         // --- No additional counts needed ---
@@ -230,7 +230,7 @@ function DepartmentHeadDashboardContent() {
               </div>
             </button>
 
-            {/* Commissioner Decision Notifications */}
+            {/* OrgHead Decision Notifications */}
             <button
               type="button"
               onClick={() => router.push('/notifications')}
@@ -246,7 +246,7 @@ function DepartmentHeadDashboardContent() {
                     የኮሚሽነር ዉሳኔ ማስታወሻ
                   </span>
                   <span className="text-3xl font-extrabold text-gray-900 leading-tight">
-                    {formatCount(commissionerDecisionCount)}
+                    {formatCount(orgheadDecisionCount)}
                   </span>
                 </div>
               </div>

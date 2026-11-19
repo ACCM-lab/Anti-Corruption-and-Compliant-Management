@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
@@ -272,7 +272,7 @@ export default function FeedbackComplaintsReportPage() {
         const ir = p.investigationReport;
         if (!ir) return false;
         if (ir.finalDecisionById || ir.finalDecisionAt) return true;
-        if (ir.observations && String(ir.observations).includes("commissionerDecision")) return true;
+        if (ir.observations && String(ir.observations).includes("orgheadDecision")) return true;
         return false;
       });
       const notViewedByOrgHead = !c.viewedAt;

@@ -6,7 +6,7 @@ async function main() {
   console.log("Deleting demo users…")
 
   const demoUsers = [
-    "commissioner@example.com",
+    "orghead@example.com",
     "department.head@example.com",
     "agent@example.com",
     "support.it@example.com",

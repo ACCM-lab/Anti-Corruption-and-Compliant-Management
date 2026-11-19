@@ -10,7 +10,7 @@ import { Button } from "@/app/components/ui/button";
 import { ArrowLeft, CheckCircle } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
-export default function CommissionerEthicsPage() {
+export default function OrgHeadEthicsPage() {
   const router = useRouter();
   const [closedReports, setClosedReports] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,9 +31,9 @@ export default function CommissionerEthicsPage() {
 
   useEffect(() => {
     const role = getCurrentUserPrimaryRole();
-    // Allow access to commissioner role
+    // Allow access to orghead role
     if (role !== "orghead" && role !== "admin") {
-      router.replace("/dashboard/Commissioner");
+      router.replace("/dashboard/OrgHead");
     }
   }, [router]);
 
@@ -108,7 +108,7 @@ export default function CommissionerEthicsPage() {
     <AuthGuard>
       <DashboardLayout>
         <div className="p-6">
-          <Button variant="ghost" onClick={() => router.push("/dashboard/Commissioner")} className="mb-4">
+          <Button variant="ghost" onClick={() => router.push("/dashboard/OrgHead")} className="mb-4">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>

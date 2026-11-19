@@ -95,7 +95,7 @@ function TrackFeedbackContent() {
     requestedAction: "",
   });
   const [submittingPetition, setSubmittingPetition] = useState(false);
-  const [commissionerDecision, setCommissionerDecision] = useState<any>(null);
+  const [orgheadDecision, setOrgHeadDecision] = useState<any>(null);
   const [isAdminComplaint, setIsAdminComplaint] = useState(false);
 
   useEffect(() => {
@@ -110,7 +110,7 @@ function TrackFeedbackContent() {
     setError("");
     setFeedback(null);
     setMessages([]);
-    setCommissionerDecision(null);
+    setOrgHeadDecision(null);
 
     try {
       const res = await fetch(`${API_ORIGIN}/api/feedback/complaints/track`, {
@@ -137,20 +137,20 @@ function TrackFeedbackContent() {
       
       loadMessages(data.id);
 
-      // Check if there's a petition with commissioner decision
+      // Check if there's a petition with orghead decision
       if (data.petitions && data.petitions.length > 0) {
         const latestPetition = data.petitions[data.petitions.length - 1];
         console.log('Latest petition:', latestPetition);
         console.log('Petition keys:', Object.keys(latestPetition));
 
-        // Check if commissioner decision is in investigationReport.observations
+        // Check if orghead decision is in investigationReport.observations
         if (latestPetition.investigationReport?.observations) {
           try {
             const observations = JSON.parse(latestPetition.investigationReport.observations);
             console.log('Parsed observations:', observations);
-            if (observations.commissionerDecision) {
-              setCommissionerDecision({
-                commissionerDecision: observations.commissionerDecision,
+            if (observations.orgheadDecision) {
+              setOrgHeadDecision({
+                orgheadDecision: observations.orgheadDecision,
                 petition: latestPetition
               });
             }
@@ -292,17 +292,17 @@ function TrackFeedbackContent() {
     }
   };
 
-  const downloadCommissionerDecision = () => {
-    if (!commissionerDecision) return;
+  const downloadOrgHeadDecision = () => {
+    if (!orgheadDecision) return;
 
-    const decision = commissionerDecision.commissionerDecision;
-    const petition = commissionerDecision.petition;
+    const decision = orgheadDecision.orgheadDecision;
+    const petition = orgheadDecision.petition;
 
     const content = `
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
 <head>
 <meta charset="utf-8">
-<title>Commissioner Final Decision</title>
+<title>OrgHead Final Decision</title>
 <style>
   body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; }
   h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; page-break-after: avoid; }
@@ -320,7 +320,7 @@ function TrackFeedbackContent() {
 <body>
   <div class="header">
     <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-    <h2>COMMISSIONER FINAL DECISION DOCUMENT</h2>
+    <h2>ORGHEAD FINAL DECISION DOCUMENT</h2>
   </div>
 
   <div class="section">
@@ -343,9 +343,9 @@ function TrackFeedbackContent() {
   </div>
 
   <div class="section">
-    <h3>COMMISSIONER'S DECISION</h3>
+    <h3>ORGHEAD'S DECISION</h3>
     <table>
-      <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision?.commissionerObservations || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision?.orgheadObservations || 'N/A'}</td></tr>
       <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision?.legalPolicyBasis || 'N/A'}</td></tr>
     </table>
   </div>
@@ -368,7 +368,7 @@ function TrackFeedbackContent() {
   <div class="section">
     <h3>DECISION AUTHORIZATION</h3>
     <table>
-      <tr><td class="label">Commissioner Name:</td><td class="value">${decision?.commissionerName || 'N/A'}</td></tr>
+      <tr><td class="label">OrgHead Name:</td><td class="value">${decision?.orgheadName || 'N/A'}</td></tr>
       <tr><td class="label">Decision Date:</td><td class="value">${decision?.decisionDate || 'N/A'}</td></tr>
       <tr><td class="label">Final Petition Status:</td><td class="value">${decision?.finalPetitionStatus || 'N/A'}</td></tr>
       <tr><td class="label">Closure Remarks:</td><td class="value">${decision?.closureRemarks || 'N/A'}</td></tr>
@@ -377,7 +377,7 @@ function TrackFeedbackContent() {
 
   <div class="footer">
     <p><strong>Ethics and Anti-Corruption Commission</strong></p>
-    <p>This document is an official record of the Commissioner's final decision.</p>
+    <p>This document is an official record of the OrgHead's final decision.</p>
     <p>Generated on: ${new Date().toLocaleString()}</p>
   </div>
 </body>
@@ -388,23 +388,23 @@ function TrackFeedbackContent() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Commissioner_Decision_${petition?.petitionNumber || 'Petition'}.doc`;
+    a.download = `OrgHead_Decision_${petition?.petitionNumber || 'Petition'}.doc`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
 
-  const printCommissionerDecision = () => {
-    if (!commissionerDecision) return;
+  const printOrgHeadDecision = () => {
+    if (!orgheadDecision) return;
 
-    const decision = commissionerDecision.commissionerDecision;
-    const petition = commissionerDecision.petition;
+    const decision = orgheadDecision.orgheadDecision;
+    const petition = orgheadDecision.petition;
 
     const printContent = `
       <html>
       <head>
-        <title>Commissioner Final Decision - Print</title>
+        <title>OrgHead Final Decision - Print</title>
         <style>
           body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; margin: 0; padding: 20px; }
           h1 { font-size: 18pt; font-weight: bold; color: #1e3a8a; text-align: center; margin-bottom: 5px; }
@@ -424,7 +424,7 @@ function TrackFeedbackContent() {
       </head>
       <body>
         <h1>ETHIOPIAN CIVIL SERVICE COMMISSION</h1>
-        <h2>COMMISSIONER FINAL DECISION DOCUMENT</h2>
+        <h2>ORGHEAD FINAL DECISION DOCUMENT</h2>
 
         <div class="section">
           <h3>PETITION INFORMATION</h3>
@@ -446,9 +446,9 @@ function TrackFeedbackContent() {
         </div>
 
         <div class="section">
-          <h3>COMMISSIONER'S DECISION</h3>
+          <h3>ORGHEAD'S DECISION</h3>
           <table>
-            <tr><td class="label">Commissioner's Observations:</td><td class="value">${decision?.commissionerObservations || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead's Observations:</td><td class="value">${decision?.orgheadObservations || 'N/A'}</td></tr>
             <tr><td class="label">Legal/Policy Basis:</td><td class="value">${decision?.legalPolicyBasis || 'N/A'}</td></tr>
           </table>
         </div>
@@ -471,7 +471,7 @@ function TrackFeedbackContent() {
         <div class="section">
           <h3>DECISION AUTHORIZATION</h3>
           <table>
-            <tr><td class="label">Commissioner Name:</td><td class="value">${decision?.commissionerName || 'N/A'}</td></tr>
+            <tr><td class="label">OrgHead Name:</td><td class="value">${decision?.orgheadName || 'N/A'}</td></tr>
             <tr><td class="label">Decision Date:</td><td class="value">${decision?.decisionDate || 'N/A'}</td></tr>
             <tr><td class="label">Final Petition Status:</td><td class="value">${decision?.finalPetitionStatus || 'N/A'}</td></tr>
             <tr><td class="label">Closure Remarks:</td><td class="value">${decision?.closureRemarks || 'N/A'}</td></tr>
@@ -480,7 +480,7 @@ function TrackFeedbackContent() {
 
         <div class="footer">
           <p><strong>Ethics and Anti-Corruption Commission</strong></p>
-          <p>This document is an official record of the Commissioner's final decision.</p>
+          <p>This document is an official record of the OrgHead's final decision.</p>
           <p>Generated on: ${new Date().toLocaleString()}</p>
         </div>
       </body>
@@ -660,7 +660,7 @@ function TrackFeedbackContent() {
         return 'bg-indigo-100 text-indigo-800';
       case 'Investigation_Completed':
         return 'bg-teal-100 text-teal-800';
-      case 'Pending_Commissioner_Review':
+      case 'Pending_OrgHead_Review':
         return 'bg-purple-100 text-purple-800';
       case 'Decision_Approved':
         return 'bg-emerald-100 text-emerald-800';
@@ -770,10 +770,10 @@ function TrackFeedbackContent() {
                               ✓ Decision Approved
                             </span>
                           )}
-                          {commissionerDecision && (
+                          {orgheadDecision && (
                             <span className="px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800 border border-purple-300">
                               <Gavel className="w-3 h-3 inline mr-1" />
-                              Commissioner Decision
+                              OrgHead Decision
                             </span>
                           )}
                         </div>
@@ -1188,19 +1188,19 @@ function TrackFeedbackContent() {
                   </Card>
                 )}
 
-                {/* Commissioner Final Decision Details */}
-                {commissionerDecision && commissionerDecision.commissionerDecision && (
+                {/* OrgHead Final Decision Details */}
+                {orgheadDecision && orgheadDecision.orgheadDecision && (
                   <Card>
                     <CardHeader>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <CardTitle className="flex items-center gap-2">
                           <Gavel className="w-5 h-5" />
-                          Commissioner Final Decision Details
+                          OrgHead Final Decision Details
                         </CardTitle>
                         <div className="flex flex-wrap gap-2 justify-end">
                           <Button
                             size="sm"
-                            onClick={downloadCommissionerDecision}
+                            onClick={downloadOrgHeadDecision}
                             className="bg-green-600 hover:bg-green-700"
                           >
                             <Download className="w-4 h-4 mr-2" />
@@ -1208,7 +1208,7 @@ function TrackFeedbackContent() {
                           </Button>
                           <Button
                             size="sm"
-                            onClick={printCommissionerDecision}
+                            onClick={printOrgHeadDecision}
                             className="bg-purple-600 hover:bg-purple-700"
                           >
                             <Printer className="w-4 h-4 mr-2" />
@@ -1222,28 +1222,28 @@ function TrackFeedbackContent() {
                         <div className="space-y-3">
                           <div>
                             <div className="text-xs text-green-600 mb-1">Decision Type</div>
-                            <p className="font-medium text-green-800">{commissionerDecision.commissionerDecision.decisionType || 'N/A'}</p>
+                            <p className="font-medium text-green-800">{orgheadDecision.orgheadDecision.decisionType || 'N/A'}</p>
                           </div>
                           <div>
                             <div className="text-xs text-green-600 mb-1">Disciplinary Action</div>
-                            <p className="text-sm text-green-700">{commissionerDecision.commissionerDecision.disciplinaryAction || 'N/A'}</p>
+                            <p className="text-sm text-green-700">{orgheadDecision.orgheadDecision.disciplinaryAction || 'N/A'}</p>
                           </div>
                           <div>
                             <div className="text-xs text-green-600 mb-1">Final Decision Summary</div>
-                            <p className="text-sm text-green-700">{commissionerDecision.commissionerDecision.finalDecisionSummary || 'N/A'}</p>
+                            <p className="text-sm text-green-700">{orgheadDecision.orgheadDecision.finalDecisionSummary || 'N/A'}</p>
                           </div>
                           <div>
-                            <div className="text-xs text-green-600 mb-1">Commissioner</div>
-                            <p className="text-sm text-green-700">{commissionerDecision.commissionerDecision.commissionerName || 'N/A'}</p>
+                            <div className="text-xs text-green-600 mb-1">OrgHead</div>
+                            <p className="text-sm text-green-700">{orgheadDecision.orgheadDecision.orgheadName || 'N/A'}</p>
                           </div>
                           <div>
                             <div className="text-xs text-green-600 mb-1">Decision Date</div>
-                            <p className="text-sm text-green-700">{commissionerDecision.commissionerDecision.decisionDate || 'N/A'}</p>
+                            <p className="text-sm text-green-700">{orgheadDecision.orgheadDecision.decisionDate || 'N/A'}</p>
                           </div>
                           <div>
                             <div className="text-xs text-green-600 mb-1">Final Petition Status</div>
                             <Badge className="bg-green-100 text-green-800">
-                              {commissionerDecision.commissionerDecision.finalPetitionStatus || 'N/A'}
+                              {orgheadDecision.orgheadDecision.finalPetitionStatus || 'N/A'}
                             </Badge>
                           </div>
                         </div>
@@ -1292,7 +1292,7 @@ function TrackFeedbackContent() {
                                 'የስራ ክፍሉ ለቅሬታዎ መልስ ሰቷል' :
                                 feedback.status.includes('Petition Submitted') || feedback.status.includes('Under Petition Review') || feedback.status.includes('Petition submitted by complainant') ?
                                 'አቤቱታዎ ለሰራተኛ ተመድቧል' :
-                                feedback.status.includes('Sent to Commissioner') || feedback.status.includes('Under Commissioner Review') ?
+                                feedback.status.includes('Sent to OrgHead') || feedback.status.includes('Under OrgHead Review') ?
                                 'የታየዉ ቅሬታ ለዉሳኔ ለኮሚኝነሩ ተልኳል' :
                                 feedback.status.replace(/_/g, ' ')
                               }

@@ -139,7 +139,7 @@ export default function NotificationsPage() {
     return new Date(date).toLocaleDateString()
   }
 
-  function parseCommissionerDecisionMessage(message: string) {
+  function parseOrgHeadDecisionMessage(message: string) {
     const parsed: any = {};
 
     // Extract To (Department Name)
@@ -154,9 +154,9 @@ export default function NotificationsPage() {
     const petitionerNameMatch = message.match(/Petitioner Name:\s*([^\n]+)/);
     if (petitionerNameMatch) parsed.petitionerName = petitionerNameMatch[1].trim();
 
-    // Extract Commissioner's Observations
-    const observationsMatch = message.match(/Commissioner's Observations:\s*([^\n]+)/);
-    if (observationsMatch) parsed.commissionerObservations = observationsMatch[1].trim();
+    // Extract OrgHead's Observations
+    const observationsMatch = message.match(/OrgHead's Observations:\s*([^\n]+)/);
+    if (observationsMatch) parsed.orgheadObservations = observationsMatch[1].trim();
 
     // Extract Legal/Policy Basis
     const legalBasisMatch = message.match(/Legal\/Policy Basis:\s*([^\n]+)/);
@@ -182,9 +182,9 @@ export default function NotificationsPage() {
     const finalDecisionMatch = message.match(/Final Decision Summary\s*:\s*([\s\S]*?)(?=Decision Date|Closure Remarks|$)/);
     if (finalDecisionMatch) parsed.finalDecisionSummary = finalDecisionMatch[1].trim();
 
-    // Extract Commissioner
-    const commissionerMatch = message.match(/Commissioner\s*:\s*([^\n]+)/);
-    if (commissionerMatch) parsed.commissioner = commissionerMatch[1].trim();
+    // Extract OrgHead
+    const orgheadMatch = message.match(/OrgHead\s*:\s*([^\n]+)/);
+    if (orgheadMatch) parsed.orghead = orgheadMatch[1].trim();
 
     // Extract Decision Date
     const decisionDateMatch = message.match(/Decision Date\s*:\s*([^\n]+)/);
@@ -201,10 +201,10 @@ export default function NotificationsPage() {
     return parsed;
   }
 
-  function isCommissionerDecisionNotification(notification: Notification) {
+  function isOrgHeadDecisionNotification(notification: Notification) {
     return notification.message.includes('Decision Type') ||
            notification.message.includes('የኮሚሽነር ዉሳኔ') ||
-           notification.message.includes('COMMISSIONER FINAL DECISION');
+           notification.message.includes('ORGHEAD FINAL DECISION');
   }
 
   const unreadCount = notifications.filter(n => !n.isRead).length
@@ -274,10 +274,10 @@ export default function NotificationsPage() {
                       <span className="w-2 h-2 bg-blue-500 rounded-full shrink-0" />
                     )}
                   </div>
-                  {isCommissionerDecisionNotification(notification) ? (
+                  {isOrgHeadDecisionNotification(notification) ? (
                     <div className="bg-gray-50 rounded-lg p-3 space-y-2">
                       {(() => {
-                        const parsed = parseCommissionerDecisionMessage(notification.message);
+                        const parsed = parseOrgHeadDecisionMessage(notification.message);
                         return (
                           <>
                             {parsed.to && (
@@ -297,10 +297,10 @@ export default function NotificationsPage() {
                                 <div className="text-sm text-gray-900">{parsed.petitionerName}</div>
                               </div>
                             )}
-                            {parsed.commissionerObservations && (
+                            {parsed.orgheadObservations && (
                               <div>
-                                <div className="text-xs text-gray-500 font-medium">Commissioner's Observations</div>
-                                <div className="text-sm text-gray-900 whitespace-pre-wrap">{parsed.commissionerObservations}</div>
+                                <div className="text-xs text-gray-500 font-medium">OrgHead's Observations</div>
+                                <div className="text-sm text-gray-900 whitespace-pre-wrap">{parsed.orgheadObservations}</div>
                               </div>
                             )}
                             {parsed.legalPolicyBasis && (
@@ -339,10 +339,10 @@ export default function NotificationsPage() {
                                 <div className="text-sm text-gray-900 whitespace-pre-wrap">{parsed.finalDecisionSummary}</div>
                               </div>
                             )}
-                            {parsed.commissioner && (
+                            {parsed.orghead && (
                               <div>
-                                <div className="text-xs text-gray-500 font-medium">Commissioner</div>
-                                <div className="text-sm text-gray-900">{parsed.commissioner}</div>
+                                <div className="text-xs text-gray-500 font-medium">OrgHead</div>
+                                <div className="text-sm text-gray-900">{parsed.orghead}</div>
                               </div>
                             )}
                             {parsed.decisionDate && (

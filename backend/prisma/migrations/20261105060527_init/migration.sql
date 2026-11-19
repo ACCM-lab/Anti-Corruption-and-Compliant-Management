@@ -5,7 +5,7 @@ CREATE TYPE "FuelAmountType" AS ENUM ('LITER', 'COUPON', 'CASH');
 CREATE TYPE "FuelStatus" AS ENUM ('FUELED', 'NOT_FUELED', 'HALF_FUELED');
 
 -- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'Department_Head', 'Commissioner', 'END_USER', 'Driver', 'Maintenace_Team', 'Announcement_Creator', 'Women_Social_Inclusion', 'Feedback_Complaint_Manager', 'Feedback_Complaint_Officer', 'Ethics_Anti_Corruption', 'Ethics_Officer', 'IT_Officer', 'Finance_Department', 'Vehicle_Inspector', 'Administrative_Complaints_Team');
+CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'Department_Head', 'OrgHead', 'END_USER', 'Driver', 'Maintenace_Team', 'Announcement_Creator', 'Women_Social_Inclusion', 'Feedback_Complaint_Manager', 'Feedback_Complaint_Officer', 'Ethics_Anti_Corruption', 'Ethics_Officer', 'IT_Officer', 'Finance_Department', 'Vehicle_Inspector', 'Administrative_Complaints_Team');
 
 -- CreateEnum
 CREATE TYPE "UserType" AS ENUM ('INTERNAL', 'EXTERNAL');

@@ -30,7 +30,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 - Department management
 - Secret code management for security
 
-**Commissioner**
+**OrgHead**
 
 - Review and approve investigation reports
 - Make final decisions on complaints
@@ -137,7 +137,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 
 **REQ-ETH-010**: The system shall support investigation report submission.
 
-**REQ-ETH-011**: The system shall allow commissioners to review and approve reports.
+**REQ-ETH-011**: The system shall allow orgheads to review and approve reports.
 
 **REQ-ETH-012**: The system shall support final decision issuance.
 
@@ -167,7 +167,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 
 **REQ-FDB-009**: The system shall allow petition investigation and reporting.
 
-**REQ-FDB-010**: The system shall support commissioner review of petitions.
+**REQ-FDB-010**: The system shall support orghead review of petitions.
 
 **REQ-FDB-011**: The system shall maintain message confidentiality.
 
@@ -410,7 +410,7 @@ The Anti-Corruption and Complaint Management System is a comprehensive web-based
 
 #### 11.3 Petition Workflow
 
-1. Petition Submission → Manager Review → Officer Assignment → Investigation → Report → Commissioner Review → Decision → Closure
+1. Petition Submission → Manager Review → Officer Assignment → Investigation → Report → OrgHead Review → Decision → Closure
 
 ### 12. System Constraints
 

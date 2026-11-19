@@ -18,7 +18,7 @@ model UserNotification {
   status    RequestDecisionStatus?
   isRead    Boolean                @default(false)
   createdAt DateTime               @default(now())
-  type      String?                // Notification type (e.g., COMMISSIONER_DECISION)
+  type      String?                // Notification type (e.g., ORGHEAD_DECISION)
   relatedId String?                // Related entity ID (e.g., petition ID)
 
   departmentId   String? @db.Uuid
@@ -46,7 +46,7 @@ datasource db {
 enum UserRole {
   ADMIN
   Department_Head
-  Commissioner
+  OrgHead
   END_USER
   Feedback_Complaint_Manager
   Feedback_Complaint_Officer
@@ -191,6 +191,23 @@ model User {
   submittedReports      InvestigationReport[] @relation("ReportSubmitter")
   reviewedReports       InvestigationReport[] @relation("ReportReviewer")
   finalDecisions        InvestigationReport[] @relation("FinalDecisionMaker")
+
+  // Anti-Corruption Module Relations
+  createdAntiCorruptionReports      AntiCorruptionReport[]          @relation("AntiCorruptionCreator")
+  assignedAntiCorruptionReports     AntiCorruptionReport[]          @relation("AntiCorruptionAssignee")
+  screenedAntiCorruptionReports     AntiCorruptionReport[]          @relation("AntiCorruptionScreener")
+  assessedAntiCorruptionReports     AntiCorruptionReport[]          @relation("AntiCorruptionAssessor")
+  assignedAntiCorruptionInvestigations AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationAssignee")
+  supervisedAntiCorruptionInvestigations AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationSupervisor")
+  assignedAntiCorruptionInvestigationsAsAssigner AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationAssigner")
+  reviewedAntiCorruptionInvestigations AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationReviewer")
+  decidedAntiCorruptionInvestigations AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationDecisionMaker")
+  approvedReferralAntiCorruptionInvestigations AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationReferralApprover")
+  closedAntiCorruptionInvestigations  AntiCorruptionInvestigation[] @relation("AntiCorruptionInvestigationCloser")
+  conductedAntiCorruptionActivities   AntiCorruptionInvestigationActivity[] @relation("AntiCorruptionActivityConductor")
+  uploadedAntiCorruptionEvidence       AntiCorruptionEvidence[]           @relation("AntiCorruptionEvidenceUploader")
+  sentAntiCorruptionMessages           AntiCorruptionMessage[]   @relation("AntiCorruptionMessageSender")
+  uploadedAntiCorruptionAttachments    AntiCorruptionAttachment[] @relation("AntiCorruptionAttachmentUploader")
 }
 
 // ====================================================================
@@ -527,7 +544,7 @@ model Complaint {
   assessedAt        DateTime?
 
   // Workflow Status - Extended for Feedback System and Administrative Complaints
-  status            String   @default("Submitted") // Draft, Submitted, Under Manager Review, Assigned to Department, Under Department Review, Response Submitted, Under Response Review, Response Returned for Correction, Response Sent to Complainant, Accepted, Petition Submitted, Under Petition Review, Assigned for Investigation, Under Investigation, Investigation Report Submitted, Investigation Returned for Correction, Under Final Decision Review, Final Decision Issued, Closed, Reopened, Under_Manager_Review, Assigned_To_Investigation_Team, Investigation_Completed, Pending_Commissioner_Review, Decision_Approved, Response_Sent
+  status            String   @default("Submitted") // Draft, Submitted, Under Manager Review, Assigned to Department, Under Department Review, Response Submitted, Under Response Review, Response Returned for Correction, Response Sent to Complainant, Accepted, Petition Submitted, Under Petition Review, Assigned for Investigation, Under Investigation, Investigation Report Submitted, Investigation Returned for Correction, Under Final Decision Review, Final Decision Issued, Closed, Reopened, Under_Manager_Review, Assigned_To_Investigation_Team, Investigation_Completed, Pending_OrgHead_Review, Decision_Approved, Response_Sent
 
   // Consent and Declaration
   consentDeclaration Boolean  @default(false)
@@ -1132,6 +1149,270 @@ model MitigationPlan {
   @@index([riskAssessmentId])
   @@index([dueDate])
   @@index([status])
+}
+
+// ====================================================================
+// ANTI-CORRUPTION MODULE MODELS (Isolated from Complaints)
+// ====================================================================
+
+model AntiCorruptionReport {
+  id                String   @id @default(cuid())
+  referenceNumber   String   @unique // e.g., FCSC-2026-0001
+  trackingId        String?  @unique // e.g., FCSC-2026-A8K7M2Q9 for external tracking
+  verificationSecret String? // Secret code for external tracking verification
+  reportingChannel  String   // public_portal, employee, telephone, referral
+  isAnonymous       Boolean  @default(false)
+  isInternal        Boolean  @default(false) // true for internal employees, false for external sources
+
+  // Complainant Information (if not anonymous)
+  complainantName   String?
+  complainantEmail  String?
+  complainantPhone  String?
+  complainantDepartment String?
+  complainantPosition String?
+
+  // Report Details
+  category          String   // Bribery, Fraud, Favoritism, Abuse of Authority, Conflict of Interest, etc.
+  institution       String?
+  departmentName    String?  // Renamed from department to avoid conflict with relation
+  subject           String?  // Person, office, or organization involved
+  perpetratorPosition String?
+  incidentDate      DateTime?
+  incidentLocation  String?
+  description       String   @db.Text
+  priority          String   @default("Low") // Low, High, Urgent
+
+  // Screening Information (Ethics Officer / Complaint Registration Officer)
+  screeningNotes    String?  @db.Text
+  isDuplicate       Boolean  @default(false)
+  duplicateReference String?
+  safetyRisk        String?  @default("None") // None, Low, Medium, High, Urgent
+  retaliationRisk   String?  @default("None") // None, Low, Medium, High, Urgent
+  confidentialityLevel String? @default("Standard") // Standard, High, Confidential
+  documentsVerified Boolean  @default(false)
+  documentsRequired String?  @db.Text
+
+  // Assessment Information (Assessment / Triage Officer)
+  assessmentNotes   String?  @db.Text
+  jurisdictionCheck Boolean?  // Is within FCSC mandate?
+  credibilityCheck  String?  // High, Medium, Low
+  urgencyCheck      String?  // High, Medium, Low
+  conflictCheck     Boolean?  // Conflict of interest detected
+  recommendedRoute  String?  // Investigation, Referral, Further Information, Duplicate Closure
+  recommendedReferral String?  // If referred, to which body
+  assessedById      String?  @db.Uuid
+  assessedBy        User?    @relation("AntiCorruptionAssessor", fields: [assessedById], references: [id])
+  assessedAt        DateTime?
+
+  // Workflow Status
+  status            String   @default("Submitted") // Submitted, Registered, Triage, Awaiting Approval, Under Investigation, Report Submitted, Under Review, Referred, Closed
+
+  // Consent and Declaration
+  consentDeclaration Boolean  @default(false)
+  consentAccuracy   Boolean  @default(false)
+
+  // Timestamps
+  submittedAt       DateTime?
+  registeredAt      DateTime?
+  screenedAt        DateTime?
+  assignedAt        DateTime?
+  closedAt          DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relationships
+  investigation      AntiCorruptionInvestigation?
+  evidence          AntiCorruptionEvidence[]
+  attachments       AntiCorruptionAttachment[] @relation("AntiCorruptionAttachments")
+  assigneeId        String?  @db.Uuid
+  assignee          User?    @relation("AntiCorruptionAssignee", fields: [assigneeId], references: [id])
+  createdBy         String?  @db.Uuid
+  creator           User?    @relation("AntiCorruptionCreator", fields: [createdBy], references: [id])
+  screenedById      String?  @db.Uuid
+  screenedBy        User?    @relation("AntiCorruptionScreener", fields: [screenedById], references: [id])
+  messages          AntiCorruptionMessage[] @relation("AntiCorruptionMessages")
+
+  // Anonymous access
+  anonymousToken     String?  @unique // Secure token for anonymous complainants to access their report
+
+  @@index([status])
+  @@index([category])
+  @@index([priority])
+  @@index([createdAt])
+  @@index([screenedById])
+}
+
+model AntiCorruptionMessage {
+  id                String   @id @default(cuid())
+  reportId          String
+  report            AntiCorruptionReport @relation("AntiCorruptionMessages", fields: [reportId], references: [id], onDelete: Cascade)
+
+  senderId          String?  @db.Uuid
+  sender            User?    @relation("AntiCorruptionMessageSender", fields: [senderId], references: [id])
+  senderType        String   // COMPLAINANT or DEPARTMENT
+  senderRole        String?  // Ethics_Officer, Complainant, Investigator, Department_Head
+
+  message           String   @db.Text
+  messageType       String   // ACKNOWLEDGMENT, INFORMATION_REQUEST, STATUS_UPDATE, REPLY, OTHER
+  visibility        String   @default("COMPLAINANT_VISIBLE") // COMPLAINANT_VISIBLE or INTERNAL_ONLY
+  isSystemMessage   Boolean  @default(false)
+  deliveryStatus    String   @default("SENT") // SENT, DELIVERED, READ
+
+  attachments       AntiCorruptionAttachment[] @relation("AntiCorruptionMessageAttachments")
+
+  // Timestamps
+  sentAt            DateTime @default(now())
+  readAt            DateTime?
+  editedAt          DateTime?
+
+  @@index([reportId])
+  @@index([senderId])
+}
+
+model AntiCorruptionAttachment {
+  id                String   @id @default(cuid())
+  reportId          String
+  report            AntiCorruptionReport @relation("AntiCorruptionAttachments", fields: [reportId], references: [id], onDelete: Cascade)
+  messageId         String?  // Optional: if attachment belongs to a specific message
+  message           AntiCorruptionMessage? @relation("AntiCorruptionMessageAttachments", fields: [messageId], references: [id], onDelete: SetNull)
+
+  fileName          String
+  storageKey        String   // Path/key in storage system
+  fileSize          Int?
+  mimeType          String?
+
+  uploadedBy        String?  @db.Uuid
+  uploader          User?    @relation("AntiCorruptionAttachmentUploader", fields: [uploadedBy], references: [id])
+  uploadedAt        DateTime @default(now())
+
+  securityScanStatus String   @default("PENDING") // PENDING, CLEAN, MALICIOUS, ERROR
+  isDeleted         Boolean  @default(false)
+  deletedAt         DateTime?
+
+  @@index([reportId])
+  @@index([messageId])
+  @@index([uploadedBy])
+}
+
+model AntiCorruptionInvestigation {
+  id                    String   @id @default(cuid())
+  caseNumber            String   @unique // e.g., CASE-2026-0001
+
+  // Linked Report
+  reportId              String   @unique
+  report                AntiCorruptionReport @relation(fields: [reportId], references: [id])
+
+  // Assignment
+  assignedInvestigatorId String?  @db.Uuid
+  assignedInvestigator   User?    @relation("AntiCorruptionInvestigationAssignee", fields: [assignedInvestigatorId], references: [id])
+  assignedSupervisorId  String?  @db.Uuid
+  assignedSupervisor    User?    @relation("AntiCorruptionInvestigationSupervisor", fields: [assignedSupervisorId], references: [id])
+  assignedById         String?  @db.Uuid
+  assignedBy           User?    @relation("AntiCorruptionInvestigationAssigner", fields: [assignedById], references: [id])
+
+  // Investigation Details
+  status                String   @default("Assigned") // Assigned, Under Investigation, Report Submitted, Under Review, Returned for Further Investigation, Pending Decision, Referred, Closed, Reopened
+  scope                 String?  @db.Text
+  objectives            String?  @db.Text
+  investigationPlan     String?  @db.Text
+
+  // Dates
+  startDate             DateTime?
+  targetCompletionDate   DateTime?
+  actualCompletionDate   DateTime?
+
+  // Report and Review
+  reportSubmittedAt     DateTime?
+  reportSubmittedById   String?  @db.Uuid
+  reviewedById          String?  @db.Uuid
+  reviewedBy            User?    @relation("AntiCorruptionInvestigationReviewer", fields: [reviewedById], references: [id])
+  reviewedAt            DateTime?
+  reviewNotes           String?  @db.Text
+  reviewDecision        String?  // Accept, Return for Further Investigation
+
+  // Findings and Recommendations
+  findings              String?  @db.Text
+  recommendation        String?  @db.Text
+  decision              String?  @db.Text
+  decisionAuthority     String?
+  decisionById          String?  @db.Uuid
+  decisionBy           User?    @relation("AntiCorruptionInvestigationDecisionMaker", fields: [decisionById], references: [id])
+  decisionDate          DateTime?
+  outcome               String?  // Substantiated, Unsubstantiated, Partially Substantiated, Inconclusive
+
+  // Referral (if applicable)
+  referralInstitution    String?
+  referralDate          DateTime?
+  referralReason        String?  @db.Text
+  referralApprovedById  String?  @db.Uuid
+  referralApprovedBy    User?    @relation("AntiCorruptionInvestigationReferralApprover", fields: [referralApprovedById], references: [id])
+
+  // Closure
+  closureReason         String?  @db.Text
+  followUpActions       String?  @db.Text
+  closedById            String?  @db.Uuid
+  closedBy              User?    @relation("AntiCorruptionInvestigationCloser", fields: [closedById], references: [id])
+  closedAt              DateTime?
+
+  // Timestamps
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relationships
+  activities            AntiCorruptionInvestigationActivity[]
+  evidence              AntiCorruptionEvidence[]
+
+  @@index([status])
+  @@index([startDate])
+  @@index([targetCompletionDate])
+}
+
+model AntiCorruptionInvestigationActivity {
+  id                String   @id @default(cuid())
+  investigationId   String
+  investigation     AntiCorruptionInvestigation @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  activityType      String   // Interview, Document Review, Site Visit, Witness Statement, etc.
+  description       String   @db.Text
+  activityDate      DateTime
+  conductedBy       String?  @db.Uuid
+  conductedByUser   User?    @relation("AntiCorruptionActivityConductor", fields: [conductedBy], references: [id])
+
+  outcomes          String?  @db.Text
+  createdAt         DateTime @default(now())
+
+  @@index([investigationId])
+  @@index([activityDate])
+}
+
+model AntiCorruptionEvidence {
+  id                String   @id @default(cuid())
+
+  // Can be attached to Report or Investigation
+  reportId          String?
+  report            AntiCorruptionReport? @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  investigationId   String?
+  investigation     AntiCorruptionInvestigation? @relation(fields: [investigationId], references: [id], onDelete: Cascade)
+
+  // File Information
+  fileName          String
+  fileType          String
+  fileSize          Int
+  filePath          String
+  fileHash          String?
+
+  // Metadata
+  description       String?
+  uploadedBy        String?  @db.Uuid
+  uploader          User?    @relation("AntiCorruptionEvidenceUploader", fields: [uploadedBy], references: [id])
+  uploadedAt        DateTime @default(now())
+
+  // Chain of Custody
+  custodyLog        String?  @db.Text // JSON string tracking custody transfers
+
+  @@index([reportId])
+  @@index([investigationId])
+  @@index([uploadedAt])
 }
 
 // ====================================================================

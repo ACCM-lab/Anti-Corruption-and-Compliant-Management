@@ -7,7 +7,7 @@ import { Shield, MessageSquare, CheckCircle, FileText, AlertTriangle } from "luc
 import { useOptimizedFetch } from "@/app/hooks/use-optimized-fetch";
 import { API_ORIGIN } from "@/app/lib/api";
 
-export default function CommissionerDashboardPage() {
+export default function OrgHeadDashboardPage() {
   const router = useRouter();
 
   // Prefetch routes on hover for faster navigation
@@ -207,7 +207,7 @@ export default function CommissionerDashboardPage() {
     <AuthGuard>
       <DashboardLayout>
         <div className="p-6">
-          <h1 className="text-2xl font-bold mb-6">Commissioner Dashboard</h1>
+          <h1 className="text-2xl font-bold mb-6">OrgHead Dashboard</h1>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* Overdue Items - First */}
@@ -232,8 +232,8 @@ export default function CommissionerDashboardPage() {
 
             {/* Administrative Complaints - Second */}
             <div
-              onClick={() => router.push("/commissioner/feedback/administrative-complaints")}
-              onMouseEnter={() => prefetchRoute("/commissioner/feedback/administrative-complaints")}
+              onClick={() => router.push("/orghead/feedback/administrative-complaints")}
+              onMouseEnter={() => prefetchRoute("/orghead/feedback/administrative-complaints")}
               className="bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
             >
               <div className="flex flex-col items-center text-center">
@@ -252,8 +252,8 @@ export default function CommissionerDashboardPage() {
 
             {/* Petitions - Second */}
             <div
-              onClick={() => router.push("/commissioner/feedback/petition")}
-              onMouseEnter={() => prefetchRoute("/commissioner/feedback/petition")}
+              onClick={() => router.push("/orghead/feedback/petition")}
+              onMouseEnter={() => prefetchRoute("/orghead/feedback/petition")}
               className="bg-gradient-to-br from-stone-600 to-stone-700 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
             >
               <div className="flex flex-col items-center text-center">
@@ -272,8 +272,8 @@ export default function CommissionerDashboardPage() {
 
             {/* Feedback Complaints - Third */}
             <div
-              onClick={() => router.push("/commissioner/feedback/complaints/approved")}
-              onMouseEnter={() => prefetchRoute("/commissioner/feedback/complaints/approved")}
+              onClick={() => router.push("/orghead/feedback/complaints/approved")}
+              onMouseEnter={() => prefetchRoute("/orghead/feedback/complaints/approved")}
               className="bg-gradient-to-br from-yellow-700 to-yellow-800 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
             >
               <div className="flex flex-col items-center text-center">
@@ -292,8 +292,8 @@ export default function CommissionerDashboardPage() {
 
             {/* Ethics and Anti Corruption - Fourth */}
             <div
-              onClick={() => router.push("/commissioner/ethics/anticorruption")}
-              onMouseEnter={() => prefetchRoute("/commissioner/ethics/anticorruption")}
+              onClick={() => router.push("/orghead/ethics/anticorruption")}
+              onMouseEnter={() => prefetchRoute("/orghead/ethics/anticorruption")}
               className="bg-gradient-to-br from-orange-800 to-orange-900 rounded-lg shadow-md p-4 hover:shadow-lg transition-all cursor-pointer transform hover:scale-102"
             >
               <div className="flex flex-col items-center text-center">

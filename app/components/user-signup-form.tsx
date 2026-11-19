@@ -68,7 +68,7 @@ export function UserSignUpForm() {
       <select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}>
         <option value="USER">User</option>
         <option value="ADMIN">Admin</option>
-        <option value="GENERAL_DIRECTOR">Commissioner</option>
+        <option value="GENERAL_DIRECTOR">OrgHead</option>
         <option value="STAFF_MANAGER">Staff Manager</option>
       </select>
       <button type="submit" disabled={loading}>{loading ? "Creating..." : "Create Account"}</button>

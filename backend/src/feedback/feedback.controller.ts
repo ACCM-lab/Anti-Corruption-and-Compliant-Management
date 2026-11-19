@@ -93,8 +93,8 @@ export class FeedbackController {
     const isFeedbackManager = userRoles.includes('Feedback_Complaint_Manager') || userRoles.includes('feedback_complaint_manager');
     const isFeedbackOfficer = userRoles.includes('Feedback_Complaint_Officer') || userRoles.includes('feedback_complaint_officer');
     const isAdministrativeComplaintsTeam = userRoles.includes('Administrative_Complaints_Team');
-    const isCommissioner = userRoles.includes('OrgHead') || userRoles.includes('orghead');
-    const isFeedbackStaff = isFeedbackManager || isFeedbackOfficer || isAdministrativeComplaintsTeam || isCommissioner;
+    const isOrgHead = userRoles.includes('OrgHead') || userRoles.includes('orghead');
+    const isFeedbackStaff = isFeedbackManager || isFeedbackOfficer || isAdministrativeComplaintsTeam || isOrgHead;
     const isDepartmentHead = userRoles.includes('Department_Head') || userRoles.includes('department_head');
     return this.feedbackService.findAllFeedback({ status, category, priority, search, userId, isFeedbackStaff, isDepartmentHead });
   }
@@ -349,17 +349,17 @@ export class FeedbackController {
     return this.feedbackService.createPetition(body, userId);
   }
 
-  @Post('petitions/:id/commissioner-decision')
+  @Post('petitions/:id/orghead-decision')
   @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: 'Submit commissioner final decision on petition' })
-  @ApiResponse({ status: 200, description: 'Commissioner decision submitted successfully' })
-  async submitCommissionerDecision(
+  @ApiOperation({ summary: 'Submit orghead final decision on petition' })
+  @ApiResponse({ status: 200, description: 'OrgHead decision submitted successfully' })
+  async submitOrgHeadDecision(
     @Param('id') id: string,
     @Body() body: any,
     @Request() req
   ) {
     const userId = req.user?.userId || req.user?.id || req.user?.sub;
-    return this.feedbackService.submitCommissionerDecision(id, body, userId);
+    return this.feedbackService.submitOrgHeadDecision(id, body, userId);
   }
 
   @Post('petitions/:id/send-notification')
@@ -372,7 +372,7 @@ export class FeedbackController {
     @Request() req
   ) {
     const userId = req.user?.userId || req.user?.id || req.user?.sub;
-    return this.feedbackService.sendCommissionerDecisionNotification(id, body, userId);
+    return this.feedbackService.sendOrgHeadDecisionNotification(id, body, userId);
   }
 
   @Post('petitions/:id/investigation-report')
@@ -398,31 +398,31 @@ export class FeedbackController {
     return this.feedbackService.submitInvestigationReport(id, body, userId);
   }
 
-  @Post('petitions/:id/send-to-commissioner')
+  @Post('petitions/:id/send-to-orghead')
   @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: 'Send petition to commissioner for review' })
-  @ApiResponse({ status: 200, description: 'Petition sent to commissioner' })
-  async sendPetitionToCommissioner(
+  @ApiOperation({ summary: 'Send petition to orghead for review' })
+  @ApiResponse({ status: 200, description: 'Petition sent to orghead' })
+  async sendPetitionToOrgHead(
     @Param('id') id: string,
     @Body() body: {
-      commissionerId: string;
+      orgheadId: string;
       managerConclusion: string;
     },
     @Request() req
   ) {
     const userId = req.user?.userId || req.user?.id || req.user?.sub;
-    return this.feedbackService.sendPetitionToCommissioner(id, body, userId);
+    return this.feedbackService.sendPetitionToOrgHead(id, body, userId);
   }
 
-  @Get('petitions/:id/commissioner-decision')
+  @Get('petitions/:id/orghead-decision')
   @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: 'Get commissioner decision details' })
-  @ApiResponse({ status: 200, description: 'Commissioner decision retrieved' })
-  async getCommissionerDecision(
+  @ApiOperation({ summary: 'Get orghead decision details' })
+  @ApiResponse({ status: 200, description: 'OrgHead decision retrieved' })
+  async getOrgHeadDecision(
     @Param('id') id: string,
     @Request() req
   ) {
-    return this.feedbackService.getCommissionerDecision(id);
+    return this.feedbackService.getOrgHeadDecision(id);
   }
 
   @Post('complaints/:id/accept-response')
@@ -493,17 +493,17 @@ export class FeedbackController {
     return this.feedbackService.submitAdministrativeInvestigationReport(id, reportData, userId);
   }
 
-  @Post('complaints/:id/commissioner-review-administrative')
+  @Post('complaints/:id/orghead-review-administrative')
   @UseGuards(JwtAuthGuard)
-  @ApiOperation({ summary: 'Commissioner review administrative complaint' })
+  @ApiOperation({ summary: 'OrgHead review administrative complaint' })
   @ApiResponse({ status: 200, description: 'Review completed' })
-  async commissionerReviewAdministrativeComplaint(
+  async orgheadReviewAdministrativeComplaint(
     @Param('id') id: string,
     @Body() body: { decision: 'approve' | 'reject' | 'return'; comments: string },
     @Request() req
   ) {
     const userId = req.user?.userId || req.user?.id || req.user?.sub;
-    return this.feedbackService.commissionerReviewAdministrativeComplaint(id, body.decision, body.comments, userId);
+    return this.feedbackService.orgheadReviewAdministrativeComplaint(id, body.decision, body.comments, userId);
   }
 
   @Post('complaints/:id/send-administrative-response')

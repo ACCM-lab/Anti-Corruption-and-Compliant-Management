@@ -92,8 +92,8 @@ function normalizeRoleString(r: string): UserRole | null {
   const s = r.toLowerCase();
   // Direct check for Ethics_Officer (exact match from backend)
   if (r === "Ethics_Officer") return "ethics_officer";
-  // Direct check for OrgHead (exact match from backend, with legacy Commissioner fallback)
-  if (r === "OrgHead" || r === "Commissioner") return "orghead";
+  // Direct check for OrgHead (exact match from backend, with legacy OrgHead fallback)
+  if (r === "OrgHead" || r === "OrgHead") return "orghead";
   // Direct check for Feedback_Complaint_Manager (exact match from backend)
   if (r === "Feedback_Complaint_Manager") return "feedback_complaint_manager";
   // Direct check for Feedback_Complaint_Officer (exact match from backend)
@@ -104,7 +104,7 @@ function normalizeRoleString(r: string): UserRole | null {
   if (/(^|\W)(dept|department[_-]?head|head)(\W|$)/.test(s)) return "department_head";
   if (/(^|\W)(manager)(\W|$)/.test(s)) return "manager";
   if (/(^|\W)(team[_-]?lead(er)?)(\W|$)/.test(s)) return "manager";
-  if (/(^|\W)(gm|general[_-]?manager|commissioner|orghead|org[_-]?head)(\W|$)/i.test(s)) return "orghead";
+  if (/(^|\W)(gm|general[_-]?manager|orghead|orghead|org[_-]?head)(\W|$)/i.test(s)) return "orghead";
   if (/(^|\W)(admin|administrator)(\W|$)/.test(s)) return "admin";
   if (/(^|\W)(ethics[_-]?officer)(\W|$)/i.test(r)) return "ethics_officer";
   if (/(^|\W)(ethics|anti[_-]?corruption|ethics\s*&?\s*anti[- ]corruption)(\W|$)/.test(s)) return "ethics_anti_corruption";

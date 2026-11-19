@@ -12,7 +12,7 @@ import { Textarea } from "@/app/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
 import { API_ORIGIN } from "@/app/lib/api";
 
-export default function CommissionerAdministrativeComplaintsPage() {
+export default function OrgHeadAdministrativeComplaintsPage() {
   const router = useRouter();
   const [complaints, setComplaints] = useState<any[]>([]);
   const [pendingComplaints, setPendingComplaints] = useState<any[]>([]);
@@ -21,7 +21,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
   const [error, setError] = useState("");
   const [showDecisionModal, setShowDecisionModal] = useState(false);
   const [selectedComplaint, setSelectedComplaint] = useState<any>(null);
-  const [commissionerDecision, setCommissionerDecision] = useState({
+  const [orgheadDecision, setOrgHeadDecision] = useState({
     decision: 'approve' as 'approve' | 'reject' | 'return',
     comments: '',
   });
@@ -60,7 +60,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
   };
 
   const handleSubmitDecision = async () => {
-    if (!selectedComplaint || !commissionerDecision.decision || !commissionerDecision.comments) {
+    if (!selectedComplaint || !orgheadDecision.decision || !orgheadDecision.comments) {
       alert("Please provide decision and comments");
       return;
     }
@@ -73,10 +73,10 @@ export default function CommissionerAdministrativeComplaintsPage() {
         'Content-Type': 'application/json',
       };
 
-      const response = await fetch(`${API_BASE}/api/feedback/complaints/${selectedComplaint.id}/commissioner-review-administrative`, { credentials: "include",
+      const response = await fetch(`${API_BASE}/api/feedback/complaints/${selectedComplaint.id}/orghead-review-administrative`, { credentials: "include",
         method: 'POST',
         headers,
-        body: JSON.stringify(commissionerDecision),
+        body: JSON.stringify(orgheadDecision),
       });
 
       if (!response.ok) {
@@ -85,7 +85,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
 
       alert('Decision submitted successfully');
       setShowDecisionModal(false);
-      setCommissionerDecision({
+      setOrgHeadDecision({
         decision: 'approve',
         comments: '',
       });
@@ -309,7 +309,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
           )}
         </div>
 
-        {/* Commissioner Decision Modal */}
+        {/* OrgHead Decision Modal */}
         {showDecisionModal && selectedComplaint && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto">
             <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
@@ -317,7 +317,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Gavel className="w-5 h-5" />
-                    <span>Commissioner Decision</span>
+                    <span>OrgHead Decision</span>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => setShowDecisionModal(false)}>
                     <X className="h-4 w-4" />
@@ -340,8 +340,8 @@ export default function CommissionerAdministrativeComplaintsPage() {
                 <div>
                   <label className="block text-sm font-medium mb-2">Decision *</label>
                   <Select
-                    value={commissionerDecision.decision}
-                    onValueChange={(value: 'approve' | 'reject' | 'return') => setCommissionerDecision({...commissionerDecision, decision: value})}
+                    value={orgheadDecision.decision}
+                    onValueChange={(value: 'approve' | 'reject' | 'return') => setOrgHeadDecision({...orgheadDecision, decision: value})}
                   >
                     <SelectTrigger>
                       <SelectValue />
@@ -358,8 +358,8 @@ export default function CommissionerAdministrativeComplaintsPage() {
                   <label className="block text-sm font-medium mb-2">Comments *</label>
                   <Textarea
                     placeholder="Provide your comments and rationale for the decision..."
-                    value={commissionerDecision.comments}
-                    onChange={(e) => setCommissionerDecision({...commissionerDecision, comments: e.target.value})}
+                    value={orgheadDecision.comments}
+                    onChange={(e) => setOrgHeadDecision({...orgheadDecision, comments: e.target.value})}
                     rows={5}
                   />
                 </div>
@@ -367,7 +367,7 @@ export default function CommissionerAdministrativeComplaintsPage() {
                 <div className="flex gap-2 pt-4">
                   <Button
                     onClick={handleSubmitDecision}
-                    disabled={submittingDecision || !commissionerDecision.decision || !commissionerDecision.comments}
+                    disabled={submittingDecision || !orgheadDecision.decision || !orgheadDecision.comments}
                     className="flex-1 bg-green-600 hover:bg-green-700"
                   >
                     {submittingDecision ? "Submitting..." : "Submit Decision"}
