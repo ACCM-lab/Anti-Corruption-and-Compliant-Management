@@ -279,8 +279,18 @@ export default function InvestigationDetailPage() {
       // Load findings from investigation findings field
       if (data.findings) {
         try {
-          // If findings is a string, parse it as JSON
-          const parsedFindings = typeof data.findings === 'string' ? JSON.parse(data.findings) : data.findings;
+          // If findings is a string, try to parse it as JSON, otherwise treat as plain text
+          let parsedFindings;
+          if (typeof data.findings === 'string') {
+            try {
+              parsedFindings = JSON.parse(data.findings);
+            } catch {
+              // If JSON parsing fails, treat as plain text
+              parsedFindings = data.findings;
+            }
+          } else {
+            parsedFindings = data.findings;
+          }
           if (Array.isArray(parsedFindings)) {
             setFindingsRecords(parsedFindings);
           }
@@ -290,8 +300,9 @@ export default function InvestigationDetailPage() {
       }
 
       // Fetch messages for the complaint
-      if (data.complaintId) {
-        await fetchMessages(data.complaintId);
+      const reportId = data.reportId || data.report?.id || data.complaintId;
+      if (reportId) {
+        await fetchMessages(reportId);
       }
     } catch (err) {
       console.error('Error fetching investigation:', err);
@@ -807,7 +818,8 @@ export default function InvestigationDetailPage() {
     setSending(true);
     try {
       const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${investigation.complaintId}/messages`, { credentials: "include",
+      const reportId = investigation.reportId || investigation.report?.id || investigation.complaintId;
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}/messages`, { credentials: "include",
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
