@@ -525,7 +525,7 @@ function LoginPageInner() {
               </button>
               <button
                 type="button"
-                onClick={() => router.push("/track-feedback")}
+                onClick={() => router.push("/track-complaint")}
                 style={{
                   flex: 1,
                   minWidth: 0,
@@ -560,7 +560,7 @@ function LoginPageInner() {
                   e.currentTarget.style.borderColor = "#C9D9EF";
                 }}
               >
-                ቅሬታዎን ይከታተሉ
+                ቅሬታዎን እና ጥቆማዎን ይከታተሉ
                 <span
                   style={{
                     fontSize: 24,
