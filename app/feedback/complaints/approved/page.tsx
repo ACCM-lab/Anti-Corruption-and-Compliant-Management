@@ -44,8 +44,8 @@ interface ClosedComplaint {
 
 export default function ApprovedComplaintsPage() {
   const router = useRouter();
-  const [approvedComplaints, setApprovedComplaints] = useState<any[]>([]);
-  const [approvedPetitions, setApprovedPetitions] = useState<any[]>([]);
+  const [acceptedComplaints, setAcceptedComplaints] = useState<any[]>([]);
+  const [orgheadPetitions, setOrgheadPetitions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const hasFetchedRef = useRef(false);
 
@@ -106,12 +106,12 @@ export default function ApprovedComplaintsPage() {
         const complaintsData = complaintsRes.ok ? await complaintsRes.json() : [];
         const complaintsArray = Array.isArray(complaintsData) ? complaintsData : (complaintsData?.items || []);
         
-        // Filter for approved/closed complaints
-        const approvedComplaintsData = complaintsArray.filter((c: any) => 
-          c.status === 'Closed' || c.status === 'Accepted'
+        // Complaints accepted by the complainant (accepted/closed)
+        const acceptedComplaintsData = complaintsArray.filter((c: any) => 
+          c.status === 'Accepted' || c.status === 'Closed'
         );
         
-        setApprovedComplaints(approvedComplaintsData);
+        setAcceptedComplaints(acceptedComplaintsData);
 
         // Fetch approved petitions
         const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", 
@@ -132,20 +132,22 @@ export default function ApprovedComplaintsPage() {
           status: p.status 
         })));
         
-        // Filter for commissioner-approved petitions (petitions that have received final decision from commissioner)
-        const approvedPetitionsData = petitionsArray.filter((p: any) => 
-          p.status === 'Approved' || 
-          p.status === 'Closed' ||
-          p.status === 'Rejected' ||
-          p.status === 'Referred'
-        );
+        // Investigated petitions sent to OrgHead by the feedback complaint manager
+        const orgheadPetitionsData = petitionsArray.filter((p: any) => {
+          if (p.status === 'Under Final Decision Review') return true;
+          const ir = p.investigationReport;
+          if (!ir) return false;
+          if (ir.finalDecisionById || ir.finalDecisionAt) return true;
+          if (ir.observations && String(ir.observations).includes('commissionerDecision')) return true;
+          return false;
+        });
         
-        console.log('Commissioner-approved petitions:', approvedPetitionsData.map((p: any) => ({ 
+        console.log('Petitions sent to OrgHead:', orgheadPetitionsData.map((p: any) => ({ 
           petitionNumber: p.petitionNumber, 
           status: p.status 
         })));
         
-        setApprovedPetitions(approvedPetitionsData);
+        setOrgheadPetitions(orgheadPetitionsData);
       } catch (error) {
         if (error instanceof Error && error.name !== 'AbortError') {
           console.error('Failed to fetch approved items:', error);
@@ -164,7 +166,7 @@ export default function ApprovedComplaintsPage() {
 
   // Create a map of complaint IDs to petitions
   const complaintToPetitionMap = new Map<string, any[]>();
-  approvedPetitions.forEach((petition) => {
+  orgheadPetitions.forEach((petition) => {
     if (petition.complaintId) {
       if (!complaintToPetitionMap.has(petition.complaintId)) {
         complaintToPetitionMap.set(petition.complaintId, []);
@@ -203,22 +205,23 @@ export default function ApprovedComplaintsPage() {
             Back
           </Button>
 
-          {/* Approved Items Grid */}
+          {/* Accepted Complaints */}
           <div className="bg-white rounded-xl shadow-sm border p-6">
+            <h2 className="text-lg font-semibold mb-4">Accepted Complaints</h2>
             {loading ? (
               <div className="text-center py-12">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
-                <p className="mt-4 text-gray-600">Loading approved items...</p>
+                <p className="mt-4 text-gray-600">Loading accepted complaints...</p>
               </div>
-            ) : approvedComplaints.length === 0 && approvedPetitions.length === 0 ? (
+            ) : acceptedComplaints.length === 0 ? (
               <div className="p-12 text-center">
                 <CheckCircle className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No approved items found</h3>
-                <p className="text-gray-600">No complaints or petitions have been approved yet.</p>
+                <h3 className="text-lg font-semibold mb-2">No accepted complaints found</h3>
+                <p className="text-gray-600">No complaints have been accepted yet.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {approvedComplaints.map((complaint) => (
+                {acceptedComplaints.map((complaint) => (
                   <Card
                     key={`complaint-${complaint.id}`}
                     className="cursor-pointer hover:shadow-lg transition-shadow"
@@ -240,7 +243,27 @@ export default function ApprovedComplaintsPage() {
                     </CardContent>
                   </Card>
                 ))}
-                {approvedPetitions.map((petition) => (
+              </div>
+            )}
+          </div>
+
+          {/* Petitions Sent to OrgHead */}
+          <div className="bg-white rounded-xl shadow-sm border p-6">
+            <h2 className="text-lg font-semibold mb-4">Petitions Sent to OrgHead</h2>
+            {loading ? (
+              <div className="text-center py-12">
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+                <p className="mt-4 text-gray-600">Loading petitions...</p>
+              </div>
+            ) : orgheadPetitions.length === 0 ? (
+              <div className="p-12 text-center">
+                <CheckCircle className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold mb-2">No petitions sent to OrgHead</h3>
+                <p className="text-gray-600">No investigated petitions have been sent to the OrgHead yet.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {orgheadPetitions.map((petition) => (
                   <Card
                     key={`petition-${petition.id}`}
                     className="cursor-pointer hover:shadow-lg transition-shadow"
@@ -250,6 +273,9 @@ export default function ApprovedComplaintsPage() {
                       <p className="text-lg font-semibold text-green-600">
                         {petition.petitionNumber}
                       </p>
+                      <Badge className="mt-2 bg-blue-100 text-blue-800">
+                        {petition.status}
+                      </Badge>
                     </CardContent>
                   </Card>
                 ))}
