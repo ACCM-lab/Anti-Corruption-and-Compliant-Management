@@ -245,24 +245,48 @@ export default function FeedbackComplaintsReportPage() {
     { name: "Non-Resolved", value: resolutionStats.totalPending, color: "#ef4444" },
   ], [resolutionStats]);
 
-  function downloadCSV() {
-    const header = ["Period", ...categories, "Total"];
-    const lines: string[] = [header.join(",")];
-    rows.forEach((r) => {
-      const cols = [r.period, ...categories.map((cat) => r[cat] || 0), r.total];
-      lines.push(cols.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
-    });
-    lines.push(
-      ["Total", ...categories.map((cat) => categoryTotals[cat] || 0), grandTotal]
-        .map((v) => `"${v}"`)
-        .join(",")
-    );
-    const csv = lines.join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  function downloadWord() {
+    const escapeHtml = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    const headerCells = ["Period", ...categories, "Total"]
+      .map((h) => `<th>${escapeHtml(h)}</th>`)
+      .join("");
+
+    const bodyRows = rows
+      .map((r) => {
+        const cells = [r.period, ...categories.map((cat) => r[cat] || 0), r.total]
+          .map((v) => `<td>${escapeHtml(String(v))}</td>`)
+          .join("");
+        return `<tr>${cells}</tr>`;
+      })
+      .join("");
+
+    const totalCells = ["Total", ...categories.map((cat) => categoryTotals[cat] || 0), grandTotal]
+      .map((v) => `<td><b>${escapeHtml(String(v))}</b></td>`)
+      .join("");
+
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Feedback & Complaints Report</title>
+<style>
+body{font-family:Arial,sans-serif;padding:24px;color:#111}
+h1{font-size:20px;margin-bottom:4px}
+p.sub{color:#555;margin-top:0;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f3f4f6}
+tfoot td{background:#f9fafb;font-weight:bold}
+</style></head><body>
+<h1>Feedback & Complaints Report</h1>
+<p class="sub">Granularity: ${granularity} &nbsp;|&nbsp; Generated: ${new Date().toLocaleString()}</p>
+<table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody><tfoot><tr>${totalCells}</tr></tfoot></table>
+</body></html>`;
+
+    const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `feedback-complaints-report-${granularity}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `feedback-complaints-report-${granularity}-${new Date().toISOString().slice(0, 10)}.doc`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -278,25 +302,23 @@ export default function FeedbackComplaintsReportPage() {
             </div>
             <div className="flex items-center gap-2">
               <button
-                onClick={downloadCSV}
+                onClick={downloadWord}
                 className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
               >
                 <Download size={16} />
-                Download CSV
+                Download Word
               </button>
-              {GRANULARITIES.map((g) => (
-                <button
-                  key={g.key}
-                  onClick={() => setGranularity(g.key)}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                    granularity === g.key
-                      ? "bg-blue-600 text-white"
-                      : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
-                  }`}
-                >
-                  {g.label}
-                </button>
-              ))}
+              <select
+                value={granularity}
+                onChange={(e) => setGranularity(e.target.value as Granularity)}
+                className="px-4 py-2 rounded-md text-sm font-medium bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
+              >
+                {GRANULARITIES.map((g) => (
+                  <option key={g.key} value={g.key}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
