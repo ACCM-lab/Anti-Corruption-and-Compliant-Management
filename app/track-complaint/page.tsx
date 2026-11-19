@@ -304,7 +304,7 @@ function TrackComplaintContent() {
             <span style={{ fontSize: 36 }}>🔍</span>
           </div>
           <div style={{ fontSize: "clamp(22px, 6vw, 28px)", fontWeight: 800, color: "#0f172a", marginBottom: 8 }}>
-            Track Your Complaint
+            ጥቆማዎን እና ቅሬታዎን ይከታተሉ
           </div>
           <div style={{ fontSize: 14, color: "#64748b" }}>
             Enter your tracking ID to check progress
@@ -385,7 +385,7 @@ function TrackComplaintContent() {
                     transition: "all 0.2s",
                   }}
                 >
-                  {loading ? "Tracking..." : "Track Complaint"}
+                  {loading ? "Tracking..." : "ጥቆማዎን ይከታተሉ"}
                 </button>
               </form>
             ) : (
@@ -709,7 +709,7 @@ function TrackComplaintContent() {
           {/* Feedback Tracking Section */}
           <div style={{ padding: 20, borderRadius: 12, background: "#f8fafc", border: "2px solid #e5e7eb" }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: "#0f172a", marginBottom: 16, textAlign: "center" }}>
-              Track Feedback
+              ቅሬታዎን ይከታተሉ
             </div>
             {error && !complaint && (
               <div
@@ -779,7 +779,7 @@ function TrackComplaintContent() {
                     transition: "all 0.2s",
                   }}
                 >
-                  {loading ? "Tracking..." : "Track Feedback"}
+                  {loading ? "Tracking..." : "ቅሬታዎን ይከታተሉ"}
                 </button>
               </form>
             ) : (
