@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { getCurrentUserPrimaryRole, getCurrentUserRoles } from "@/app/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { Download } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
 type Granularity = "daily" | "weekly" | "monthly" | "yearly";
@@ -94,6 +95,7 @@ function bucketStart(date: Date, granularity: Granularity): Date {
 export default function FeedbackComplaintsReportPage() {
   const router = useRouter();
   const [complaints, setComplaints] = useState<any[]>([]);
+  const [petitions, setPetitions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [granularity, setGranularity] = useState<Granularity>("monthly");
 
@@ -120,8 +122,13 @@ export default function FeedbackComplaintsReportPage() {
         const res = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
         const data = res.ok ? await res.json() : [];
         setComplaints(Array.isArray(data) ? data : []);
+
+        const petitionsRes = await fetch(`${API_BASE}/api/feedback/petitions/all`, { credentials: "include", headers });
+        const petitionsData = petitionsRes.ok ? await petitionsRes.json() : [];
+        setPetitions(Array.isArray(petitionsData) ? petitionsData : []);
       } catch {
         setComplaints([]);
+        setPetitions([]);
       } finally {
         setLoading(false);
       }
@@ -206,6 +213,60 @@ export default function FeedbackComplaintsReportPage() {
     return categories.map((cat) => ({ name: cat, value: categoryTotals[cat] || 0 }));
   }, [categories, categoryTotals]);
 
+  const RESOLVED_STATUSES = useMemo(
+    () => new Set(["Closed", "Accepted", "Final Decision Issued", "Decision_Approved", "Decision Approved"]),
+    []
+  );
+
+  const resolutionStats = useMemo(() => {
+    const isResolved = (status?: string) => RESOLVED_STATUSES.has(String(status || ""));
+
+    const complaintsResolved = complaints.filter((c: any) => isResolved(c.status)).length;
+    const complaintsPending = complaints.length - complaintsResolved;
+
+    const petitionsResolved = petitions.filter((p: any) => isResolved(p.status)).length;
+    const petitionsPending = petitions.length - petitionsResolved;
+
+    const totalResolved = complaintsResolved + petitionsResolved;
+    const totalPending = complaintsPending + petitionsPending;
+
+    return {
+      complaintsResolved,
+      complaintsPending,
+      petitionsResolved,
+      petitionsPending,
+      totalResolved,
+      totalPending,
+    };
+  }, [complaints, petitions, RESOLVED_STATUSES]);
+
+  const resolutionChartData = useMemo(() => [
+    { name: "Resolved", value: resolutionStats.totalResolved, color: "#22c55e" },
+    { name: "Non-Resolved", value: resolutionStats.totalPending, color: "#ef4444" },
+  ], [resolutionStats]);
+
+  function downloadCSV() {
+    const header = ["Period", ...categories, "Total"];
+    const lines: string[] = [header.join(",")];
+    rows.forEach((r) => {
+      const cols = [r.period, ...categories.map((cat) => r[cat] || 0), r.total];
+      lines.push(cols.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+    lines.push(
+      ["Total", ...categories.map((cat) => categoryTotals[cat] || 0), grandTotal]
+        .map((v) => `"${v}"`)
+        .join(",")
+    );
+    const csv = lines.join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `feedback-complaints-report-${granularity}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <AuthGuard>
       <DashboardLayout>
@@ -216,6 +277,13 @@ export default function FeedbackComplaintsReportPage() {
               <p className="text-gray-600 mt-1">Complaint activity by category</p>
             </div>
             <div className="flex items-center gap-2">
+              <button
+                onClick={downloadCSV}
+                className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
+              >
+                <Download size={16} />
+                Download CSV
+              </button>
               {GRANULARITIES.map((g) => (
                 <button
                   key={g.key}
@@ -232,7 +300,35 @@ export default function FeedbackComplaintsReportPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Resolved / Non-Resolved Summary */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <ResolutionCard label="Resolved Complaints" value={resolutionStats.complaintsResolved} color="green" />
+            <ResolutionCard label="Non-Resolved Complaints" value={resolutionStats.complaintsPending} color="red" />
+            <ResolutionCard label="Resolved Petitions" value={resolutionStats.petitionsResolved} color="green" />
+            <ResolutionCard label="Non-Resolved Petitions" value={resolutionStats.petitionsPending} color="red" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <Card className="lg:col-span-1">
+              <CardHeader>
+                <CardTitle className="text-base">Resolution Overview</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie data={resolutionChartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
+                        {resolutionChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
             <Card className="lg:col-span-1">
               <CardHeader>
                 <CardTitle className="text-base">Complaints by Category</CardTitle>
@@ -328,5 +424,24 @@ export default function FeedbackComplaintsReportPage() {
         </div>
       </DashboardLayout>
     </AuthGuard>
+  );
+}
+
+function ResolutionCard({ label, value, color }: { label: string; value: number; color: "green" | "red" }) {
+  const colorClasses = color === "green" ? "bg-green-500" : "bg-red-500";
+  return (
+    <Card>
+      <CardContent className="p-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-sm text-gray-600">{label}</div>
+            <div className="text-2xl font-bold text-gray-900">{value}</div>
+          </div>
+          <div className={`w-10 h-10 ${colorClasses} rounded-lg flex items-center justify-center`}>
+            <div className="w-3 h-3 bg-white rounded-full" />
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
