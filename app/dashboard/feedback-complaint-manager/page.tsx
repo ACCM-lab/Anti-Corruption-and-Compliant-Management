@@ -3,10 +3,12 @@
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { ClipboardList, AlertTriangle, Shield, Clock, FileText, Users } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 
 export default function FeedbackComplaintManagerDashboardPage() {
   const router = useRouter();
@@ -19,6 +21,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
   const [departmentalResponseCount, setDepartmentalResponseCount] = useState<number>(0);
   const [petitionCount, setPetitionCount] = useState<number>(0);
   const [administrativeComplaintsCount, setAdministrativeComplaintsCount] = useState<number>(0);
+  const [complaintsData, setComplaintsData] = useState<any[]>([]);
   const [userRole, setUserRole] = useState<string>("");
 
   function getToken() {
@@ -56,6 +59,7 @@ export default function FeedbackComplaintManagerDashboardPage() {
         const complaintsRes = await fetch(`${API_BASE}/api/feedback/complaints`, { credentials: "include", headers });
         const complaintsData = complaintsRes.ok ? await complaintsRes.json() : [];
         const complaintsArray = Array.isArray(complaintsData) ? complaintsData : [];
+        setComplaintsData(complaintsArray);
         
         // Count only unviewed complaints (viewedAt is null)
         const complaintsCount = complaintsArray.filter((c: any) => !c.viewedAt).length;
@@ -156,6 +160,29 @@ export default function FeedbackComplaintManagerDashboardPage() {
 
   const isManagerOnly = userRole === "feedback_complaint_manager";
 
+  const statusChartData = useMemo(() => {
+    const counts: Record<string, number> = {};
+    complaintsData.forEach((c: any) => {
+      const s = c.status || "Unknown";
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    return Object.entries(counts).map(([name, value]) => ({ name, value }));
+  }, [complaintsData]);
+
+  const categoryChartData = useMemo(() => {
+    const counts: Record<string, number> = {};
+    complaintsData.forEach((c: any) => {
+      const cat = c.category || "Uncategorized";
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return Object.entries(counts).map(([name, value]) => ({ name, value }));
+  }, [complaintsData]);
+
+  const internalExternalChartData = useMemo(() => [
+    { name: "የዉስጥ ቅሬታዎች", value: internalComplaintsCount, color: "#22c55e" },
+    { name: "የዉጭ ቅሬታዎች", value: externalComplaintsCount, color: "#3b82f6" },
+  ], [internalComplaintsCount, externalComplaintsCount]);
+
   return (
     <AuthGuard>
       <DashboardLayout>
@@ -235,6 +262,68 @@ export default function FeedbackComplaintManagerDashboardPage() {
                 description="Pending assignment to team"
               />
             )}
+          </div>
+
+          {/* Report Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Internal vs External Complaints</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie data={internalExternalChartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
+                        {internalExternalChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip />
+                      <Legend />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Complaints by Status</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={statusChartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" angle={-45} textAnchor="end" height={70} interval={0} />
+                      <YAxis allowDecimals={false} />
+                      <Tooltip />
+                      <Bar dataKey="value" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Complaints by Category</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={categoryChartData}>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="name" angle={-45} textAnchor="end" height={70} interval={0} />
+                      <YAxis allowDecimals={false} />
+                      <Tooltip />
+                      <Bar dataKey="value" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </DashboardLayout>
