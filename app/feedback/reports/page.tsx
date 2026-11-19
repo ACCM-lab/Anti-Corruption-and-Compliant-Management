@@ -245,41 +245,167 @@ export default function FeedbackComplaintsReportPage() {
     { name: "Non-Resolved", value: resolutionStats.totalPending, color: "#ef4444" },
   ], [resolutionStats]);
 
+  const reportRows = useMemo(() => {
+    const petitionsByComplaint = new Map<string, any[]>();
+    petitions.forEach((p: any) => {
+      const cid = p.complaintId || p.complaint?.id;
+      if (!cid) return;
+      if (!petitionsByComplaint.has(cid)) petitionsByComplaint.set(cid, []);
+      petitionsByComplaint.get(cid)!.push(p);
+    });
+
+    const fiveDaysAgo = new Date();
+    fiveDaysAgo.setDate(fiveDaysAgo.getDate() - 5);
+
+    return complaints.map((c: any) => {
+      const cPetitions = petitionsByComplaint.get(c.id) || [];
+      const petitionCount = cPetitions.length;
+      const status = String(c.status || "");
+      const isResolved = RESOLVED_STATUSES.has(status);
+      const isApproved = status === "Closed" || status === "Accepted";
+      const isInternal = c.isInternal === true;
+      const createdAt = c.createdAt ? new Date(c.createdAt) : null;
+      const department =
+        c.departmentName || c.department?.name || c.complainantDepartment || c.institution || "N/A";
+      const isOverdue = !isResolved && !!createdAt && createdAt < fiveDaysAgo;
+      const hasOrgHeadDecision = cPetitions.some((p: any) => {
+        const ir = p.investigationReport;
+        if (!ir) return false;
+        if (ir.finalDecisionById || ir.finalDecisionAt) return true;
+        if (ir.observations && String(ir.observations).includes("commissionerDecision")) return true;
+        return false;
+      });
+      const notViewedByOrgHead = !c.viewedAt;
+
+      return {
+        id: c.id,
+        referenceNumber: c.referenceNumber || c.trackingId || c.id,
+        period: createdAt ? bucketLabel(bucketKey(createdAt, granularity), granularity) : "N/A",
+        category: c.category || "Uncategorized",
+        status,
+        resolved: isResolved,
+        nonResolved: !isResolved,
+        petitions: petitionCount,
+        total: 1 + petitionCount,
+        externalInternal: isInternal ? "Internal" : "External",
+        dateCreated: createdAt ? createdAt.toLocaleDateString() : "N/A",
+        dateCreatedRaw: createdAt,
+        department,
+        overdue: !!isOverdue,
+        decisionByOrgHead: hasOrgHeadDecision,
+        notViewedByOrgHead,
+        approved: isApproved,
+        notApproved: !isApproved,
+      };
+    });
+  }, [complaints, petitions, granularity, RESOLVED_STATUSES]);
+
   function downloadWord() {
-    const escapeHtml = (s: string) =>
-      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const escapeHtml = (s: any) =>
+      String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const yesNo = (b: boolean) => (b ? "Yes" : "No");
 
-    const headerCells = ["Period", ...categories, "Total"]
+    const totalComplaints = complaints.length;
+    const totalPetitions = petitions.length;
+    const totalBoth = totalComplaints + totalPetitions;
+    const count = (fn: (r: any) => boolean) => reportRows.filter(fn).length;
+
+    const createdDates = reportRows
+      .map((r) => r.dateCreatedRaw)
+      .filter((d): d is Date => !!d)
+      .sort((a, b) => a.getTime() - b.getTime());
+    const dateRange = createdDates.length
+      ? `${createdDates[0].toLocaleDateString()} - ${createdDates[createdDates.length - 1].toLocaleDateString()}`
+      : "N/A";
+
+    const granularityLabel = GRANULARITIES.find((g) => g.key === granularity)?.label || granularity;
+
+    const summaryRows: [string, string][] = [
+      ["Period (Granularity)", granularityLabel],
+      ["Category", "All Categories"],
+      ["Total Complaints", String(totalComplaints)],
+      ["Total Petitions", String(totalPetitions)],
+      ["Total Complaints and Petitions", String(totalBoth)],
+      ["Resolved", String(count((r) => r.resolved))],
+      ["Non-Resolved", String(count((r) => r.nonResolved))],
+      ["External", String(count((r) => r.externalInternal === "External"))],
+      ["Internal", String(count((r) => r.externalInternal === "Internal"))],
+      ["Date Created Range", dateRange],
+      ["Overdue", String(count((r) => r.overdue))],
+      ["Decision by OrgHead", String(count((r) => r.decisionByOrgHead))],
+      ["Not Viewed by OrgHead", String(count((r) => r.notViewedByOrgHead))],
+      ["Approved", String(count((r) => r.approved))],
+      ["Not Approved", String(count((r) => r.notApproved))],
+    ];
+
+    const deptMap = new Map<string, number>();
+    reportRows.forEach((r) => deptMap.set(r.department, (deptMap.get(r.department) || 0) + 1));
+    const deptRows = Array.from(deptMap.entries()).sort((a, b) => b[1] - a[1]);
+
+    const summaryTable = `<table class="summary"><tbody>${summaryRows
+      .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+      .join("")}</tbody></table>`;
+
+    const deptTable = `<table class="data"><thead><tr><th>Department</th><th>Complaints Created</th></tr></thead><tbody>${deptRows
+      .map(([d, c]) => `<tr><td>${escapeHtml(d)}</td><td>${c}</td></tr>`)
+      .join("")}</tbody></table>`;
+
+    const detailHeaders = [
+      "Reference Number", "Period", "Category", "Status", "Resolved", "Non-Resolved",
+      "Petitions", "Total", "External/Internal", "Date Created", "Department", "Overdue",
+      "Decision by OrgHead", "Not Viewed by OrgHead", "Approved", "Not Approved",
+    ];
+    const detailBody = reportRows
+      .map(
+        (r) =>
+          `<tr>${[
+            r.referenceNumber,
+            r.period,
+            r.category,
+            r.status,
+            yesNo(r.resolved),
+            yesNo(r.nonResolved),
+            r.petitions,
+            r.total,
+            r.externalInternal,
+            r.dateCreated,
+            r.department,
+            yesNo(r.overdue),
+            yesNo(r.decisionByOrgHead),
+            yesNo(r.notViewedByOrgHead),
+            yesNo(r.approved),
+            yesNo(r.notApproved),
+          ]
+            .map((v) => `<td>${escapeHtml(v)}</td>`)
+            .join("")}</tr>`
+      )
+      .join("");
+    const detailTable = `<table class="data wide"><thead><tr>${detailHeaders
       .map((h) => `<th>${escapeHtml(h)}</th>`)
-      .join("");
-
-    const bodyRows = rows
-      .map((r) => {
-        const cells = [r.period, ...categories.map((cat) => r[cat] || 0), r.total]
-          .map((v) => `<td>${escapeHtml(String(v))}</td>`)
-          .join("");
-        return `<tr>${cells}</tr>`;
-      })
-      .join("");
-
-    const totalCells = ["Total", ...categories.map((cat) => categoryTotals[cat] || 0), grandTotal]
-      .map((v) => `<td><b>${escapeHtml(String(v))}</b></td>`)
-      .join("");
+      .join("")}</tr></thead><tbody>${detailBody}</tbody></table>`;
 
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Feedback & Complaints Report</title>
 <style>
-body{font-family:Arial,sans-serif;padding:24px;color:#111}
-h1{font-size:20px;margin-bottom:4px}
-p.sub{color:#555;margin-top:0;margin-bottom:16px}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{border:1px solid #ccc;padding:6px 8px;text-align:right}
-th:first-child,td:first-child{text-align:left}
+@page { size: landscape; margin: 1cm; }
+body{font-family:Arial,sans-serif;padding:16px;color:#111;font-size:11px}
+h1{font-size:18px;margin-bottom:4px}
+h2{font-size:14px;margin:18px 0 6px;color:#1f2937}
+p.sub{color:#555;margin-top:0;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:10px;margin-bottom:8px}
+th,td{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
 th{background:#f3f4f6}
-tfoot td{background:#f9fafb;font-weight:bold}
+.summary th{width:35%}
+.data th{background:#eef2ff}
+.wide td,.wide th{font-size:9px}
 </style></head><body>
 <h1>Feedback & Complaints Report</h1>
-<p class="sub">Granularity: ${granularity} &nbsp;|&nbsp; Generated: ${new Date().toLocaleString()}</p>
-<table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody><tfoot><tr>${totalCells}</tr></tfoot></table>
+<p class="sub">Generated: ${new Date().toLocaleString()} &nbsp;|&nbsp; Granularity: ${granularityLabel}</p>
+<h2>Summary</h2>
+${summaryTable}
+<h2>Complaints Created by Department (Frequency)</h2>
+${deptTable}
+<h2>Detailed Records</h2>
+${detailTable}
 </body></html>`;
 
     const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8;" });
