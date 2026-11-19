@@ -47,6 +47,9 @@ export class EthicsService {
       anonymousToken = crypto.randomUUID();
     }
 
+    const isInternal = createComplaintDto.isInternal ?? false;
+    const initialStatus = isInternal ? 'የዉስጥ ቅሬታዎች' : 'የዉጭ ቅሬታዎች';
+
     const complaint = await this.prisma.complaint.create({
       data: {
         referenceNumber,
@@ -55,7 +58,7 @@ export class EthicsService {
         anonymousToken,
         reportingChannel: createComplaintDto.reportingChannel || 'employee',
         isAnonymous: createComplaintDto.isAnonymous,
-        isInternal: createComplaintDto.isInternal ?? false,
+        isInternal,
         complainantName: createComplaintDto.isAnonymous ? null : createComplaintDto.complainantName,
         complainantEmail: createComplaintDto.isAnonymous ? null : createComplaintDto.complainantEmail,
         complainantPhone: createComplaintDto.isAnonymous ? null : createComplaintDto.complainantPhone,
@@ -72,7 +75,7 @@ export class EthicsService {
         priority: createComplaintDto.priority,
         consentDeclaration: createComplaintDto.consentDeclaration,
         consentAccuracy: createComplaintDto.consentAccuracy,
-        status: 'Submitted',
+        status: initialStatus,
         submittedAt: new Date(),
         createdBy: userId,
       },

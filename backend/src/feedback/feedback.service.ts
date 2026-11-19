@@ -31,10 +31,14 @@ export class FeedbackService {
       // Generate reference number for feedback complaints
       referenceNumber = `FCSC-${year}-${Math.floor(10000 + Math.random() * 90000)}`;
     }
-    
+
+    const isInternal = createComplaintDto.isInternal ?? false;
+    const initialStatus = isInternal ? 'የዉስጥ ቅሬታዎች' : 'የዉጭ ቅሬታዎች';
+
     const data = {
       ...createComplaintDto,
       isFeedback: true, // Add this flag to distinguish feedback
+      status: initialStatus,
       referenceNumber,
       trackingId,
       verificationSecret,
