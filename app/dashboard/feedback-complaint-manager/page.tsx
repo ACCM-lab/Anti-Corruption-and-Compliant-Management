@@ -179,8 +179,8 @@ export default function FeedbackComplaintManagerDashboardPage() {
   }, [complaintsData]);
 
   const internalExternalChartData = useMemo(() => [
-    { name: "የዉስጥ ቅሬታዎች", value: internalComplaintsCount, color: "#22c55e" },
-    { name: "የዉጭ ቅሬታዎች", value: externalComplaintsCount, color: "#3b82f6" },
+    { name: "የውስጥ ቅሬታዎች", value: internalComplaintsCount, color: "#22c55e" },
+    { name: "External Complaints", value: externalComplaintsCount, color: "#3b82f6" },
   ], [internalComplaintsCount, externalComplaintsCount]);
 
   return (

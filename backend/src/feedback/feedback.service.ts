@@ -33,7 +33,7 @@ export class FeedbackService {
     }
 
     const isInternal = createComplaintDto.isInternal ?? false;
-    const initialStatus = isInternal ? 'የዉስጥ ቅሬታዎች' : 'የዉጭ ቅሬታዎች';
+    const initialStatus = 'Submitted';
 
     const data = {
       ...createComplaintDto,

@@ -44,7 +44,7 @@ export class EthicsService {
     }
 
     const isInternal = createComplaintDto.isInternal ?? false;
-    const initialStatus = isInternal ? 'የዉስጥ ቅሬታዎች' : 'የዉጭ ቅሬታዎች';
+    const initialStatus = 'Submitted';
 
     const complaint = await this.prisma.antiCorruptionReport.create({
       data: {

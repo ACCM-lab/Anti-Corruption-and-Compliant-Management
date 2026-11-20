@@ -208,7 +208,7 @@ function FeedbackComplaintsListContent() {
                   <SelectContent>
                     <SelectItem value="all">All Types</SelectItem>
                     <SelectItem value="internal">የውስጥ ቅሬታዎች</SelectItem>
-                    <SelectItem value="external">የዉጭ ቅሬታዎች</SelectItem>
+                    <SelectItem value="external">External Complaints</SelectItem>
                   </SelectContent>
                 </Select>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>

@@ -140,7 +140,7 @@ export default function ExternalComplaintsPage() {
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Dashboard
             </Button>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">የዉጭ ቅሬታዎች</h1>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">External Complaints</h1>
             <p className="text-gray-600">Guest complaints from external visitors</p>
           </div>
 
