@@ -456,15 +456,26 @@ function LoginPageInner() {
                   disabled={loading}
                   style={{
                     flex: 1,
-                    height: 48,
+                    minWidth: 0,
+                    width: "auto",
+                    height: isSmallMobile ? "auto" : 48,
+                    minHeight: 48,
+                    padding: isSmallMobile ? "8px 6px" : "0 12px",
                     borderRadius: 8,
                     border: "none",
                     background: loading ? "#94A3B8" : "#1264D8",
                     color: "#FFFFFF",
-                    fontWeight: 700,
-                    fontSize: 15,
+                    fontWeight: 600,
+                    fontSize: isSmallMobile ? 12 : 14,
+                    whiteSpace: "normal",
+                    overflowWrap: "break-word",
+                    textAlign: "center",
+                    lineHeight: 1.2,
                     cursor: loading ? "not-allowed" : "pointer",
                     transition: "background 0.2s",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                   onMouseOver={(e) => !loading && (e.currentTarget.style.background = "#0E4FA8")}
                   onMouseOut={(e) => !loading && (e.currentTarget.style.background = "#1264D8")}
