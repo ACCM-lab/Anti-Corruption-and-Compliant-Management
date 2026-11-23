@@ -458,6 +458,50 @@ export class EthicsController {
     return this.ethicsService.downloadPolicy(id, res);
   }
 
+  // Policy Engagement Endpoints
+  @Post('policies/:id/like')
+  @ApiOperation({ summary: 'Like or unlike a policy' })
+  @ApiResponse({ status: 200, description: 'Like toggled successfully' })
+  async likePolicy(@Param('id') id: string, @Request() req) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.ethicsService.likePolicy(id, userId);
+  }
+
+  @Post('policies/:id/comments')
+  @ApiOperation({ summary: 'Add a comment to a policy' })
+  @ApiResponse({ status: 201, description: 'Comment added successfully' })
+  async addPolicyComment(
+    @Param('id') id: string,
+    @Body() body: { content: string },
+    @Request() req
+  ) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.ethicsService.addPolicyComment(id, userId, body.content);
+  }
+
+  @Get('policies/:id/comments')
+  @ApiOperation({ summary: 'Get comments for a policy' })
+  @ApiResponse({ status: 200, description: 'List of comments' })
+  async getPolicyComments(@Param('id') id: string) {
+    return this.ethicsService.getPolicyComments(id);
+  }
+
+  @Delete('policies/comments/:commentId')
+  @ApiOperation({ summary: 'Delete a policy comment' })
+  @ApiResponse({ status: 200, description: 'Comment deleted successfully' })
+  async deletePolicyComment(@Param('commentId') commentId: string, @Request() req) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.ethicsService.deletePolicyComment(commentId, userId);
+  }
+
+  @Post('policies/:id/share')
+  @ApiOperation({ summary: 'Share a policy' })
+  @ApiResponse({ status: 200, description: 'Share recorded successfully' })
+  async sharePolicy(@Param('id') id: string, @Request() req) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.ethicsService.sharePolicy(id, userId);
+  }
+
   // Declaration Endpoints
   @Post('declarations')
   @UseInterceptors(FilesInterceptor('attachments', 10))

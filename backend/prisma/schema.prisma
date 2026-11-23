@@ -178,6 +178,9 @@ model User {
   reviewedDeclarations   Declaration[]        @relation("DeclarationReviewer")
   declarations           Declaration[]
   policyAcknowledgments  PolicyAcknowledgment[]
+  policyLikes            PolicyLike[]
+  policyComments         PolicyComment[]
+  policyShares           PolicyShare[]
   trainingRegistrations  TrainingRegistration[]
   sentMessages           ComplaintMessage[]   @relation("MessageSender")
   uploadedAttachments    ComplaintAttachment[] @relation("AttachmentUploader")
@@ -942,6 +945,11 @@ model Policy {
   // Content
   description       String?  @db.Text
   
+  // Engagement
+  likeCount         Int      @default(0)
+  commentCount      Int      @default(0)
+  shareCount        Int      @default(0)
+  
   // Versioning
   previousVersionId String?
   previousVersion   Policy?  @relation("PolicyVersion", fields: [previousVersionId], references: [id])
@@ -953,10 +961,53 @@ model Policy {
   
   // Relationships
   acknowledgments   PolicyAcknowledgment[]
+  likes             PolicyLike[]
+  comments          PolicyComment[]
+  shares            PolicyShare[]
   
   @@index([status])
   @@index([policyType])
   @@index([effectiveDate])
+}
+
+model PolicyLike {
+  id        String   @id @default(cuid())
+  policyId  String
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([policyId, userId])
+  @@index([policyId])
+  @@index([userId])
+}
+
+model PolicyComment {
+  id        String   @id @default(cuid())
+  policyId  String
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([policyId])
+  @@index([userId])
+}
+
+model PolicyShare {
+  id        String   @id @default(cuid())
+  policyId  String
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sharedAt  DateTime @default(now())
+  
+  @@unique([policyId, userId])
+  @@index([policyId])
+  @@index([userId])
 }
 
 model PolicyAcknowledgment {

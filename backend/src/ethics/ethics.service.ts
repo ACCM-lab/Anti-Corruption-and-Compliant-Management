@@ -1605,6 +1605,102 @@ export class EthicsService {
     res.download(fullPath, policy.filePath.split('/').pop());
   }
 
+  // Policy Engagement: Like
+  async likePolicy(policyId: string, userId: string) {
+    const policy = await this.prisma.policy.findUnique({ where: { id: policyId } });
+    if (!policy) throw new NotFoundException('Policy not found');
+
+    const existing = await this.prisma.policyLike.findUnique({
+      where: { policyId_userId: { policyId, userId } },
+    });
+
+    if (existing) {
+      // Unlike
+      await this.prisma.policyLike.delete({ where: { id: existing.id } });
+      await this.prisma.policy.update({
+        where: { id: policyId },
+        data: { likeCount: { decrement: 1 } },
+      });
+      return { liked: false, likeCount: policy.likeCount - 1 };
+    } else {
+      // Like
+      await this.prisma.policyLike.create({ data: { policyId, userId } });
+      await this.prisma.policy.update({
+        where: { id: policyId },
+        data: { likeCount: { increment: 1 } },
+      });
+      return { liked: true, likeCount: policy.likeCount + 1 };
+    }
+  }
+
+  // Policy Engagement: Comments
+  async addPolicyComment(policyId: string, userId: string, content: string) {
+    const policy = await this.prisma.policy.findUnique({ where: { id: policyId } });
+    if (!policy) throw new NotFoundException('Policy not found');
+    if (!content || !content.trim()) throw new BadRequestException('Comment content is required');
+
+    const comment = await this.prisma.policyComment.create({
+      data: { policyId, userId, content: content.trim() },
+      include: {
+        user: { select: { id: true, firstName: true, lastName: true, email: true } },
+      },
+    });
+
+    await this.prisma.policy.update({
+      where: { id: policyId },
+      data: { commentCount: { increment: 1 } },
+    });
+
+    return comment;
+  }
+
+  async getPolicyComments(policyId: string) {
+    const policy = await this.prisma.policy.findUnique({ where: { id: policyId } });
+    if (!policy) throw new NotFoundException('Policy not found');
+
+    return this.prisma.policyComment.findMany({
+      where: { policyId },
+      include: {
+        user: { select: { id: true, firstName: true, lastName: true, email: true } },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async deletePolicyComment(commentId: string, userId: string) {
+    const comment = await this.prisma.policyComment.findUnique({ where: { id: commentId } });
+    if (!comment) throw new NotFoundException('Comment not found');
+    if (comment.userId !== userId) throw new BadRequestException('You can only delete your own comments');
+
+    await this.prisma.policyComment.delete({ where: { id: commentId } });
+    await this.prisma.policy.update({
+      where: { id: comment.policyId },
+      data: { commentCount: { decrement: 1 } },
+    });
+
+    return { success: true };
+  }
+
+  // Policy Engagement: Share
+  async sharePolicy(policyId: string, userId: string) {
+    const policy = await this.prisma.policy.findUnique({ where: { id: policyId } });
+    if (!policy) throw new NotFoundException('Policy not found');
+
+    const existing = await this.prisma.policyShare.findUnique({
+      where: { policyId_userId: { policyId, userId } },
+    });
+
+    if (!existing) {
+      await this.prisma.policyShare.create({ data: { policyId, userId } });
+      await this.prisma.policy.update({
+        where: { id: policyId },
+        data: { shareCount: { increment: 1 } },
+      });
+    }
+
+    return { shareCount: policy.shareCount + (existing ? 0 : 1) };
+  }
+
   // Declaration Management
   async createDeclaration(body: any, files: Express.Multer.File[], userId: string) {
     // Generate declaration number
