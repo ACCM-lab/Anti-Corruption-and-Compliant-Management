@@ -70,13 +70,20 @@ export default function NewPolicyPage() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to create policy');
+        let errorMsg = 'Failed to create policy';
+        try {
+          const errorData = await response.json();
+          errorMsg = errorData?.message || errorData?.error || errorMsg;
+        } catch {
+          errorMsg = `Server error (${response.status})`;
+        }
+        throw new Error(errorMsg);
       }
 
       router.push("/ethics/policies");
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error creating policy:', error);
-      alert("Failed to create policy. Please try again.");
+      alert(error?.message || "Failed to create policy. Please try again.");
     } finally {
       setLoading(false);
     }

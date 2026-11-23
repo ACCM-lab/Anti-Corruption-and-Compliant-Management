@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException, InternalServerErrorException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
 import { NotificationService } from '../common/notification.service';
@@ -1489,60 +1489,73 @@ export class EthicsService {
 
   // Policy Management
   async createPolicy(body: any, files: Express.Multer.File[], userId: string) {
-    const fs = require('fs');
-    const path = require('path');
-
-    // Generate document number
-    const year = new Date().getFullYear();
-    const count = await this.prisma.policy.count({
-      where: {
-        documentNumber: {
-          startsWith: `POL-${year}`,
+    try {
+      // Generate document number
+      const year = new Date().getFullYear();
+      const count = await this.prisma.policy.count({
+        where: {
+          documentNumber: {
+            startsWith: `POL-${year}`,
+          },
         },
-      },
-    });
-    const documentNumber = `POL-${year}-${String(count + 1).padStart(4, '0')}`;
+      });
+      const documentNumber = `POL-${year}-${String(count + 1).padStart(4, '0')}`;
 
-    // Handle file uploads
-    let filePath = null;
-    let fileSize = null;
+      // Handle file uploads
+      let filePath: string | null = null;
+      let fileSize: number | null = null;
 
-    if (files && files.length > 0) {
-      const uploadDir = path.join(process.cwd(), 'uploads', 'policies');
-      
-      // Create directory if it doesn't exist
-      if (!fs.existsSync(uploadDir)) {
-        fs.mkdirSync(uploadDir, { recursive: true });
+      if (files && files.length > 0) {
+        const uploadDir = path.join(process.cwd(), 'uploads', 'policies');
+        
+        // Create directory if it doesn't exist
+        if (!fs.existsSync(uploadDir)) {
+          fs.mkdirSync(uploadDir, { recursive: true });
+        }
+
+        // Save the first file (main document)
+        const file = files[0];
+        const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const fileName = `${documentNumber}-${safeName}`;
+        const fullPath = path.join(uploadDir, fileName);
+        
+        fs.writeFileSync(fullPath, file.buffer);
+        
+        filePath = `/uploads/policies/${fileName}`;
+        fileSize = Math.floor(file.size);
       }
 
-      // Save the first file (main document)
-      const file = files[0];
-      const fileName = `${documentNumber}-${file.originalname}`;
-      const fullPath = path.join(uploadDir, fileName);
-      
-      fs.writeFileSync(fullPath, file.buffer);
-      
-      filePath = `/uploads/policies/${fileName}`;
-      fileSize = file.size;
+      const effectiveDate = new Date(body.effectiveDate);
+      if (isNaN(effectiveDate.getTime())) {
+        throw new BadRequestException('Invalid effective date');
+      }
+
+      const policyData = {
+        documentNumber,
+        title: body.title,
+        policyType: body.category || 'Policy',
+        version: '1.0',
+        effectiveDate,
+        status: body.status || 'Draft',
+        description: body.description,
+        filePath,
+        fileSize,
+      };
+
+      const policy = await this.prisma.policy.create({
+        data: policyData,
+      });
+
+      return policy;
+    } catch (error: any) {
+      console.error('[createPolicy] Error:', error);
+      if (error instanceof BadRequestException || error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new InternalServerErrorException(
+        `Failed to create policy: ${error?.message || 'Unknown error'}`
+      );
     }
-
-    const policyData = {
-      documentNumber,
-      title: body.title,
-      policyType: body.category || 'Policy',
-      version: '1.0',
-      effectiveDate: new Date(body.effectiveDate),
-      status: body.status || 'Draft',
-      description: body.description,
-      filePath,
-      fileSize,
-    };
-
-    const policy = await this.prisma.policy.create({
-      data: policyData,
-    });
-
-    return policy;
   }
 
   async findAllPolicies(filters: {
