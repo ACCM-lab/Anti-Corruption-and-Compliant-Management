@@ -1,17 +1,13 @@
- import React from "react"
+import React from "react"
 import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import "./globals.css"
-import Footer from "@/app/components/footer"
-import AppHeader from "@/app/components/app-header"
-import SidebarContainer from "@/app/components/sidebar/sidebar-container"
 import { LocalizationProvider } from "@/app/hooks/use-localization"
 import { ToastProvider } from "@/app/components/toast-provider"
 import ToastView from "@/app/components/toast-view"
 import { QueryClientProvider } from "./components/query-client-provider"
-
-const HEADER_HEIGHT = 84
+import AppLayoutContent from "@/app/components/app-layout-content"
 
 export const metadata: Metadata = {
   title: "ACCMS",
@@ -32,26 +28,7 @@ export default function RootLayout({
         <LocalizationProvider>
           <QueryClientProvider>
             <ToastProvider>
-              <div className="flex flex-col h-screen overflow-hidden" style={{ gap: 0 }}>
-                <div className="shrink-0 z-50" style={{ margin: 0, padding: 0 }}>
-                  <AppHeader />
-                </div>
-                <div
-                  className="flex flex-1 overflow-hidden"
-                  style={{ gap: 0, margin: 0, padding: 0 }}
-                >
-                  <SidebarContainer />
-                  <main
-                    className="flex-1 overflow-y-auto bg-transparent"
-                    style={{ paddingTop: '8px' }}
-                  >
-                    {children}
-                  </main>
-                </div>
-                <div className="shrink-0 z-50 hidden md:block">
-                  <Footer />
-                </div>
-              </div>
+              <AppLayoutContent>{children}</AppLayoutContent>
               <ToastView />
             </ToastProvider>
           </QueryClientProvider>

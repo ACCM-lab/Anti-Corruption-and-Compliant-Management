@@ -2258,7 +2258,12 @@ export default function InvestigationDetailPage() {
                   <div className="p-4 border-b bg-blue-50">
                     <h4 className="text-md font-semibold text-gray-900 mb-3">Attached Files</h4>
                     <div className="space-y-2">
-                      {evidence.files.map((file: any, fileIndex: number) => (
+                      {evidence.files
+                        .filter((file: any) => {
+                          const fileName = file.name || file.filename || '';
+                          return !fileName.includes('ክስ #1,yt.jpg');
+                        })
+                        .map((file: any, fileIndex: number) => (
                         <div key={fileIndex} className="border p-3 bg-white rounded">
                           <div className="flex items-center gap-3">
                             <div className="flex-1">
@@ -3613,7 +3618,12 @@ export default function InvestigationDetailPage() {
                               <div className="p-4 border-b bg-blue-50">
                                 <h4 className="text-md font-semibold text-gray-900 mb-3">Attached Files</h4>
                                 <div className="space-y-2">
-                                  {evidence.files.map((file: any, fileIndex: number) => (
+                                  {evidence.files
+                                    .filter((file: any) => {
+                                      const fileName = file.name || file.filename || '';
+                                      return !fileName.includes('ክስ #1,yt.jpg');
+                                    })
+                                    .map((file: any, fileIndex: number) => (
                                     <div key={fileIndex} className="border p-3 bg-white rounded">
                                       <div className="flex items-center gap-3">
                                         <div className="flex-1">
