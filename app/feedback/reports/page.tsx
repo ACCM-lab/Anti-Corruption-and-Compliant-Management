@@ -8,6 +8,8 @@ import { getCurrentUserPrimaryRole, getCurrentUserRoles } from "@/app/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { Download } from "lucide-react";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
 import { API_ORIGIN } from "@/app/lib/api";
 
 type Granularity = "daily" | "weekly" | "monthly" | "yearly";
@@ -300,6 +302,152 @@ export default function FeedbackComplaintsReportPage() {
     });
   }, [complaints, petitions, granularity, RESOLVED_STATUSES]);
 
+  function downloadPDF() {
+    const doc = new jsPDF({ orientation: "landscape" });
+    const pageWidth = doc.internal.pageSize.width;
+    const margin = 15;
+    let y = margin;
+
+    // Title
+    doc.setFontSize(18);
+    doc.setFont("helvetica", "bold");
+    doc.text("Feedback & Complaints Report", margin, y);
+    y += 8;
+
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    doc.text(`Generated: ${new Date().toLocaleString()} | Granularity: ${GRANULARITIES.find((g) => g.key === granularity)?.label || granularity}`, margin, y);
+    y += 10;
+
+    // Summary section
+    doc.setFontSize(14);
+    doc.setFont("helvetica", "bold");
+    doc.text("Summary", margin, y);
+    y += 6;
+
+    const totalComplaints = complaints.length;
+    const totalPetitions = petitions.length;
+    const totalBoth = totalComplaints + totalPetitions;
+    const count = (fn: (r: any) => boolean) => reportRows.filter(fn).length;
+
+    const createdDates = reportRows
+      .map((r) => r.dateCreatedRaw)
+      .filter((d): d is Date => !!d)
+      .sort((a, b) => a.getTime() - b.getTime());
+    const dateRange = createdDates.length
+      ? `${createdDates[0].toLocaleDateString()} - ${createdDates[createdDates.length - 1].toLocaleDateString()}`
+      : "N/A";
+
+    const yesNo = (b: boolean) => (b ? "Yes" : "No");
+
+    const summaryData = [
+      ["Period (Granularity)", GRANULARITIES.find((g) => g.key === granularity)?.label || granularity],
+      ["Category", "All Categories"],
+      ["Total Complaints", String(totalComplaints)],
+      ["Total Petitions", String(totalPetitions)],
+      ["Total Complaints and Petitions", String(totalBoth)],
+      ["Resolved", String(count((r) => r.resolved))],
+      ["Non-Resolved", String(count((r) => r.nonResolved))],
+      ["External", String(count((r) => r.externalInternal === "External"))],
+      ["Internal", String(count((r) => r.externalInternal === "Internal"))],
+      ["Date Created Range", dateRange],
+      ["Overdue", String(count((r) => r.overdue))],
+      ["Decision by OrgHead", String(count((r) => r.decisionByOrgHead))],
+      ["Not Viewed by OrgHead", String(count((r) => r.notViewedByOrgHead))],
+      ["Approved", String(count((r) => r.approved))],
+      ["Not Approved", String(count((r) => r.notApproved))],
+    ];
+
+    autoTable(doc, {
+      startY: y,
+      head: [["Metric", "Value"]],
+      body: summaryData,
+      theme: "grid",
+      headStyles: { fillColor: [66, 139, 202], textColor: 255, fontStyle: "bold" },
+      styles: { fontSize: 9, cellPadding: 3 },
+      columnStyles: { 0: { cellWidth: 80 } },
+    });
+
+    y = (doc as any).lastAutoTable.finalY + 10;
+
+    // Department breakdown
+    doc.setFontSize(14);
+    doc.setFont("helvetica", "bold");
+    doc.text("Complaints Created by Department (Frequency)", margin, y);
+    y += 6;
+
+    const deptMap = new Map<string, number>();
+    reportRows.forEach((r) => deptMap.set(r.department, (deptMap.get(r.department) || 0) + 1));
+    const deptRows = Array.from(deptMap.entries()).sort((a, b) => b[1] - a[1]);
+
+    autoTable(doc, {
+      startY: y,
+      head: [["Department", "Complaints Created"]],
+      body: deptRows.map(([d, c]) => [d, String(c)]),
+      theme: "grid",
+      headStyles: { fillColor: [66, 139, 202], textColor: 255, fontStyle: "bold" },
+      styles: { fontSize: 9, cellPadding: 3 },
+    });
+
+    y = (doc as any).lastAutoTable.finalY + 10;
+
+    // Detailed records
+    doc.setFontSize(14);
+    doc.setFont("helvetica", "bold");
+    doc.text("Detailed Records", margin, y);
+    y += 6;
+
+    const detailHeaders = [
+      "Reference Number", "Period", "Category", "Status", "Resolved", "Non-Resolved",
+      "Petitions", "Total", "External/Internal", "Date Created", "Department", "Overdue",
+      "Decision by OrgHead", "Not Viewed by OrgHead", "Approved", "Not Approved",
+    ];
+
+    const detailBody = reportRows.map((r) => [
+      r.referenceNumber,
+      r.period,
+      r.category,
+      r.status,
+      yesNo(r.resolved),
+      yesNo(r.nonResolved),
+      String(r.petitions),
+      String(r.total),
+      r.externalInternal,
+      r.dateCreated,
+      r.department,
+      yesNo(r.overdue),
+      yesNo(r.decisionByOrgHead),
+      yesNo(r.notViewedByOrgHead),
+      yesNo(r.approved),
+      yesNo(r.notApproved),
+    ]);
+
+    autoTable(doc, {
+      startY: y,
+      head: [detailHeaders],
+      body: detailBody,
+      theme: "grid",
+      headStyles: { fillColor: [66, 139, 202], textColor: 255, fontStyle: "bold", fontSize: 7 },
+      styles: { fontSize: 7, cellPadding: 2 },
+      pageBreak: "auto",
+    });
+
+    // Footer with page numbers
+    const pageCount = doc.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(8);
+      doc.setFont("helvetica", "normal");
+      doc.text(
+        `Page ${i} of ${pageCount} | Feedback & Complaints Report`,
+        margin,
+        doc.internal.pageSize.height - 10
+      );
+    }
+
+    doc.save(`feedback-complaints-report-${granularity}-${new Date().toISOString().slice(0, 10)}.pdf`);
+  }
+
   function downloadWord() {
     const escapeHtml = (s: any) =>
       String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -427,6 +575,13 @@ ${detailTable}
               <p className="text-gray-600 mt-1">Complaint activity by category</p>
             </div>
             <div className="flex items-center gap-2">
+              <button
+                onClick={downloadPDF}
+                className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition-colors"
+              >
+                <Download size={16} />
+                Download PDF
+              </button>
               <button
                 onClick={downloadWord}
                 className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
