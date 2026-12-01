@@ -855,53 +855,112 @@ export default function InvestigationDetailPage() {
   const handleDownloadWord = async () => {
     if (!investigation) return;
 
+    // Helper function to safely get string value
+    const getString = (value: any): string => {
+      if (value === null || value === undefined) return 'N/A';
+      if (typeof value === 'string') return value;
+      if (typeof value === 'object' && value !== null) {
+        if ('firstName' in value && 'lastName' in value) {
+          return `${value.firstName} ${value.lastName}`;
+        }
+        if ('name' in value) return value.name;
+        if ('title' in value) return value.title;
+      }
+      return String(value);
+    };
+
+    // Helper function to format date
+    const formatDate = (dateStr: string | undefined | null): string => {
+      if (!dateStr) return 'N/A';
+      try {
+        const date = new Date(dateStr);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      } catch {
+        return dateStr;
+      }
+    };
+
     // Parse findings if JSON
-    let parsedFindings = null;
+    let parsedFindings: any[] = [];
     if (investigation.findings) {
       try {
-        parsedFindings = typeof investigation.findings === 'string' ? JSON.parse(investigation.findings) : investigation.findings;
+        const parsed = typeof investigation.findings === 'string' 
+          ? JSON.parse(investigation.findings) 
+          : investigation.findings;
+        if (Array.isArray(parsed)) {
+          parsedFindings = parsed;
+        } else if (typeof parsed === 'object' && parsed !== null) {
+          parsedFindings = [parsed];
+        }
       } catch (e) {
         // Keep as string if not valid JSON
+        parsedFindings = [{ proposedFinding: investigation.findings }];
       }
     }
 
-    const investigatorName = typeof investigation.assignedInvestigator === 'object' 
-      ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}` 
-      : investigation.assignedInvestigator || 'N/A';
-
     // Extract data for template
-    const complainantName = investigation.complaint?.complainantName || investigation.report?.complainantName || 'N/A';
-    const allegationDescription = investigation.complaint?.description || investigation.report?.description || 'N/A';
-    const allegationDate = investigation.startDate ? new Date(investigation.startDate).toISOString().split('T')[0] : 'N/A';
-    const reportDate = new Date().toISOString().split('T')[0];
+    const complainantName = getString(
+      investigation.complaint?.complainantName || 
+      investigation.report?.complainantName || 
+      'N/A'
+    );
+    const allegationDescription = getString(
+      investigation.complaint?.description || 
+      investigation.report?.description || 
+      'N/A'
+    );
+    const allegationDate = formatDate(
+      investigation.complaint?.incidentDate || 
+      investigation.report?.incidentDate || 
+      investigation.startDate
+    );
+    const reportDate = formatDate(new Date().toISOString());
+    const investigatorName = getString(investigation.assignedInvestigator);
+    const supervisorName = getString(investigation.assignedSupervisor);
+    const caseNumber = investigation.caseNumber || 'N/A';
+    const category = investigation.category || 'N/A';
+    const priority = investigation.priority || 'N/A';
+    const status = investigation.status || 'N/A';
+    const scope = getString(investigation.scope);
+    const objectives = getString(investigation.objectives);
+    const investigationPlan = getString(investigation.investigationPlan);
+    const decision = getString(investigation.decision);
+    const recommendation = getString(investigation.recommendation);
+    const outcome = getString(investigation.outcome);
+    const reviewerName = getString(investigation.reviewerName);
+    const reviewDate = formatDate(investigation.reviewDate);
 
     // Build document children with Ethiopian anti-corruption template
     const docChildren: any[] = [
+      // Header Section
       new Paragraph({
-        text: "የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)",
+        text: "የፌዴራል ሲቪል ሰርቪስ ኮሚሽን",
         heading: HeadingLevel.HEADING_1,
         alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        text: "የሥነምግባርና ፀረ-ሙስና ዳይሬክቶሬት",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        text: "የምርመራ ሪፖርት",
+        heading: HeadingLevel.HEADING_2,
+        alignment: AlignmentType.CENTER,
         spacing: { after: 200 }
-      }),
-      new Paragraph({
-        text: "Federal Civil Service Commission",
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        text: "የስነ-ምግባር መከታተያ ክፍል",
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
       }),
       new Paragraph({
         text: "ጥብቅ ሚስጥር (CONFIDENTIAL)",
-        alignment: AlignmentType.CENTER,
+        alignment: AlignmentType.RIGHT,
         spacing: { after: 200 }
       }),
+
+      // Case Information Table
       new Paragraph({
         children: [
           new TextRun({ text: "መዝገብ ቁጥር፡- ", bold: true }),
-          new TextRun(investigation.caseNumber || 'N/A')
+          new TextRun(caseNumber)
         ],
         spacing: { after: 100 }
       }),
@@ -915,7 +974,7 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "ለ፡- ", bold: true }),
-          new TextRun("[የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር]")
+          new TextRun("[የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር] ለሌላ አካል")
         ],
         spacing: { after: 400 }
       }),
@@ -927,13 +986,14 @@ export default function InvestigationDetailPage() {
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
-        text: investigation.findings || "[የአጭር መግቢያ ጽሑፍ እዚህ ይጻፋል]",
+        text: investigation.findings || 
+              `በቀን ${allegationDate} በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።`,
         spacing: { after: 400 }
       }),
 
       // 2. Summary of Allegation
       new Paragraph({
-        text: "2. የጥቆማው ዝርዝር (Summary of Allegation)",
+        text: "2. የጥቆማው ዝርዝል (Summary of Allegation)",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
@@ -968,21 +1028,25 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "የተመረመሩ ሰነዶች ዝርዝር፡- ", bold: true }),
-          new TextRun("[የሰነዶች ዝርዝር]")
+          new TextRun(investigation.evidence && investigation.evidence.length > 0 
+            ? investigation.evidence.map((e: any) => e.title || e.name || 'Document').join(', ')
+            : '[የሰነዶች ዝርዝር]')
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "ቃላቸውን የሰጡ ምስክሮች ብዛት፡- ", bold: true }),
-          new TextRun("___________")
+          new TextRun(investigation.activities && investigation.activities.length > 0 
+            ? String(investigation.activities.filter((a: any) => a.type === 'interview' || a.type === 'witness').length)
+            : '___________')
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ፡- ", bold: true }),
-          new TextRun("[የተጠርጣሪው ምላሽ]")
+          new TextRun(investigation.findings || '[የተጠርጣሪው ምላሽ]')
         ],
         spacing: { after: 400 }
       }),
@@ -996,13 +1060,19 @@ export default function InvestigationDetailPage() {
     ];
 
     // Add findings from parsed data
-    if (parsedFindings && Array.isArray(parsedFindings) && parsedFindings.length > 0) {
-      parsedFindings.forEach((finding, index) => {
+    if (parsedFindings.length > 0) {
+      parsedFindings.forEach((finding: any, index: number) => {
+        const findingText = finding.proposedFinding || 
+                           finding.factsEstablished || 
+                           finding.description || 
+                           finding.finding || 
+                           JSON.stringify(finding);
+        
         docChildren.push(
           new Paragraph({
             children: [
               new TextRun({ text: `ግኝት ${index + 1}፡- `, bold: true }),
-              new TextRun(finding.proposedFinding || finding.factsEstablished || 'N/A')
+              new TextRun(findingText)
             ],
             spacing: { after: 100 }
           })
@@ -1024,15 +1094,20 @@ export default function InvestigationDetailPage() {
       );
     }
 
-    docChildren.push(
-      new Paragraph({
-        children: [
-          new TextRun({ text: "የተጠርጣሪው መከላከያ፡- ", bold: true }),
-          new TextRun("[የተጠርጣሪው መከላከያ]")
-        ],
-        spacing: { after: 400 }
-      }),
+    // Add suspect's defense if available
+    if (investigation.findings && typeof investigation.findings === 'string' && investigation.findings.includes('defense')) {
+      docChildren.push(
+        new Paragraph({
+          children: [
+            new TextRun({ text: "የተጠርጣሪው መከላከያ፡- ", bold: true }),
+            new TextRun("[የተጠርጣሪው መከላከያ]")
+          ],
+          spacing: { after: 400 }
+        })
+      );
+    }
 
+    docChildren.push(
       // 5. Conclusion
       new Paragraph({
         text: "5. ማጠቃለያ (Conclusion)",
@@ -1040,7 +1115,8 @@ export default function InvestigationDetailPage() {
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
-        text: investigation.decision || investigation.recommendation || "[የማጠቃለያ ጽሑፍ]",
+        text: decision !== 'N/A' ? decision : 
+              `ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል።`,
         spacing: { after: 400 }
       }),
 
@@ -1053,14 +1129,15 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "እርምጃ 1 (በግለሰቡ ላይ)፡- ", bold: true }),
-          new TextRun(investigation.recommendation || "[የመጀመሪያ እርምጃ]")
+          new TextRun(recommendation !== 'N/A' ? recommendation : 
+                     "በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]")
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "እርምጃ 2 (በአሰራር ላይ)፡- ", bold: true }),
-          new TextRun("[ሁለተኛ እርምጃ]")
+          new TextRun("ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]")
         ],
         spacing: { after: 400 }
       }),
@@ -1122,7 +1199,7 @@ export default function InvestigationDetailPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Investigation_Report_${investigation.caseNumber}_${new Date().toISOString().split('T')[0]}.docx`;
+    link.download = `Investigation_Report_${caseNumber}_${new Date().toISOString().split('T')[0]}.docx`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
