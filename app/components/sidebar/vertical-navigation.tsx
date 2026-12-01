@@ -238,6 +238,24 @@ export default function VerticalNavigation() {
             <BookOpen size={18} />
             <span style={{ flex: 1, fontSize: 15 }}>Ethics and Policies</span>
           </div>
+
+          {(isEthicsOfficer || isEthicsAntiCorruption || isAdmin) && (
+            <div
+              onClick={() => router.push("/ethics/reports")}
+              style={{
+                width: "100%",
+                color: "white",
+                padding: "12px 16px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <FileText size={18} />
+              <span style={{ flex: 1, fontSize: 15 }}>Investigation Report</span>
+            </div>
+          )}
         </div>
 
         {/* Admin Sections */}
