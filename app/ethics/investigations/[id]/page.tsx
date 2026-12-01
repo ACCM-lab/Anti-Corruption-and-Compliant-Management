@@ -1475,7 +1475,7 @@ export default function InvestigationDetailPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <Scale className="w-5 h-5" />
-            ግኝትና ግምገማ
+            4. የምርመራው ግኝቶች (Findings)
           </h2>
           <div className="flex gap-2">
             {canAdd && !showApprovedFindings && (
@@ -1918,7 +1918,7 @@ export default function InvestigationDetailPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <Search className="w-5 h-5" />
-            የጥቆማ ክስ ዝርዝር
+            2. የጥቆማው ዝርዝል (Summary of Allegation)
           </h2>
           <div className="flex gap-2">
             {canAdd && (
@@ -1974,7 +1974,7 @@ export default function InvestigationDetailPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="text-gray-500">ዝርዝር</p>
+                    <p className="text-gray-500">የቀረበው ክስ</p>
                     {isEditing ? (
                       <textarea
                         className="w-full px-2 py-1 border rounded"
@@ -1987,7 +1987,7 @@ export default function InvestigationDetailPage() {
                     )}
                   </div>
                   <div>
-                    <p className="text-gray-500">Person/Office Concerned</p>
+                    <p className="text-gray-500">ተጠርጣሪው ግለሰብ/ክፍል</p>
                     {isEditing ? (
                       <Input
                         className="w-full"
@@ -1999,7 +1999,7 @@ export default function InvestigationDetailPage() {
                     )}
                   </div>
                   <div>
-                    <p className="text-gray-500">ጉዳዩ የተፈጠረበት ቀን</p>
+                    <p className="text-gray-500">ጥቆማው የቀረበበት ቀን</p>
                     {isEditing ? (
                       <Input
                         type="date"
@@ -2109,7 +2109,7 @@ export default function InvestigationDetailPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <FileCheck className="w-5 h-5" />
-            የማስረጃ ዝርዝር
+            3. የተከናወኑ የምርመራ ሂደቶች (Methodology)
           </h2>
           <div className="flex gap-2">
             {canAdd && (
@@ -2210,7 +2210,7 @@ export default function InvestigationDetailPage() {
                 {/* Description and Details Section */}
                 <div className="p-4 space-y-4">
                   <div className="border p-4 rounded bg-white">
-                    <h4 className="text-md font-semibold text-gray-900 mb-2">ዝርዝር / Description</h4>
+                    <h4 className="text-md font-semibold text-gray-900 mb-2">የተመረመሩ ሰነዶች ዝርዝር</h4>
                     {isEditing ? (
                       <textarea
                         className="w-full px-2 py-1 border rounded text-sm"
@@ -3039,13 +3039,36 @@ export default function InvestigationDetailPage() {
             {/* Findings */}
             <FindingsTab investigation={investigation} />
 
+            {/* Conclusion */}
+            {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.decision && (
+              <div className="border rounded-lg p-6 bg-green-50">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                    <CheckCircle className="w-5 h-5" />
+                    5. ማጠቃለያ (Conclusion)
+                  </h2>
+                  <Badge className="bg-green-100 text-green-800">
+                    {investigation.status}
+                  </Badge>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ማጠቃለያ
+                    </label>
+                    <p className="text-gray-900 whitespace-pre-wrap">{investigation.decision}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Investigator's Recommendations */}
             {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.recommendation && (
               <div className="border rounded-lg p-6 bg-blue-50">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                     <ClipboardList className="w-5 h-5" />
-                    Investigator's Recommendations
+                    6. የውሳኔ ሀሳቦች (Recommendations)
                   </h2>
                   <Badge className="bg-blue-100 text-blue-800">
                     {investigation.status}
@@ -3054,14 +3077,14 @@ export default function InvestigationDetailPage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Recommendation
+                      እርምጃ 1 (በግለሰቡ ላይ)
                     </label>
                     <p className="text-gray-900 whitespace-pre-wrap">{investigation.recommendation}</p>
                   </div>
                   {investigation.decision && (
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Decision
+                        እርምጃ 2 (በአሰራር ላይ)
                       </label>
                       <p className="text-gray-900 whitespace-pre-wrap">{investigation.decision}</p>
                     </div>
@@ -3069,11 +3092,49 @@ export default function InvestigationDetailPage() {
                   {investigation.outcome && (
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Outcome
+                        ዉጤት
                       </label>
                       <Badge className="bg-green-100 text-green-800">{investigation.outcome}</Badge>
                     </div>
                   )}
+                </div>
+              </div>
+            )}
+
+            {/* Attachments */}
+            {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.evidence && investigation.evidence.length > 0 && (
+              <div className="border rounded-lg p-6 bg-purple-50">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                    <FolderOpen className="w-5 h-5" />
+                    7. አባሪዎች (Attachments)
+                  </h2>
+                  <Badge className="bg-purple-100 text-purple-800">
+                    {investigation.evidence.length} files
+                  </Badge>
+                </div>
+                <div className="space-y-2">
+                  {investigation.evidence.map((file: any, index: number) => (
+                    <div key={index} className="flex items-center justify-between p-3 bg-white rounded border">
+                      <div className="flex items-center gap-3">
+                        <FileText className="w-5 h-5 text-gray-400" />
+                        <div>
+                          <p className="font-medium text-gray-900">{file.fileName || file.name || `File ${index + 1}`}</p>
+                          <p className="text-sm text-gray-500">{file.fileType || file.type || 'Document'}</p>
+                        </div>
+                      </div>
+                      {file.url && (
+                        <a
+                          href={`${API_ORIGIN}${file.url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                        >
+                          View
+                        </a>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
