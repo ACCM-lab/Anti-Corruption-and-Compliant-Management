@@ -932,27 +932,26 @@ export default function InvestigationDetailPage() {
 
     // Build document children with Ethiopian anti-corruption template
     const docChildren: any[] = [
-      // Header Section
+      // Header Section - matching template exactly
       new Paragraph({
-        text: "የፌዴራል ሲቪል ሰርቪስ ኮሚሽን",
+        text: "የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)",
         heading: HeadingLevel.HEADING_1,
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        text: "የሥነምግባርና ፀረ-ሙስና ዳይሬክቶሬት",
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        text: "የምርመራ ሪፖርት",
-        heading: HeadingLevel.HEADING_2,
         alignment: AlignmentType.CENTER,
         spacing: { after: 200 }
       }),
       new Paragraph({
+        text: "[የተቋሙ ስም]",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        text: "የስነ-ምግባር መከታተያ ክፍል",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
         text: "ጥብቅ ሚስጥር (CONFIDENTIAL)",
-        alignment: AlignmentType.RIGHT,
+        alignment: AlignmentType.CENTER,
         spacing: { after: 200 }
       }),
 
