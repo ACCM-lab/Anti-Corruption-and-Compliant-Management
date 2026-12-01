@@ -1107,7 +1107,7 @@ export default function InvestigationDetailPage() {
         ],
         spacing: { before: 600 }
       })
-    ];
+    );
 
     // Create document
     const doc = new Document({
