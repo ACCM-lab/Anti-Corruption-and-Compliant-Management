@@ -205,6 +205,34 @@ export default function InvestigationDetailPage() {
     responseMessage: "",
     followUpActions: ""
   });
+  const [showInvestigationReportModal, setShowInvestigationReportModal] = useState(false);
+  const [investigationReportData, setInvestigationReportData] = useState({
+    // Section 1: Executive Summary
+    executiveSummary: "",
+    // Section 2: Summary of Allegation
+    allegationDate: "",
+    accusedPerson: "",
+    allegationDescription: "",
+    // Section 3: Methodology
+    documentsExamined: "",
+    witnessesCount: "",
+    accusedResponse: "",
+    // Section 4: Findings
+    findings1: "",
+    findings2: "",
+    accusedDefense: "",
+    // Section 5: Conclusion
+    conclusion: "",
+    // Section 6: Recommendations
+    recommendation1: "",
+    recommendation2: "",
+    // Section 7: Attachments
+    attachments: "",
+    // Signature
+    preparedBy: "",
+    signature: "",
+    date: ""
+  });
   const [messages, setMessages] = useState<any[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
@@ -744,6 +772,55 @@ export default function InvestigationDetailPage() {
 
   const handleCaseDetailsCancel = () => {
     setIsEditingCaseDetails(false);
+  };
+
+  const handleInvestigationReportSubmit = async () => {
+    if (!investigation) return;
+
+    try {
+      const token = readToken();
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, { credentials: "include",
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          executiveSummary: investigationReportData.executiveSummary,
+          allegationDate: investigationReportData.allegationDate,
+          accusedPerson: investigationReportData.accusedPerson,
+          allegationDescription: investigationReportData.allegationDescription,
+          documentsExamined: investigationReportData.documentsExamined,
+          witnessesCount: investigationReportData.witnessesCount,
+          accusedResponse: investigationReportData.accusedResponse,
+          findings1: investigationReportData.findings1,
+          findings2: investigationReportData.findings2,
+          accusedDefense: investigationReportData.accusedDefense,
+          conclusion: investigationReportData.conclusion,
+          recommendation1: investigationReportData.recommendation1,
+          recommendation2: investigationReportData.recommendation2,
+          attachments: investigationReportData.attachments,
+          preparedBy: investigationReportData.preparedBy,
+          signature: investigationReportData.signature,
+          date: investigationReportData.date,
+          status: 'Report Submitted'
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        console.error('Investigation report submission failed:', errorData);
+        throw new Error(errorData.message || 'Failed to submit investigation report');
+      }
+
+      const updatedInvestigation = await response.json();
+      setInvestigation(updatedInvestigation);
+      setShowInvestigationReportModal(false);
+      alert('Investigation report submitted successfully');
+    } catch (error) {
+      console.error('Error submitting investigation report:', error);
+      alert(error instanceof Error ? error.message : 'Failed to submit investigation report');
+    }
   };
 
   const handleCloseSubmit = async () => {
@@ -2927,6 +3004,15 @@ export default function InvestigationDetailPage() {
                   Close Case & Send Response
                 </Button>
               )}
+              {isInvestigator() && investigation?.status === "Under Investigation" && (
+                <Button
+                  onClick={() => setShowInvestigationReportModal(true)}
+                  className="gap-2"
+                >
+                  <FileText className="w-4 h-4" />
+                  Create Investigation Report
+                </Button>
+              )}
             </div>
           </div>
 
@@ -3959,6 +4045,247 @@ export default function InvestigationDetailPage() {
                     </div>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* Investigation Report Modal - Ethiopian Anti-Corruption Template */}
+          {showInvestigationReportModal && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+              <div className="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold">የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)</h3>
+                  <Button variant="ghost" size="sm" onClick={() => setShowInvestigationReportModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                <p className="text-sm text-gray-600 mb-4">
+                  Create investigation report for case:{" "}
+                  <span className="font-medium">{investigation?.caseNumber}</span>
+                </p>
+                
+                <div className="space-y-6">
+                  {/* Section 1: Executive Summary */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">1. አጭር መግቢያ (Executive Summary)</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Executive Summary</label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={4}
+                        value={investigationReportData.executiveSummary}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, executiveSummary: e.target.value})}
+                        placeholder="በቀን [ቀን] በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section 2: Summary of Allegation */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">2. የጥቆማው ዝርዝል (Summary of Allegation)</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ጥቆማው የቀረበበት ቀን</label>
+                        <Input
+                          type="date"
+                          className="w-full"
+                          value={investigationReportData.allegationDate}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, allegationDate: e.target.value})}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ተጠርጣሪው ግለሰብ/ክፍል</label>
+                        <Input
+                          className="w-full"
+                          value={investigationReportData.accusedPerson}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedPerson: e.target.value})}
+                          placeholder="ተጠርጣሪው ግለሰብ/ክፍል"
+                        />
+                      </div>
+                    </div>
+                    <div className="mt-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">የቀረበው ክስ</label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={3}
+                        value={investigationReportData.allegationDescription}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, allegationDescription: e.target.value})}
+                        placeholder="ጥቆማው ምን እንደሚል በአጭሩ ይገለፅ"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section 3: Methodology */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">3. የተከናወኑ የምርመራ ሂደቶች (Methodology)</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">የተመረመሩ ሰነዶች ዝርዝር</label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={2}
+                        value={investigationReportData.documentsExamined}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, documentsExamined: e.target.value})}
+                        placeholder="ለምሳሌ፡ የግዥ ሰነዶች፣ ደረሰኞች፣ ቃለ-ጉባኤዎች"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 mt-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ቃላቸውን የሰጡ ምስክሮች ብዛት</label>
+                        <Input
+                          className="w-full"
+                          value={investigationReportData.witnessesCount}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, witnessesCount: e.target.value})}
+                          placeholder="ስማቸው በሚስጥር ኮድ ተተክቶ፣ ለምሳሌ፡ ምስክር 01፣ ምስክር 02"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ</label>
+                        <Input
+                          className="w-full"
+                          value={investigationReportData.accusedResponse}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedResponse: e.target.value})}
+                          placeholder="ተጠርጣሪው የሰጠው ምላሽ"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 4: Findings */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">4. የምርመራው ግኝቶች (Findings)</h4>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 1</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={investigationReportData.findings1}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, findings1: e.target.value})}
+                          placeholder="የተገኘው እውነታ እና የሚያረጋግጠው ማስረጃ በግልፅ ይቀመጥ"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 2 (ተጨማሪ ግኝት ካለ)</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={investigationReportData.findings2}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, findings2: e.target.value})}
+                          placeholder="ተጨማሪ ግኝት ካለ"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">የተጠርጣሪው መከላከያ</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={investigationReportData.accusedDefense}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedDefense: e.target.value})}
+                          placeholder="ተጠርጣሪው ስለጉዳዩ ሲጠየቅ የሰጠው ምላሽ እና ምላሹ በማስረጃ ሲመዘን ያለው ተቀባይነት"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 5: Conclusion */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">5. ማጠቃለያ (Conclusion)</h4>
+                    <div>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={4}
+                        value={investigationReportData.conclusion}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, conclusion: e.target.value})}
+                        placeholder="ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል። (ወይም ጥፋት አለመፈፀሙ ተረጋግጧል)።"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section 6: Recommendations */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">6. የውሳኔ ሀሳቦች (Recommendations)</h4>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 1 (በግለሰቡ ላይ)</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={investigationReportData.recommendation1}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation1: e.target.value})}
+                          placeholder="በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]።"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 2 (በአሰራር ላይ)</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={investigationReportData.recommendation2}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation2: e.target.value})}
+                          placeholder="ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]።"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 7: Attachments */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">7. አባሪዎች (Attachments)</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Attachments</label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={3}
+                        value={investigationReportData.attachments}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, attachments: e.target.value})}
+                        placeholder="አባሪ ሀ፡- ኮፒ የተደረጉ የሰነድ ማስረጃዎች&#10;አባሪ ለ፡- የተጠርጣሪው የምርመራ ቃል"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Signature Section */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">Signature</h4>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም</label>
+                        <Input
+                          className="w-full"
+                          value={investigationReportData.preparedBy}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, preparedBy: e.target.value})}
+                          placeholder="ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ፊርማ</label>
+                        <Input
+                          className="w-full"
+                          value={investigationReportData.signature}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, signature: e.target.value})}
+                          placeholder="ፊርማ"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ቀን</label>
+                        <Input
+                          type="date"
+                          className="w-full"
+                          value={investigationReportData.date}
+                          onChange={(e) => setInvestigationReportData({...investigationReportData, date: e.target.value})}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 justify-end pt-4 border-t">
+                    <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
+                      Cancel
+                    </Button>
+                    <Button onClick={handleInvestigationReportSubmit}>
+                      Submit Report
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           )}
