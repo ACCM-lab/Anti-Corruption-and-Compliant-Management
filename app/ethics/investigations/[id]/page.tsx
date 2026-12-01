@@ -869,467 +869,234 @@ export default function InvestigationDetailPage() {
       ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}` 
       : investigation.assignedInvestigator || 'N/A';
 
-    // Build document children
+    // Extract data for template
+    const complainantName = investigation.complaint?.complainantName || investigation.report?.complainantName || 'N/A';
+    const allegationDescription = investigation.complaint?.description || investigation.report?.description || 'N/A';
+    const allegationDate = investigation.startDate ? new Date(investigation.startDate).toISOString().split('T')[0] : 'N/A';
+    const reportDate = new Date().toISOString().split('T')[0];
+
+    // Build document children with Ethiopian anti-corruption template
     const docChildren: any[] = [
       new Paragraph({
-        text: "ETHICS AND ANTI-CORRUPTION INVESTIGATION REPORT",
+        text: "የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)",
         heading: HeadingLevel.HEADING_1,
         alignment: AlignmentType.CENTER,
-        spacing: { after: 400 }
+        spacing: { after: 200 }
+      }),
+      new Paragraph({
+        text: "Federal Civil Service Commission",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        text: "የስነ-ምግባር መከታተያ ክፍል",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        text: "ጥብቅ ሚስጥር (CONFIDENTIAL)",
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 200 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Case Number: ", bold: true }),
+          new TextRun({ text: "መዝገብ ቁጥር፡- ", bold: true }),
           new TextRun(investigation.caseNumber || 'N/A')
         ],
-        spacing: { after: 200 }
+        spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Status: ", bold: true }),
-          new TextRun(investigation.status || 'N/A')
+          new TextRun({ text: "ሪፖርቱ የቀረበበት ቀን፡- ", bold: true }),
+          new TextRun(reportDate)
         ],
-        spacing: { after: 200 }
+        spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Category: ", bold: true }),
-          new TextRun(investigation.category || 'N/A')
+          new TextRun({ text: "ለ፡- ", bold: true }),
+          new TextRun("[የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር]")
         ],
         spacing: { after: 400 }
       }),
 
-      // Investigation ID and Case Details
+      // 1. Executive Summary
       new Paragraph({
-        text: "የምርመራ መለያ እና የጉዳይ ዝርዝሮች / Investigation ID and Case Details",
+        text: "1. አጭር መግቢያ (Executive Summary)",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 400, after: 200 }
+      }),
+      new Paragraph({
+        text: investigation.findings || "[የአጭር መግቢያ ጽሑፍ እዚህ ይጻፋል]",
+        spacing: { after: 400 }
+      }),
+
+      // 2. Summary of Allegation
+      new Paragraph({
+        text: "2. የጥቆማው ዝርዝር (Summary of Allegation)",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Case Number: ", bold: true }),
-          new TextRun(investigation.caseNumber || 'N/A')
+          new TextRun({ text: "ጥቆማው የቀረበበት ቀን፡- ", bold: true }),
+          new TextRun(allegationDate)
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Complainant Name: ", bold: true }),
-          new TextRun(investigation.complaint?.complainantName || 'N/A')
+          new TextRun({ text: "ተጠርጣሪው ግለሰብ/ክፍል፡- ", bold: true }),
+          new TextRun(complainantName)
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "Category: ", bold: true }),
-          new TextRun(investigation.category || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Status: ", bold: true }),
-          new TextRun(investigation.status || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Priority: ", bold: true }),
-          new TextRun(investigation.priority || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Assigned Investigator: ", bold: true }),
-          new TextRun(investigatorName)
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Start Date: ", bold: true }),
-          new TextRun(investigation.startDate || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Target Completion Date: ", bold: true }),
-          new TextRun(investigation.targetCompletionDate || 'N/A')
+          new TextRun({ text: "የቀረበው ክስ፡- ", bold: true }),
+          new TextRun(allegationDescription)
         ],
         spacing: { after: 400 }
       }),
 
-      // Allegation List
+      // 3. Methodology
       new Paragraph({
-        text: "የጥቆማ ክስ ዝርዝር / Allegation List",
+        text: "3. የተከናወኑ የምርመራ ሂደቶች (Methodology)",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 400, after: 200 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "የተመረመሩ ሰነዶች ዝርዝር፡- ", bold: true }),
+          new TextRun("[የሰነዶች ዝርዝር]")
+        ],
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "ቃላቸውን የሰጡ ምስክሮች ብዛት፡- ", bold: true }),
+          new TextRun("___________")
+        ],
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ፡- ", bold: true }),
+          new TextRun("[የተጠርጣሪው ምላሽ]")
+        ],
+        spacing: { after: 400 }
+      }),
+
+      // 4. Findings
+      new Paragraph({
+        text: "4. የምርመራው ግኝቶች (Findings)",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
     ];
 
-    if (allegations.length > 0) {
-      allegations.forEach((allegation, index) => {
-        docChildren.push(
-          new Paragraph({
-            text: `Allegation #${index + 1}`,
-            heading: HeadingLevel.HEADING_3,
-            spacing: { before: 200, after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Description: ", bold: true }),
-              new TextRun(allegation.description || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Person Concerned: ", bold: true }),
-              new TextRun(allegation.personConcerned || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Alleged Conduct: ", bold: true }),
-              new TextRun(allegation.allegedConduct || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Applicable Law: ", bold: true }),
-              new TextRun(allegation.applicableLaw || 'N/A')
-            ],
-            spacing: { after: 200 }
-          })
-        );
-      });
-    } else {
-      docChildren.push(
-        new Paragraph({
-          text: "No allegations recorded",
-          spacing: { after: 400 }
-        })
-      );
-    }
-
-    // Evidence List
-    docChildren.push(
-      new Paragraph({
-        text: "የማስረጃ ዝርዝር / Evidence List",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      })
-    );
-
-    if (evidenceRecords.length > 0) {
-      evidenceRecords.forEach((evidence, index) => {
-        docChildren.push(
-          new Paragraph({
-            text: `Evidence #${index + 1}`,
-            heading: HeadingLevel.HEADING_3,
-            spacing: { before: 200, after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Title: ", bold: true }),
-              new TextRun(evidence.title || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Type: ", bold: true }),
-              new TextRun(evidence.type || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Description: ", bold: true }),
-              new TextRun(evidence.description || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Source: ", bold: true }),
-              new TextRun(evidence.source || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Date Obtained: ", bold: true }),
-              new TextRun(evidence.dateObtained || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Collected By: ", bold: true }),
-              new TextRun(evidence.collectedBy || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Relevance: ", bold: true }),
-              new TextRun(evidence.relevance || 'N/A')
-            ],
-            spacing: { after: 200 }
-          })
-        );
-      });
-    } else {
-      docChildren.push(
-        new Paragraph({
-          text: "No evidence recorded",
-          spacing: { after: 400 }
-        })
-      );
-    }
-
-    // Findings and Assessment
-    docChildren.push(
-      new Paragraph({
-        text: "ግኝትና ግምገማ / Findings and Assessment",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      })
-    );
-
+    // Add findings from parsed data
     if (parsedFindings && Array.isArray(parsedFindings) && parsedFindings.length > 0) {
       parsedFindings.forEach((finding, index) => {
         docChildren.push(
           new Paragraph({
-            text: `Finding #${index + 1}`,
-            heading: HeadingLevel.HEADING_3,
-            spacing: { before: 200, after: 100 }
+            children: [
+              new TextRun({ text: `ግኝት ${index + 1}፡- `, bold: true }),
+              new TextRun(finding.proposedFinding || finding.factsEstablished || 'N/A')
+            ],
+            spacing: { after: 100 }
           })
         );
-
-        if (finding.allegationId) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Allegation ID: ", bold: true }),
-                new TextRun(finding.allegationId)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.assessmentStandard) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Assessment Standard: ", bold: true }),
-                new TextRun(finding.assessmentStandard)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.factsEstablished) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Facts Established: ", bold: true }),
-                new TextRun(finding.factsEstablished)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.supportingEvidence) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Supporting Evidence: ", bold: true }),
-                new TextRun(finding.supportingEvidence)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.contradictoryEvidence) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Contradictory Evidence: ", bold: true }),
-                new TextRun(finding.contradictoryEvidence)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.evidenceReliability) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Evidence Reliability: ", bold: true }),
-                new TextRun(finding.evidenceReliability)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.evidenceGaps) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Evidence Gaps: ", bold: true }),
-                new TextRun(finding.evidenceGaps)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.alternativeExplanations) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Alternative Explanations: ", bold: true }),
-                new TextRun(finding.alternativeExplanations)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.proposedFinding) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Proposed Finding: ", bold: true }),
-                new TextRun(finding.proposedFinding)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.reasoning) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Reasoning: ", bold: true }),
-                new TextRun(finding.reasoning)
-              ],
-              spacing: { after: 100 }
-            })
-          );
-        }
-        if (finding.investigatorRecommendation) {
-          docChildren.push(
-            new Paragraph({
-              children: [
-                new TextRun({ text: "Investigator Recommendation: ", bold: true }),
-                new TextRun(finding.investigatorRecommendation)
-              ],
-              spacing: { after: 200 }
-            })
-          );
-        }
       });
     } else if (investigation.findings) {
       docChildren.push(
         new Paragraph({
           text: investigation.findings,
-          spacing: { after: 400 }
+          spacing: { after: 100 }
         })
       );
     } else {
       docChildren.push(
         new Paragraph({
-          text: "No findings recorded",
-          spacing: { after: 400 }
+          text: "ግኝት 1፡- [የመጀመሪያ ግኝት]",
+          spacing: { after: 100 }
         })
       );
     }
 
-    // Investigation Conclusion
     docChildren.push(
       new Paragraph({
-        text: "የምርመራዉ ማጠቃለያ / Investigation Conclusion",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      }),
-      new Paragraph({
         children: [
-          new TextRun({ text: "Decision: ", bold: true }),
-          new TextRun(investigation.decision || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Recommendation: ", bold: true }),
-          new TextRun(investigation.recommendation || 'N/A')
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "Outcome: ", bold: true }),
-          new TextRun(investigation.outcome || 'N/A')
+          new TextRun({ text: "የተጠርጣሪው መከላከያ፡- ", bold: true }),
+          new TextRun("[የተጠርጣሪው መከላከያ]")
         ],
         spacing: { after: 400 }
       }),
 
-      // Findings Summary
+      // 5. Conclusion
       new Paragraph({
-        text: "ግኝት / Findings Summary",
+        text: "5. ማጠቃለያ (Conclusion)",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
-      })
-    );
+      }),
+      new Paragraph({
+        text: investigation.decision || investigation.recommendation || "[የማጠቃለያ ጽሑፍ]",
+        spacing: { after: 400 }
+      }),
 
-    if (findingsRecords.length > 0) {
-      findingsRecords.forEach((finding, index) => {
-        docChildren.push(
-          new Paragraph({
-            text: `Finding Record #${index + 1}`,
-            heading: HeadingLevel.HEADING_3,
-            spacing: { before: 200, after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Proposed Finding: ", bold: true }),
-              new TextRun(finding.proposedFinding || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Investigator Recommendation: ", bold: true }),
-              new TextRun(finding.investigatorRecommendation || 'N/A')
-            ],
-            spacing: { after: 100 }
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "Reasoning: ", bold: true }),
-              new TextRun(finding.reasoning || 'N/A')
-            ],
-            spacing: { after: 200 }
-          })
-        );
-      });
-    } else {
-      docChildren.push(
-        new Paragraph({
-          text: "No finding records",
-          spacing: { after: 400 }
-        })
-      );
-    }
+      // 6. Recommendations
+      new Paragraph({
+        text: "6. የውሳኔ ሀሳቦች (Recommendations)",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 400, after: 200 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "እርምጃ 1 (በግለሰቡ ላይ)፡- ", bold: true }),
+          new TextRun(investigation.recommendation || "[የመጀመሪያ እርምጃ]")
+        ],
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "እርምጃ 2 (በአሰራር ላይ)፡- ", bold: true }),
+          new TextRun("[ሁለተኛ እርምጃ]")
+        ],
+        spacing: { after: 400 }
+      }),
 
-    // Footer
-    docChildren.push(
+      // 7. Attachments
+      new Paragraph({
+        text: "7. አባሪዎች (Attachments)",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 400, after: 200 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "አባሪ ሀ፡- ", bold: true }),
+          new TextRun("ኮፒ የተደረጉ የሰነድ ማስረጃዎች")
+        ],
+        spacing: { after: 100 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "አባሪ ለ፡- ", bold: true }),
+          new TextRun("የተጠርጣሪው የምርመራ ቃል")
+        ],
+        spacing: { after: 400 }
+      }),
+
+      // Signature section
+      new Paragraph({
+        text: "ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡- ___________________",
+        spacing: { before: 400, after: 100 }
+      }),
+      new Paragraph({
+        text: "ፊርማ፡- _______________ ቀን፡- _______________",
+        spacing: { after: 200 }
+      }),
+
+      // Footer
       new Paragraph({
         children: [
           new TextRun({
@@ -1340,7 +1107,7 @@ export default function InvestigationDetailPage() {
         ],
         spacing: { before: 600 }
       })
-    );
+    ];
 
     // Create document
     const doc = new Document({
@@ -1355,7 +1122,7 @@ export default function InvestigationDetailPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Investigation_Report_${investigation.caseNumber}.docx`;
+    link.download = `Investigation_Report_${investigation.caseNumber}_${new Date().toISOString().split('T')[0]}.docx`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
