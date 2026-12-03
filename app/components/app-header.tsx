@@ -226,32 +226,10 @@ export default function AppHeader() {
     }
 
     try {
-      // Fetch workflow notifications (includes orghead decision notifications with type and relatedId)
-      const workflowRes = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, { credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      })
-
+      // Workflow notifications API endpoint not available - using empty notifications
+      console.log('Workflow notifications API not available, using empty notifications')
       let merged: NotificationItem[] = []
       let unread = 0
-
-      if (workflowRes.ok) {
-        const workflowJson = await workflowRes.json()
-        const workflowList: NotificationItem[] = Array.isArray(workflowJson.data)
-          ? workflowJson.data
-          : []
-        const workflowListWithSource = workflowList.map((n) => ({
-          ...n,
-          source: 'general' as const,
-          isOpen: n.isRead,
-          message: n.message,
-          type: n.type,
-          relatedId: n.relatedId,
-        }))
-        merged = [...merged, ...workflowListWithSource]
-      }
 
       // Sort newest first
       merged = merged.sort((a, b) => {

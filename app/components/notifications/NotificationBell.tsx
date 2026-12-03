@@ -71,43 +71,9 @@ export default function NotificationBell() {
     if (isFetching) return
     setIsFetching(true)
     try {
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      console.log('Fetching notifications with token:', token ? 'present' : 'missing')
-      const res = await fetch(`${API_ORIGIN}/api/workflow/user-notifications`, { credentials: "include",
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      })
-
-      console.log('Notifications response status:', res.status)
-      if (res.ok) {
-        const data = await res.json()
-        console.log('Raw notifications data:', data)
-        console.log('Data array:', data.data)
-
-        // Map the workflow notifications to the expected format
-        const mappedNotifications = (data.data || []).map((n: any) => {
-          console.log('Mapping notification:', n)
-          const mapped = {
-            id: n.id,
-            title: n.message.split(' - ')[0] || 'Notification',
-            message: n.message,
-            event: n.type || 'GENERAL',
-            isRead: n.isRead,
-            createdAt: n.createdAt,
-            type: n.type,
-            relatedId: n.relatedId,
-          }
-          console.log('Mapped notification:', mapped)
-          return mapped
-        })
-        console.log('Final mapped notifications:', mappedNotifications)
-        setNotifications(mappedNotifications)
-      } else if (res.status === 404) {
-        console.warn('Workflow notifications API endpoint not found. Using empty notifications.')
-        setNotifications([])
-      } else {
-        const errorData = await res.json()
-        console.error('Notifications error:', errorData)
-      }
+      // Workflow notifications API endpoint not available - using empty notifications
+      console.log('Workflow notifications API not available, using empty notifications')
+      setNotifications([])
     } catch (error) {
       console.error('Failed to fetch notifications:', error)
       setNotifications([])
@@ -120,24 +86,9 @@ export default function NotificationBell() {
     if (isFetching) return
     setIsFetching(true)
     try {
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      console.log('Fetching unread count with token:', token ? 'present' : 'missing')
-      const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, { credentials: "include",
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      })
-
-      console.log('Unread count response status:', res.status)
-      if (res.ok) {
-        const data = await res.json()
-        console.log('Unread count data:', data)
-        setUnreadCount(data.count || 0)
-      } else if (res.status === 404) {
-        console.warn('Unread count API endpoint not found. Using 0 count.')
-        setUnreadCount(0)
-      } else {
-        const errorData = await res.json()
-        console.error('Unread count error:', errorData)
-      }
+      // Unread count API endpoint not available - using 0 count
+      console.log('Unread count API not available, using 0 count')
+      setUnreadCount(0)
     } catch (error) {
       console.error('Failed to fetch unread count:', error)
       setUnreadCount(0)
