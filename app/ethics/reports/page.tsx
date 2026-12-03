@@ -93,7 +93,7 @@ export default function EthicsReportsPage() {
   const [investigations, setInvestigations] = useState<Investigation[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("Closed");
   const [selectedInvestigation, setSelectedInvestigation] = useState<Investigation | null>(null);
   const [showReportForm, setShowReportForm] = useState(false);
   const [userRoles, setUserRoles] = useState<string[]>([]);
@@ -464,8 +464,8 @@ export default function EthicsReportsPage() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Investigation Reports</h1>
-              <p className="text-gray-600 mt-1">Generate and download investigation reports based on Ethiopian anti-corruption template</p>
+              <h1 className="text-3xl font-bold text-gray-900">Closed Investigation Reports</h1>
+              <p className="text-gray-600 mt-1">Generate and download reports for closed investigations based on Ethiopian anti-corruption template</p>
             </div>
             {showReportForm && (
               <Button onClick={handleBack} variant="outline" className="gap-2">
@@ -493,11 +493,11 @@ export default function EthicsReportsPage() {
                   onChange={(e) => setStatusFilter(e.target.value)}
                   className="px-4 py-2 border rounded-lg bg-white"
                 >
+                  <option value="Closed">Closed</option>
                   <option value="all">All Status</option>
                   <option value="Under Investigation">Under Investigation</option>
                   <option value="Report Submitted">Report Submitted</option>
                   <option value="Under Review">Under Review</option>
-                  <option value="Closed">Closed</option>
                 </select>
               </div>
 
@@ -506,7 +506,8 @@ export default function EthicsReportsPage() {
                 {filteredInvestigations.length === 0 ? (
                   <div className="p-8 text-center text-gray-500">
                     <FileText className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                    <p>No investigations found</p>
+                    <p>No closed investigations found</p>
+                    <p className="text-sm mt-1">Closed investigations will appear here for report generation</p>
                   </div>
                 ) : (
                   <table className="w-full">
