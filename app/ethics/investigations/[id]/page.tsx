@@ -38,6 +38,11 @@ interface Investigation {
   investigationPlan?: string;
   activities?: any[];
   evidence?: any[];
+  createdAt?: string;
+  submittingInstitution?: string;
+  institution?: string;
+  complaintContent?: string;
+  complaintType?: string;
   report?: {
     id: string;
     referenceNumber: string;
@@ -3297,7 +3302,7 @@ export default function InvestigationDetailPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       የጥቆማው ዝርዝር (Complaint Details)
                     </label>
-                    <p className="text-gray-900">{investigation?.description || 'N/A'}</p>
+                    <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -3309,7 +3314,7 @@ export default function InvestigationDetailPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       የጥቆማ ይዘት (Complaint Content)
                     </label>
-                    <p className="text-gray-900">{investigation?.complaintContent || investigation?.description || 'N/A'}</p>
+                    <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -3558,14 +3563,14 @@ export default function InvestigationDetailPage() {
                         />
                         {activity.attachments.length > 0 && (
                           <div className="mt-2 space-y-1">
-                            {activity.attachments.map((file, fileIndex) => (
+                            {activity.attachments.map((file: File, fileIndex: number) => (
                               <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
                                 <span>{file.name}</span>
                                 <button
                                   type="button"
                                   onClick={() => {
                                     const updated = [...investigationActivities];
-                                    updated[index].attachments = updated[index].attachments.filter((_, i) => i !== fileIndex);
+                                    updated[index].attachments = updated[index].attachments.filter((_: File, i: number) => i !== fileIndex);
                                     setInvestigationActivities(updated);
                                   }}
                                   className="text-red-600 hover:text-red-800 font-medium"
@@ -3735,14 +3740,14 @@ export default function InvestigationDetailPage() {
                         />
                         {finding.attachments.length > 0 && (
                           <div className="mt-2 space-y-1">
-                            {finding.attachments.map((file, fileIndex) => (
+                            {finding.attachments.map((file: File, fileIndex: number) => (
                               <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
                                 <span>{file.name}</span>
                                 <button
                                   type="button"
                                   onClick={() => {
                                     const updated = [...investigationFindings];
-                                    updated[index].attachments = updated[index].attachments.filter((_, i) => i !== fileIndex);
+                                    updated[index].attachments = updated[index].attachments.filter((_: File, i: number) => i !== fileIndex);
                                     setInvestigationFindings(updated);
                                   }}
                                   className="text-red-600 hover:text-red-800 font-medium"
