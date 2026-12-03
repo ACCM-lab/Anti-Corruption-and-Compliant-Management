@@ -148,7 +148,12 @@ export default function EthicsReportsPage() {
           },
         });
         if (!response.ok) {
-          throw new Error('Failed to fetch investigations');
+          if (response.status === 404) {
+            console.warn('Investigations API endpoint not found. Using empty data.');
+            setInvestigations([]);
+            return;
+          }
+          throw new Error(`Failed to fetch investigations: ${response.status}`);
         }
         const data = await response.json();
         setInvestigations(Array.isArray(data) ? data : []);
@@ -508,6 +513,9 @@ export default function EthicsReportsPage() {
                     <FileText className="w-12 h-12 mx-auto mb-4 text-gray-300" />
                     <p>No closed investigations found</p>
                     <p className="text-sm mt-1">Closed investigations will appear here for report generation</p>
+                    {investigations.length === 0 && (
+                      <p className="text-xs mt-2 text-orange-600">Note: Unable to load investigations data. Please check your connection or contact support.</p>
+                    )}
                   </div>
                 ) : (
                   <table className="w-full">
