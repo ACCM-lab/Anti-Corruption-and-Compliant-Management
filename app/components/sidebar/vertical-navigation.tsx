@@ -239,7 +239,7 @@ export default function VerticalNavigation() {
             <span style={{ flex: 1, fontSize: 15 }}>Ethics and Policies</span>
           </div>
 
-          {(isEthicsOfficer || isEthicsAntiCorruption || isAdmin) && (
+          {(isEthicsAntiCorruption || isAdmin) && (
             <div
               onClick={() => router.push("/ethics/reports")}
               style={{

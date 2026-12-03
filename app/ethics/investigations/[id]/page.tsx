@@ -4,7 +4,7 @@ import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Edit, FileText, Calendar, User, AlertTriangle, CheckCircle, Clock, Plus, Upload, X, FolderOpen, Search, FileCheck, Users, Microscope, Shield, Scale, ClipboardList, MessageSquare, Send, Printer, Download } from "lucide-react";
+import { ArrowLeft, Edit, FileText, Calendar, User, AlertTriangle, CheckCircle, Clock, Plus, Upload, X, FolderOpen, Search, FileCheck, Users, Microscope, Shield, Scale, ClipboardList, MessageSquare, Send, Printer, Download, Trash2 } from "lucide-react";
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } from "docx";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
@@ -233,6 +233,31 @@ export default function InvestigationDetailPage() {
     signature: "",
     date: ""
   });
+
+  // Dynamic Investigation Form State
+  const [suspectedIndividuals, setSuspectedIndividuals] = useState<any[]>([]);
+  const [investigationActivities, setInvestigationActivities] = useState<any[]>([
+    { id: 1, title: "", date: "", investigator: "", activity: "", result: "", attachments: [] },
+    { id: 2, title: "", date: "", investigator: "", activity: "", result: "", attachments: [] }
+  ]);
+  const [investigationFindings, setInvestigationFindings] = useState<any[]>([
+    { id: 1, title: "", description: "", evidenceReference: "", date: "", recordedBy: "", attachments: [] },
+    { id: 2, title: "", description: "", evidenceReference: "", date: "", recordedBy: "", attachments: [] }
+  ]);
+  const [conclusions, setConclusions] = useState({
+    conclusion: "",
+    recommendation1: "",
+    recommendation2: "",
+    outcome: ""
+  });
+  const [auditTrail, setAuditTrail] = useState<any[]>([]);
+  const [showActivityModal, setShowActivityModal] = useState(false);
+  const [showFindingModal, setShowFindingModal] = useState(false);
+  const [showSuspectModal, setShowSuspectModal] = useState(false);
+  const [currentActivity, setCurrentActivity] = useState<any>(null);
+  const [currentFinding, setCurrentFinding] = useState<any>(null);
+  const [currentSuspect, setCurrentSuspect] = useState<any>(null);
+
   const [messages, setMessages] = useState<any[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
@@ -1280,6 +1305,108 @@ export default function InvestigationDetailPage() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+  };
+
+  // Dynamic Investigation Form Handlers
+  const handleSaveSuspect = () => {
+    if (!currentSuspect?.name || !currentSuspect?.reason) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    if (currentSuspect.id) {
+      // Edit existing suspect
+      setSuspectedIndividuals(suspectedIndividuals.map(s => 
+        s.id === currentSuspect.id ? currentSuspect : s
+      ));
+    } else {
+      // Add new suspect
+      const newId = Math.max(...suspectedIndividuals.map(s => s.id || 0), 0) + 1;
+      setSuspectedIndividuals([...suspectedIndividuals, {
+        ...currentSuspect,
+        id: newId
+      }]);
+    }
+
+    setShowSuspectModal(false);
+    setCurrentSuspect(null);
+  };
+
+  const handleEditSuspect = (suspect: any) => {
+    setCurrentSuspect(suspect);
+    setShowSuspectModal(true);
+  };
+
+  const handleRemoveSuspect = (id: number) => {
+    setSuspectedIndividuals(suspectedIndividuals.filter(s => s.id !== id));
+  };
+
+  const handleSaveActivity = () => {
+    if (!currentActivity?.title || !currentActivity?.date || !currentActivity?.investigator || !currentActivity?.activity || !currentActivity?.result) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    if (currentActivity.id) {
+      // Edit existing activity
+      setInvestigationActivities(investigationActivities.map(a => 
+        a.id === currentActivity.id ? currentActivity : a
+      ));
+    } else {
+      // Add new activity
+      const newId = Math.max(...investigationActivities.map(a => a.id || 0), 0) + 1;
+      setInvestigationActivities([...investigationActivities, {
+        ...currentActivity,
+        id: newId,
+        createdAt: new Date().toISOString()
+      }]);
+    }
+
+    setShowActivityModal(false);
+    setCurrentActivity(null);
+  };
+
+  const handleEditActivity = (activity: any) => {
+    setCurrentActivity(activity);
+    setShowActivityModal(true);
+  };
+
+  const handleRemoveActivity = (id: number) => {
+    setInvestigationActivities(investigationActivities.filter(a => a.id !== id));
+  };
+
+  const handleSaveFinding = () => {
+    if (!currentFinding?.title || !currentFinding?.date || !currentFinding?.description || !currentFinding?.recordedBy) {
+      alert('Please fill in all required fields');
+      return;
+    }
+
+    if (currentFinding.id) {
+      // Edit existing finding
+      setInvestigationFindings(investigationFindings.map(f => 
+        f.id === currentFinding.id ? currentFinding : f
+      ));
+    } else {
+      // Add new finding
+      const newId = Math.max(...investigationFindings.map(f => f.id || 0), 0) + 1;
+      setInvestigationFindings([...investigationFindings, {
+        ...currentFinding,
+        id: newId,
+        createdAt: new Date().toISOString()
+      }]);
+    }
+
+    setShowFindingModal(false);
+    setCurrentFinding(null);
+  };
+
+  const handleEditFinding = (finding: any) => {
+    setCurrentFinding(finding);
+    setShowFindingModal(true);
+  };
+
+  const handleRemoveFinding = (id: number) => {
+    setInvestigationFindings(investigationFindings.filter(f => f.id !== id));
   };
 
   // Section Components
@@ -3004,7 +3131,7 @@ export default function InvestigationDetailPage() {
                   Close Case & Send Response
                 </Button>
               )}
-              {isInvestigator() && investigation?.status === "Under Investigation" && (
+              {isEthicsDepartment() && investigation?.status === "Under Investigation" && (
                 <Button
                   onClick={() => setShowInvestigationReportModal(true)}
                   className="gap-2"
@@ -3141,7 +3268,877 @@ export default function InvestigationDetailPage() {
 
             {/* Messages */}
             <MessagesTab investigation={investigation} onSendReport={() => setShowReportModal(true)} />
+
+            {/* Dynamic Investigation Form */}
+            <div className="border rounded-lg p-6 bg-white shadow-sm">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <FileText className="w-5 h-5" />
+                  Dynamic Investigation Form
+                </h2>
+                <Badge className="bg-blue-100 text-blue-800">
+                  {investigation?.status || 'Draft'}
+                </Badge>
+              </div>
+
+              {/* FR-01: Complaint Information (Read-only) */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  1. የጥቆማ መረጃ (Complaint Information)
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Complaint ID
+                    </label>
+                    <p className="text-gray-900 font-mono">{investigation?.complaintId || investigation?.id || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      የጥቆማው ዝርዝር (Complaint Details)
+                    </label>
+                    <p className="text-gray-900">{investigation?.description || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      ሪፖርቱ የቀረበበት ቀን (Submission Date)
+                    </label>
+                    <p className="text-gray-900">{investigation?.createdAt ? new Date(investigation.createdAt).toLocaleDateString() : 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      የጥቆማ ይዘት (Complaint Content)
+                    </label>
+                    <p className="text-gray-900">{investigation?.complaintContent || investigation?.description || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      ጥቆማ የቀረበበት አካል (Submitting Institution)
+                    </label>
+                    <p className="text-gray-900">{investigation?.submittingInstitution || investigation?.institution || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      የጥቆማው ዓይነት (Complaint Category)
+                    </label>
+                    <p className="text-gray-900">{investigation?.category || investigation?.complaintType || 'N/A'}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* FR-01: Suspected Individuals/Departments */}
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-md font-semibold text-gray-900">
+                    ተጠርጣሪው ግለሰብ/ክፍል (Suspected Person/Department)
+                  </h3>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setCurrentSuspect({
+                        name: "",
+                        type: "individual",
+                        department: "",
+                        position: "",
+                        reason: ""
+                      });
+                      setShowSuspectModal(true);
+                    }}
+                    className="gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Suspect
+                  </Button>
+                </div>
+                {suspectedIndividuals.length > 0 ? (
+                  <div className="space-y-3">
+                    {suspectedIndividuals.map((suspect, index) => (
+                      <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                        <div className="flex items-start justify-between mb-2">
+                          <div>
+                            <h4 className="font-semibold text-gray-900">{suspect.name || `Suspect ${index + 1}`}</h4>
+                            <Badge className="bg-yellow-100 text-yellow-800 mt-1">
+                              {suspect.type === 'individual' ? 'Individual' : 'Department'}
+                            </Badge>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleEditSuspect(suspect)}
+                            >
+                              <Edit className="w-4 h-4 text-blue-600" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleRemoveSuspect(suspect.id)}
+                            >
+                              <Trash2 className="w-4 h-4 text-red-600" />
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          {suspect.department && (
+                            <div>
+                              <p className="text-gray-500">Department</p>
+                              <p className="text-gray-900">{suspect.department}</p>
+                            </div>
+                          )}
+                          {suspect.position && (
+                            <div>
+                              <p className="text-gray-500">Position</p>
+                              <p className="text-gray-900">{suspect.position}</p>
+                            </div>
+                          )}
+                          {suspect.reason && (
+                            <div className="col-span-2">
+                              <p className="text-gray-500">Reason for Suspicion</p>
+                              <p className="text-gray-900">{suspect.reason}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center text-gray-500 py-8 border-2 border-dashed rounded-lg">
+                    <p>No suspected individuals or departments recorded yet</p>
+                    <p className="text-sm mt-1">Click "Add Suspect" to record suspected persons or departments</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FR-02: Dynamic Investigation Activities */}
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-md font-semibold text-gray-900">
+                    የምርመራ ሂደት (Investigation Process)
+                  </h3>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      const newId = Math.max(...investigationActivities.map(a => a.id || 0), 0) + 1;
+                      setCurrentActivity({
+                        id: newId,
+                        title: "",
+                        date: "",
+                        investigator: "",
+                        activity: "",
+                        result: "",
+                        attachments: []
+                      });
+                      setShowActivityModal(true);
+                    }}
+                    className="gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Investigation
+                  </Button>
+                </div>
+                <div className="space-y-6">
+                  {investigationActivities.map((activity, index) => (
+                    <div key={activity.id} className="border rounded-lg p-4 bg-gray-50">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="font-semibold text-gray-900">
+                          ምርመራ {index + 1} (Investigation {index + 1})
+                        </h4>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleEditActivity(activity)}
+                          >
+                            <Edit className="w-4 h-4 text-blue-600" />
+                          </Button>
+                          {investigationActivities.length > 2 && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleRemoveActivity(activity.id)}
+                            >
+                              <Trash2 className="w-4 h-4 text-red-600" />
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Investigation Title
+                          </label>
+                          <Input
+                            className="w-full"
+                            value={activity.title}
+                            onChange={(e) => {
+                              const updated = [...investigationActivities];
+                              updated[index] = { ...updated[index], title: e.target.value };
+                              setInvestigationActivities(updated);
+                            }}
+                            placeholder="Investigation title"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Investigation Date
+                          </label>
+                          <Input
+                            type="date"
+                            className="w-full"
+                            value={activity.date}
+                            onChange={(e) => {
+                              const updated = [...investigationActivities];
+                              updated[index] = { ...updated[index], date: e.target.value };
+                              setInvestigationActivities(updated);
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Investigator Name
+                        </label>
+                        <Input
+                          className="w-full"
+                          value={activity.investigator}
+                          onChange={(e) => {
+                            const updated = [...investigationActivities];
+                            updated[index] = { ...updated[index], investigator: e.target.value };
+                            setInvestigationActivities(updated);
+                          }}
+                          placeholder="Select or enter investigator name"
+                        />
+                      </div>
+                      <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Investigation Activity
+                        </label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={activity.activity}
+                          onChange={(e) => {
+                            const updated = [...investigationActivities];
+                            updated[index] = { ...updated[index], activity: e.target.value };
+                            setInvestigationActivities(updated);
+                          }}
+                          placeholder="Describe the investigation activity..."
+                        />
+                      </div>
+                      <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Investigation Result
+                        </label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={activity.result}
+                          onChange={(e) => {
+                            const updated = [...investigationActivities];
+                            updated[index] = { ...updated[index], result: e.target.value };
+                            setInvestigationActivities(updated);
+                          }}
+                          placeholder="Describe the investigation result..."
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Supporting Attachments
+                        </label>
+                        <input
+                          type="file"
+                          multiple
+                          className="w-full px-3 py-2 border rounded-lg"
+                          onChange={(e) => {
+                            const files = Array.from(e.target.files || []);
+                            const updated = [...investigationActivities];
+                            updated[index] = { ...updated[index], attachments: [...updated[index].attachments, ...files] };
+                            setInvestigationActivities(updated);
+                          }}
+                        />
+                        {activity.attachments.length > 0 && (
+                          <div className="mt-2 space-y-1">
+                            {activity.attachments.map((file, fileIndex) => (
+                              <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
+                                <span>{file.name}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const updated = [...investigationActivities];
+                                    updated[index].attachments = updated[index].attachments.filter((_, i) => i !== fileIndex);
+                                    setInvestigationActivities(updated);
+                                  }}
+                                  className="text-red-600 hover:text-red-800 font-medium"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <div className="mt-4 text-sm text-gray-500">
+                        Created: {new Date().toLocaleDateString()}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* FR-03: Dynamic Investigation Findings */}
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-md font-semibold text-gray-900">
+                    የምርመራ ግኝቶች (Investigation Findings)
+                  </h3>
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      const newId = Math.max(...investigationFindings.map(f => f.id || 0), 0) + 1;
+                      setCurrentFinding({
+                        id: newId,
+                        title: `Finding ${newId}`,
+                        description: "",
+                        evidenceReference: "",
+                        date: "",
+                        recordedBy: "",
+                        attachments: []
+                      });
+                      setShowFindingModal(true);
+                    }}
+                    className="gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Finding
+                  </Button>
+                </div>
+                <div className="space-y-6">
+                  {investigationFindings.map((finding, index) => (
+                    <div key={finding.id} className="border rounded-lg p-4 bg-gray-50">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="font-semibold text-gray-900">
+                          ግኝት {index + 1} (Finding {index + 1})
+                        </h4>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleEditFinding(finding)}
+                          >
+                            <Edit className="w-4 h-4 text-blue-600" />
+                          </Button>
+                          {investigationFindings.length > 2 && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleRemoveFinding(finding.id)}
+                            >
+                              <Trash2 className="w-4 h-4 text-red-600" />
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Finding Title/Number
+                          </label>
+                          <Input
+                            className="w-full"
+                            value={finding.title}
+                            onChange={(e) => {
+                              const updated = [...investigationFindings];
+                              updated[index] = { ...updated[index], title: e.target.value };
+                              setInvestigationFindings(updated);
+                            }}
+                            placeholder="Finding title"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Finding Date
+                          </label>
+                          <Input
+                            type="date"
+                            className="w-full"
+                            value={finding.date}
+                            onChange={(e) => {
+                              const updated = [...investigationFindings];
+                              updated[index] = { ...updated[index], date: e.target.value };
+                              setInvestigationFindings(updated);
+                            }}
+                          />
+                        </div>
+                      </div>
+                      <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Finding Description
+                        </label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={4}
+                          value={finding.description}
+                          onChange={(e) => {
+                            const updated = [...investigationFindings];
+                            updated[index] = { ...updated[index], description: e.target.value };
+                            setInvestigationFindings(updated);
+                          }}
+                          placeholder="Describe the finding..."
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Evidence Reference
+                          </label>
+                          <Input
+                            className="w-full"
+                            value={finding.evidenceReference}
+                            onChange={(e) => {
+                              const updated = [...investigationFindings];
+                              updated[index] = { ...updated[index], evidenceReference: e.target.value };
+                              setInvestigationFindings(updated);
+                            }}
+                            placeholder="Reference to evidence"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Recorded By
+                          </label>
+                          <Input
+                            className="w-full"
+                            value={finding.recordedBy}
+                            onChange={(e) => {
+                              const updated = [...investigationFindings];
+                              updated[index] = { ...updated[index], recordedBy: e.target.value };
+                              setInvestigationFindings(updated);
+                            }}
+                            placeholder="Current user"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Attachment (Optional)
+                        </label>
+                        <input
+                          type="file"
+                          multiple
+                          className="w-full px-3 py-2 border rounded-lg"
+                          onChange={(e) => {
+                            const files = Array.from(e.target.files || []);
+                            const updated = [...investigationFindings];
+                            updated[index] = { ...updated[index], attachments: [...updated[index].attachments, ...files] };
+                            setInvestigationFindings(updated);
+                          }}
+                        />
+                        {finding.attachments.length > 0 && (
+                          <div className="mt-2 space-y-1">
+                            {finding.attachments.map((file, fileIndex) => (
+                              <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
+                                <span>{file.name}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const updated = [...investigationFindings];
+                                    updated[index].attachments = updated[index].attachments.filter((_, i) => i !== fileIndex);
+                                    setInvestigationFindings(updated);
+                                  }}
+                                  className="text-red-600 hover:text-red-800 font-medium"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* FR-05: Conclusions and Recommendations */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  ማጠቃለያ እና የውሳኔ ሀሳቦች (Conclusions and Recommendations)
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Investigation Conclusion
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={4}
+                      value={conclusions.conclusion}
+                      onChange={(e) => setConclusions({...conclusions, conclusion: e.target.value})}
+                      placeholder="Enter investigation conclusion..."
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Recommendation 1
+                      </label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={3}
+                        value={conclusions.recommendation1}
+                        onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
+                        placeholder="First recommendation..."
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Recommendation 2
+                      </label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg"
+                        rows={3}
+                        value={conclusions.recommendation2}
+                        onChange={(e) => setConclusions({...conclusions, recommendation2: e.target.value})}
+                        placeholder="Second recommendation..."
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Outcome
+                    </label>
+                    <select
+                      className="w-full px-3 py-2 border rounded-lg"
+                      value={conclusions.outcome}
+                      onChange={(e) => setConclusions({...conclusions, outcome: e.target.value})}
+                    >
+                      <option value="">Select outcome...</option>
+                      <option value="Substantiated">Substantiated</option>
+                      <option value="Unsubstantiated">Unsubstantiated</option>
+                      <option value="Partially Substantiated">Partially Substantiated</option>
+                      <option value="Inconclusive">Inconclusive</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              {/* FR-08: Audit Trail */}
+              <div>
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  የኦዲት መዝገብ (Audit Trail)
+                </h3>
+                {auditTrail.length > 0 ? (
+                  <div className="space-y-2">
+                    {auditTrail.map((entry, index) => (
+                      <div key={index} className="border rounded p-3 bg-gray-50 text-sm">
+                        <div className="flex items-center justify-between">
+                          <span className="font-medium text-gray-900">{entry.action}</span>
+                          <span className="text-gray-500">{new Date(entry.timestamp).toLocaleString()}</span>
+                        </div>
+                        <p className="text-gray-600 mt-1">{entry.details}</p>
+                        <p className="text-gray-500 text-xs mt-1">By: {entry.user}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center text-gray-500 py-8 border-2 border-dashed rounded-lg">
+                    <p>No audit trail entries yet</p>
+                    <p className="text-sm mt-1">Actions will be automatically logged here</p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
+
+          {/* Suspect Modal */}
+          {showSuspectModal && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+              <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold">Add Suspected Person/Department</h3>
+                  <Button variant="ghost" size="sm" onClick={() => setShowSuspectModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                    <Input
+                      className="w-full"
+                      value={currentSuspect?.name || ""}
+                      onChange={(e) => setCurrentSuspect({...currentSuspect, name: e.target.value})}
+                      placeholder="Enter name or department name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Type *</label>
+                    <select
+                      className="w-full px-3 py-2 border rounded-lg"
+                      value={currentSuspect?.type || "individual"}
+                      onChange={(e) => setCurrentSuspect({...currentSuspect, type: e.target.value})}
+                    >
+                      <option value="individual">Individual</option>
+                      <option value="department">Department</option>
+                    </select>
+                  </div>
+                  {currentSuspect?.type === 'department' && (
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                      <Input
+                        className="w-full"
+                        value={currentSuspect?.department || ""}
+                        onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
+                        placeholder="Department name"
+                      />
+                    </div>
+                  )}
+                  {currentSuspect?.type === 'individual' && (
+                    <>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                        <Input
+                          className="w-full"
+                          value={currentSuspect?.department || ""}
+                          onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
+                          placeholder="Department"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                        <Input
+                          className="w-full"
+                          value={currentSuspect?.position || ""}
+                          onChange={(e) => setCurrentSuspect({...currentSuspect, position: e.target.value})}
+                          placeholder="Position"
+                        />
+                      </div>
+                    </>
+                  )}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Reason for Suspicion *</label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={3}
+                      value={currentSuspect?.reason || ""}
+                      onChange={(e) => setCurrentSuspect({...currentSuspect, reason: e.target.value})}
+                      placeholder="Explain why this person/department is suspected..."
+                    />
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button variant="outline" onClick={() => setShowSuspectModal(false)}>
+                      Cancel
+                    </Button>
+                    <Button onClick={handleSaveSuspect}>
+                      Save Suspect
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Activity Modal */}
+          {showActivityModal && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+              <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold">Add Investigation Activity</h3>
+                  <Button variant="ghost" size="sm" onClick={() => setShowActivityModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Title *</label>
+                    <Input
+                      className="w-full"
+                      value={currentActivity?.title || ""}
+                      onChange={(e) => setCurrentActivity({...currentActivity, title: e.target.value})}
+                      placeholder="Investigation title"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Date *</label>
+                    <Input
+                      type="date"
+                      className="w-full"
+                      value={currentActivity?.date || ""}
+                      onChange={(e) => setCurrentActivity({...currentActivity, date: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Investigator Name *</label>
+                    <Input
+                      className="w-full"
+                      value={currentActivity?.investigator || ""}
+                      onChange={(e) => setCurrentActivity({...currentActivity, investigator: e.target.value})}
+                      placeholder="Investigator name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Activity *</label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={4}
+                      value={currentActivity?.activity || ""}
+                      onChange={(e) => setCurrentActivity({...currentActivity, activity: e.target.value})}
+                      placeholder="Describe the investigation activity..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Result *</label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={4}
+                      value={currentActivity?.result || ""}
+                      onChange={(e) => setCurrentActivity({...currentActivity, result: e.target.value})}
+                      placeholder="Describe the investigation result..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Supporting Attachments</label>
+                    <input
+                      type="file"
+                      multiple
+                      className="w-full px-3 py-2 border rounded-lg"
+                      onChange={(e) => {
+                        const files = Array.from(e.target.files || []);
+                        setCurrentActivity({...currentActivity, attachments: [...(currentActivity?.attachments || []), ...files]});
+                      }}
+                    />
+                    {currentActivity?.attachments && currentActivity.attachments.length > 0 && (
+                      <div className="mt-2 space-y-1">
+                        {currentActivity.attachments.map((file: File, index: number) => (
+                          <div key={index} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
+                            <span>{file.name}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = currentActivity.attachments.filter((_: File, i: number) => i !== index);
+                                setCurrentActivity({...currentActivity, attachments: updated});
+                              }}
+                              className="text-red-600 hover:text-red-800 font-medium"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button variant="outline" onClick={() => setShowActivityModal(false)}>
+                      Cancel
+                    </Button>
+                    <Button onClick={handleSaveActivity}>
+                      Save Activity
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Finding Modal */}
+          {showFindingModal && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+              <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold">Add Investigation Finding</h3>
+                  <Button variant="ghost" size="sm" onClick={() => setShowFindingModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Finding Title/Number *</label>
+                    <Input
+                      className="w-full"
+                      value={currentFinding?.title || ""}
+                      onChange={(e) => setCurrentFinding({...currentFinding, title: e.target.value})}
+                      placeholder="Finding title"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Finding Date *</label>
+                    <Input
+                      type="date"
+                      className="w-full"
+                      value={currentFinding?.date || ""}
+                      onChange={(e) => setCurrentFinding({...currentFinding, date: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Finding Description *</label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={4}
+                      value={currentFinding?.description || ""}
+                      onChange={(e) => setCurrentFinding({...currentFinding, description: e.target.value})}
+                      placeholder="Describe the finding..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Evidence Reference</label>
+                    <Input
+                      className="w-full"
+                      value={currentFinding?.evidenceReference || ""}
+                      onChange={(e) => setCurrentFinding({...currentFinding, evidenceReference: e.target.value})}
+                      placeholder="Reference to evidence"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Recorded By *</label>
+                    <Input
+                      className="w-full"
+                      value={currentFinding?.recordedBy || ""}
+                      onChange={(e) => setCurrentFinding({...currentFinding, recordedBy: e.target.value})}
+                      placeholder="Current user"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Attachment (Optional)</label>
+                    <input
+                      type="file"
+                      multiple
+                      className="w-full px-3 py-2 border rounded-lg"
+                      onChange={(e) => {
+                        const files = Array.from(e.target.files || []);
+                        setCurrentFinding({...currentFinding, attachments: [...(currentFinding?.attachments || []), ...files]});
+                      }}
+                    />
+                    {currentFinding?.attachments && currentFinding.attachments.length > 0 && (
+                      <div className="mt-2 space-y-1">
+                        {currentFinding.attachments.map((file: File, index: number) => (
+                          <div key={index} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
+                            <span>{file.name}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = currentFinding.attachments.filter((_: File, i: number) => i !== index);
+                                setCurrentFinding({...currentFinding, attachments: updated});
+                              }}
+                              className="text-red-600 hover:text-red-800 font-medium"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button variant="outline" onClick={() => setShowFindingModal(false)}>
+                      Cancel
+                    </Button>
+                    <Button onClick={handleSaveFinding}>
+                      Save Finding
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Investigation Plan Modal */}
           {showPlanModal && (

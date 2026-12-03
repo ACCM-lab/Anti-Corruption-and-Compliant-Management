@@ -164,7 +164,7 @@ export default function EthicsReportsPage() {
   }, []);
 
   const isEthicsUser = () => {
-    return userRoles.some(role => role === 'ethics_anti_corruption' || role === 'ethics_officer' || role === 'admin');
+    return userRoles.some(role => role === 'ethics_anti_corruption' || role === 'admin');
   };
 
   const filteredInvestigations = investigations.filter((inv) => {
