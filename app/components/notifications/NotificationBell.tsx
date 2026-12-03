@@ -101,12 +101,16 @@ export default function NotificationBell() {
         })
         console.log('Final mapped notifications:', mappedNotifications)
         setNotifications(mappedNotifications)
+      } else if (res.status === 404) {
+        console.warn('Workflow notifications API endpoint not found. Using empty notifications.')
+        setNotifications([])
       } else {
         const errorData = await res.json()
         console.error('Notifications error:', errorData)
       }
     } catch (error) {
       console.error('Failed to fetch notifications:', error)
+      setNotifications([])
     } finally {
       setIsFetching(false)
     }
@@ -127,12 +131,16 @@ export default function NotificationBell() {
         const data = await res.json()
         console.log('Unread count data:', data)
         setUnreadCount(data.count || 0)
+      } else if (res.status === 404) {
+        console.warn('Unread count API endpoint not found. Using 0 count.')
+        setUnreadCount(0)
       } else {
         const errorData = await res.json()
         console.error('Unread count error:', errorData)
       }
     } catch (error) {
       console.error('Failed to fetch unread count:', error)
+      setUnreadCount(0)
     } finally {
       setIsFetching(false)
     }
