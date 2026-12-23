@@ -18,9 +18,14 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // Allowed frontend origins
+  const envOrigins = [
+    process.env.FRONTEND_URL,
+    ...(process.env.CORS_ORIGINS?.split(",").map((o) => o.trim()) ?? []),
+  ].filter((o): o is string => Boolean(o));
+
   const allowedOrigins = [
     "http://localhost:3000",
-    "https://anti-corruption-and-compliant-management-sys-productio-f44e729e.up.railway.app",
+    ...envOrigins,
   ];
 
   // Configure CORS before application middleware
