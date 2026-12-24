@@ -928,10 +928,10 @@ export default function InvestigationDetailPage() {
       findings1: fd.findingText || investigation.findings || '',
       findings2: fd.findings2 || fd.conclusions?.findings2 || '',
       accusedDefense: fd.accusedDefense || fd.conclusions?.accusedDefense || fd.challenges || '',
-      conclusion: fd.conclusions?.conclusion || investigation.decision || '',
+      conclusion: '',
       recommendation1: fd.conclusions?.recommendation1 || investigation.recommendation || '',
       recommendation2: fd.conclusions?.recommendation2 || fd.recommendation2 || '',
-      decisionThoughts: fd.conclusions?.decisionThoughts || fd.decisionThoughts || investigation.decision || '',
+      decisionThoughts: '',
       attachments: fd.attachments || fd.conclusions?.attachments || '',
       preparedBy: investigatorName,
       signature: '',
@@ -1140,6 +1140,62 @@ export default function InvestigationDetailPage() {
       alert('Failed to process the decision. Please try again.');
     } finally {
       setManagerDecisionLoading(false);
+    }
+  };
+
+  const handleAddToMainInvestigation = async () => {
+    if (!investigation) return;
+    try {
+      const token = readToken();
+      const existingFd = investigationFormData || (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData || {});
+      const mergedFormData = {
+        ...existingFd,
+        conclusions: {
+          ...(existingFd.conclusions || {}),
+          conclusion: investigationReportData.conclusion,
+          decisionThoughts: investigationReportData.decisionThoughts,
+        },
+      };
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ formData: JSON.stringify(mergedFormData) }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to save to main investigation');
+      }
+      setShowInvestigationReportModal(false);
+      await fetchInvestigation();
+    } catch (error) {
+      console.error('Error adding to main investigation:', error);
+      alert('Failed to add to main investigation. Please try again.');
+    }
+  };
+
+  const handleSendToOrgHead = async () => {
+    if (!investigation) return;
+    try {
+      const token = readToken();
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ status: 'Pending Decision' }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to send to OrgHead');
+      }
+      await fetchInvestigation();
+    } catch (error) {
+      console.error('Error sending to OrgHead:', error);
+      alert('Failed to send to OrgHead. Please try again.');
     }
   };
 
@@ -3492,6 +3548,13 @@ export default function InvestigationDetailPage() {
                   >
                     {managerDecisionLoading ? 'Processing...' : 'Reject'}
                   </Button>
+                  <Button
+                    className="bg-blue-600 hover:bg-blue-700"
+                    onClick={handleSendToOrgHead}
+                    disabled={managerDecisionLoading}
+                  >
+                    Send to OrgHead
+                  </Button>
                 </div>
               </div>
             </div>
@@ -5615,7 +5678,11 @@ export default function InvestigationDetailPage() {
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
                       {showManagerReport ? 'Close' : 'Cancel'}
                     </Button>
-                    {!showManagerReport && (
+                    {isEthicsDepartment() ? (
+                      <Button variant="outline" onClick={handleAddToMainInvestigation}>
+                        Add to Main Investigation
+                      </Button>
+                    ) : !showManagerReport && (
                       <Button onClick={handleInvestigationReportSubmit}>
                         Submit Report
                       </Button>
