@@ -61,23 +61,66 @@ export default function InvestigationsPage() {
   const [activeTab, setActiveTab] = useState("all");
   const [reportInvestigation, setReportInvestigation] = useState<any>(null);
   const [reportLoading, setReportLoading] = useState(false);
+  const [reportMessages, setReportMessages] = useState<any[]>([]);
+  const [newReportMessage, setNewReportMessage] = useState("");
+  const [sendingReportMessage, setSendingReportMessage] = useState(false);
+  const userRoles = getCurrentUserRoles();
+  const isEthicsOfficer = userRoles.includes('ethics_officer');
 
   const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
 
   const openReport = async (id: string) => {
     setReportLoading(true);
+    setReportMessages([]);
     try {
       const token = readToken();
       const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${id}`, { credentials: "include",
         headers: { 'Authorization': `Bearer ${token}` },
       });
       if (response.ok) {
-        setReportInvestigation(await response.json());
+        const data = await response.json();
+        setReportInvestigation(data);
+        const reportId = data.reportId || data.report?.id || data.complaintId;
+        if (reportId) {
+          const msgResponse = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}/messages`, { credentials: "include",
+            headers: { 'Authorization': `Bearer ${token}` },
+          });
+          if (msgResponse.ok) {
+            const messages = await msgResponse.json();
+            setReportMessages(Array.isArray(messages) ? messages : []);
+          }
+        }
       }
     } catch (error) {
       console.error('Error fetching investigation report:', error);
     } finally {
       setReportLoading(false);
+    }
+  };
+
+  const sendReportMessage = async () => {
+    if (!reportInvestigation || !newReportMessage.trim()) return;
+    setSendingReportMessage(true);
+    try {
+      const token = readToken();
+      const reportId = reportInvestigation.reportId || reportInvestigation.report?.id || reportInvestigation.complaintId;
+      const response = await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}/messages`, { credentials: "include",
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ message: newReportMessage.trim(), visibility: 'INTERNAL_ONLY' }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setNewReportMessage("");
+        setReportMessages(prev => [...prev, data]);
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+    } finally {
+      setSendingReportMessage(false);
     }
   };
 
@@ -450,15 +493,17 @@ export default function InvestigationsPage() {
                                 Report
                               </Button>
                             )}
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => router.push(`/ethics/investigations/${investigation.id}`)}
-                              className="gap-1"
-                            >
-                              <Eye className="w-4 h-4" />
-                              View
-                            </Button>
+                            {isEthicsOfficer && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => router.push(`/ethics/investigations/${investigation.id}`)}
+                                className="gap-1"
+                              >
+                                <Eye className="w-4 h-4" />
+                                View
+                              </Button>
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -643,6 +688,54 @@ export default function InvestigationsPage() {
                         <p className="text-gray-900 whitespace-pre-wrap">
                           {formData?.conclusions?.recommendation1 || inv.recommendation || 'N/A'}
                         </p>
+                      </div>
+
+                      {/* Comments / Reply */}
+                      <div className="border-t pt-6">
+                        <h3 className="text-md font-semibold text-gray-900 mb-4">Comments / መልዕክት</h3>
+                        {reportMessages.length === 0 ? (
+                          <div className="text-center py-4 text-gray-500">No comments yet.</div>
+                        ) : (
+                          <div className="space-y-3 max-h-64 overflow-y-auto mb-4">
+                            {reportMessages.map((message) => (
+                              <div
+                                key={message.id}
+                                className={`flex ${message.senderType === 'COMPLAINANT' ? 'justify-end' : 'justify-start'}`}
+                              >
+                                <div
+                                  className={`max-w-[70%] rounded-lg p-3 ${
+                                    message.senderType === 'COMPLAINANT'
+                                      ? 'bg-blue-500 text-white'
+                                      : 'bg-gray-100 text-gray-900'
+                                  }`}
+                                >
+                                  <div className="text-xs opacity-75 mb-1">
+                                    {message.senderType === 'COMPLAINANT'
+                                      ? 'Complainant'
+                                      : `${message.sender?.firstName || ''} ${message.sender?.lastName || ''} (${message.senderRole || 'Ethics Officer'})`}
+                                  </div>
+                                  <div className="whitespace-pre-wrap">{message.message}</div>
+                                  <div className="text-xs opacity-75 mt-1">
+                                    {new Date(message.sentAt).toLocaleString()}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={newReportMessage}
+                            onChange={(e) => setNewReportMessage(e.target.value)}
+                            placeholder="Type your comment..."
+                            className="flex-1 px-3 py-2 border rounded-lg"
+                            onKeyDown={(e) => { if (e.key === 'Enter') sendReportMessage(); }}
+                          />
+                          <Button onClick={sendReportMessage} disabled={!newReportMessage.trim() || sendingReportMessage}>
+                            {sendingReportMessage ? 'Sending...' : 'Send'}
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   );
