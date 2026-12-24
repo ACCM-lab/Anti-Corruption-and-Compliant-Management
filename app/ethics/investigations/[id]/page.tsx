@@ -280,6 +280,7 @@ export default function InvestigationDetailPage() {
   const [messages, setMessages] = useState<any[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [sendingToManager, setSendingToManager] = useState(false);
 
   const fetchInvestigation = async () => {
     try {
@@ -968,6 +969,43 @@ export default function InvestigationDetailPage() {
     return `${supervisor.firstName} ${supervisor.lastName}`;
   };
 
+  const handleSendToManager = async () => {
+    if (!investigation) return;
+
+    setSendingToManager(true);
+    try {
+      const token = readToken();
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          status: 'Report Submitted',
+          findings: investigationFindingText || undefined,
+          decision: conclusions.conclusion || undefined,
+          recommendation: conclusions.recommendation1 || undefined,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Failed to send to manager');
+      }
+
+      const updatedInvestigation = await response.json();
+      setInvestigation(updatedInvestigation);
+      alert('Investigation sent to Anti-Corruption Manager');
+    } catch (error) {
+      console.error('Error sending to manager:', error);
+      alert(error instanceof Error ? error.message : 'Failed to send to manager');
+    } finally {
+      setSendingToManager(false);
+    }
+  };
+
   const fetchMessages = async (complaintId: string) => {
     try {
       const token = readToken();
@@ -1000,7 +1038,7 @@ export default function InvestigationDetailPage() {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ message: newMessage.trim() }),
+        body: JSON.stringify({ message: newMessage.trim(), visibility: 'INTERNAL_ONLY' }),
       });
 
       if (response.ok) {
@@ -3759,8 +3797,82 @@ export default function InvestigationDetailPage() {
                     />
                   </div>
                 </div>
+                <div className="flex justify-end mt-6 pt-4 border-t">
+                  <Button
+                    onClick={handleSendToManager}
+                    disabled={sendingToManager || investigation?.status === 'Report Submitted'}
+                    className="gap-2"
+                  >
+                    <Send className="w-4 h-4" />
+                    {sendingToManager ? 'Sending...' : 'Send to Anti-Corruption Manager'}
+                  </Button>
+                </div>
               </div>
             </div>
+            )}
+
+            {/* Reply between Ethics Officer and Anti-Corruption Manager */}
+            {isInvestigator() && investigation && (
+              <div className="border rounded-lg p-6 bg-white shadow-sm">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2 flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5" />
+                  መልዕክት / Reply
+                </h3>
+                <div className="space-y-4">
+                  {messages.length === 0 ? (
+                    <div className="text-center py-6 text-gray-500">
+                      No messages yet. Start the conversation below.
+                    </div>
+                  ) : (
+                    <div className="space-y-4 max-h-96 overflow-y-auto">
+                      {messages.map((message) => (
+                        <div
+                          key={message.id}
+                          className={`flex ${message.senderType === 'COMPLAINANT' ? 'justify-end' : 'justify-start'}`}
+                        >
+                          <div
+                            className={`max-w-[70%] rounded-lg p-3 ${
+                              message.senderType === 'COMPLAINANT'
+                                ? 'bg-blue-500 text-white'
+                                : 'bg-gray-100 text-gray-900'
+                            }`}
+                          >
+                            <div className="text-xs opacity-75 mb-1">
+                              {message.senderType === 'COMPLAINANT'
+                                ? 'Complainant'
+                                : `${message.sender?.firstName || ''} ${message.sender?.lastName || ''} (${message.senderRole || 'Ethics Officer'})`}
+                            </div>
+                            <div className="whitespace-pre-wrap">{message.message}</div>
+                            <div className="text-xs opacity-75 mt-1">
+                              {new Date(message.sentAt).toLocaleString()}
+                              {message.readAt && ' • Read'}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="pt-4 border-t">
+                    <Textarea
+                      placeholder="Type your message..."
+                      value={newMessage}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      className="w-full"
+                      rows={3}
+                    />
+                    <div className="flex justify-end mt-2">
+                      <Button
+                        onClick={handleSendMessage}
+                        disabled={!newMessage.trim() || sending}
+                        className="gap-2"
+                      >
+                        <Send className="w-4 h-4" />
+                        {sending ? 'Sending...' : 'Send Message'}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
 
