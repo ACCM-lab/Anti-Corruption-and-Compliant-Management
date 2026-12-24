@@ -294,6 +294,8 @@ export default function InvestigationDetailPage() {
   const [sending, setSending] = useState(false);
   const [sendingToManager, setSendingToManager] = useState(false);
   const [investigationFormData, setInvestigationFormData] = useState<any>(null);
+  const [managerReviewComment, setManagerReviewComment] = useState("");
+  const [managerDecisionLoading, setManagerDecisionLoading] = useState(false);
 
   const fetchInvestigation = async () => {
     try {
@@ -1089,6 +1091,55 @@ export default function InvestigationDetailPage() {
       alert(error instanceof Error ? error.message : 'Failed to send to manager');
     } finally {
       setSendingToManager(false);
+    }
+  };
+
+  const handleManagerDecision = async (action: 'approve' | 'reject') => {
+    if (!investigation) return;
+    setManagerDecisionLoading(true);
+    try {
+      const token = readToken();
+      const newStatus = action === 'approve' ? 'Approved' : 'Returned for Further Investigation';
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          status: newStatus,
+          decision: managerReviewComment.trim() || undefined,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to update investigation status');
+      }
+      if (managerReviewComment.trim()) {
+        const reportId = investigation.reportId || investigation.report?.id || investigation.complaintId;
+        if (reportId) {
+          await fetch(`${API_ORIGIN}/api/ethics/anticorruption/reports/${reportId}/messages`, {
+            method: 'POST',
+            credentials: "include",
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              message: `${action === 'approve' ? 'Approved' : 'Rejected / Returned for Further Investigation'}: ${managerReviewComment.trim()}`,
+              visibility: 'INTERNAL_ONLY',
+            }),
+          });
+        }
+      }
+      setShowInvestigationReportModal(false);
+      setManagerReviewComment("");
+      await fetchInvestigation();
+    } catch (error) {
+      console.error('Error processing manager decision:', error);
+      alert('Failed to process the decision. Please try again.');
+    } finally {
+      setManagerDecisionLoading(false);
     }
   };
 
@@ -5670,6 +5721,38 @@ export default function InvestigationDetailPage() {
                       </div>
                     </div>
                   </div>
+
+                  {isEthicsDepartment() && (
+                    <div className="border-t pt-4 mt-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Manager Comment
+                      </label>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                        rows={3}
+                        value={managerReviewComment}
+                        onChange={(e) => setManagerReviewComment(e.target.value)}
+                        placeholder="Add your comment or decision remarks..."
+                      />
+                      <div className="flex gap-2 justify-end mt-3">
+                        <Button
+                          variant="outline"
+                          className="text-red-600 border-red-300 hover:bg-red-50"
+                          onClick={() => handleManagerDecision('reject')}
+                          disabled={managerDecisionLoading}
+                        >
+                          {managerDecisionLoading ? 'Processing...' : 'Reject'}
+                        </Button>
+                        <Button
+                          className="bg-green-600 hover:bg-green-700"
+                          onClick={() => handleManagerDecision('approve')}
+                          disabled={managerDecisionLoading}
+                        >
+                          {managerDecisionLoading ? 'Processing...' : 'Approve'}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex gap-2 justify-end pt-4 border-t">
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
