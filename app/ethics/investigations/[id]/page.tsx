@@ -3151,16 +3151,23 @@ export default function InvestigationDetailPage() {
 
           {/* All Sections in Single Scrollable Layout */}
           <div className="space-y-8">
-            {/* Case Details */}
-            <CaseDetailsTab 
-              investigation={investigation} 
-              isEditing={isEditingCaseDetails}
-              onEdit={handleCaseDetailsEdit}
-              onSave={handleCaseDetailsSave}
-              onCancel={handleCaseDetailsCancel}
-              caseDetailsData={caseDetailsData}
-              setCaseDetailsData={setCaseDetailsData}
-            />
+            {/* Case Details - hidden from anti-corruption manager until ethics officer finishes investigation */}
+            {(() => {
+              const finishedStatuses = ['Report Submitted', 'Under Review', 'Approved', 'Closed', 'Referred', 'Pending Decision'];
+              const investigationFinished = finishedStatuses.includes(investigation.status);
+              const canViewCaseDetails = !isEthicsDepartment() || investigationFinished;
+              return canViewCaseDetails ? (
+                <CaseDetailsTab 
+                  investigation={investigation} 
+                  isEditing={isEditingCaseDetails}
+                  onEdit={handleCaseDetailsEdit}
+                  onSave={handleCaseDetailsSave}
+                  onCancel={handleCaseDetailsCancel}
+                  caseDetailsData={caseDetailsData}
+                  setCaseDetailsData={setCaseDetailsData}
+                />
+              ) : null;
+            })()}
 
             {/* Allegations */}
             <AllegationsTab investigation={investigation} />
