@@ -1320,6 +1320,7 @@ export class EthicsService {
         ...(updateData.investigationPlan !== undefined && { investigationPlan: updateData.investigationPlan }),
         ...(updateData.findings !== undefined && { findings: updateData.findings }),
         ...(updateData.recommendation !== undefined && { recommendation: updateData.recommendation }),
+        ...(updateData.formData !== undefined && { formData: updateData.formData }),
         ...(updateData.decision !== undefined && { decision: updateData.decision }),
         ...(updateData.status && { status: updateData.status }),
         ...(updateData.status === 'Report Submitted' && {
