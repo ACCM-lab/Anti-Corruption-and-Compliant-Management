@@ -3,7 +3,7 @@
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Search, Filter, Download, Eye, Plus, AlertTriangle, Clock, CheckCircle, FileText, X } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
@@ -64,163 +64,10 @@ export default function InvestigationsPage() {
   const [reportMessages, setReportMessages] = useState<any[]>([]);
   const [newReportMessage, setNewReportMessage] = useState("");
   const [sendingReportMessage, setSendingReportMessage] = useState(false);
-  const [showTemplateModal, setShowTemplateModal] = useState(false);
-  const [sendingTemplate, setSendingTemplate] = useState(false);
-  const templateRef = useRef<HTMLDivElement>(null);
   const userRoles = getCurrentUserRoles();
   const isEthicsOfficer = userRoles.includes('ethics_officer');
-  const isAntiCorruptionManager = userRoles.includes('ethics_anti_corruption');
 
   const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
-
-  const collectTemplateFields = () => {
-    if (!templateRef.current) return [] as { label: string; value: string }[];
-    const fields: { label: string; value: string }[] = [];
-    templateRef.current.querySelectorAll('input, textarea').forEach((el) => {
-      const input = el as HTMLInputElement | HTMLTextAreaElement;
-      const labelEl = input.closest('label');
-      let label = labelEl ? (labelEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
-      if (!label) {
-        const prev = input.previousElementSibling;
-        label = prev?.textContent?.trim() || '';
-      }
-      fields.push({ label, value: input.value });
-    });
-    return fields;
-  };
-
-  const handleSaveTemplate = () => {
-    const values = collectTemplateFields().map(f => f.value);
-    localStorage.setItem('investigation_template', JSON.stringify(values));
-    alert('Template saved successfully.');
-  };
-
-  const handleSendTemplateToOrgHead = async () => {
-    const content = collectTemplateFields()
-      .filter(f => f.value.trim())
-      .map(f => `${f.label}: ${f.value}`)
-      .join('\n');
-    if (!content.trim()) {
-      alert('Template is empty. Please fill in the fields first.');
-      return;
-    }
-    setSendingTemplate(true);
-    try {
-      const token = readToken();
-      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/template/send`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ content }),
-      });
-      if (response.ok) {
-        alert('Template sent to Org Head successfully.');
-      } else {
-        alert('Failed to send template to Org Head.');
-      }
-    } catch (error) {
-      console.error('Error sending template:', error);
-      alert('Failed to send template to Org Head.');
-    } finally {
-      setSendingTemplate(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!showTemplateModal) return;
-    const saved = localStorage.getItem('investigation_template');
-    if (saved && templateRef.current) {
-      try {
-        const values: string[] = JSON.parse(saved);
-        const fields = templateRef.current.querySelectorAll('input, textarea');
-        fields.forEach((el, i) => {
-          const input = el as HTMLInputElement | HTMLTextAreaElement;
-          if (values[i] !== undefined) input.value = values[i];
-        });
-      } catch {}
-    }
-
-    // Auto-fill sections 2-4 from the latest submitted investigation report
-    const fillFromReport = async () => {
-      try {
-        const token = readToken();
-        const listRes = await fetch(`${API_ORIGIN}/api/ethics/investigations?bypassUserFilter=true`, {
-          headers: { 'Authorization': `Bearer ${token}` },
-        });
-        if (!listRes.ok) return;
-        const listData = await listRes.json();
-        const list = Array.isArray(listData) ? listData : (listData.investigations || listData.data || []);
-        const submitted = list
-          .filter((i: any) => submittedStatuses.includes(i.status))
-          .sort((a: any, b: any) => new Date(b.createdAt || b.startDate || 0).getTime() - new Date(a.createdAt || a.startDate || 0).getTime());
-        if (!submitted.length) return;
-
-        const detailRes = await fetch(`${API_ORIGIN}/api/ethics/investigations/${submitted[0].id}`, {
-          headers: { 'Authorization': `Bearer ${token}` },
-        });
-        if (!detailRes.ok) return;
-        const inv = await detailRes.json();
-        const fd = inv.formData
-          ? (typeof inv.formData === 'string' ? JSON.parse(inv.formData) : inv.formData)
-          : {};
-        const report = inv.report || inv.complaint || {};
-
-        const fields = templateRef.current?.querySelectorAll('input, textarea');
-        if (!fields) return;
-        const setVal = (idx: number, val: any) => {
-          const el = fields[idx] as HTMLInputElement | HTMLTextAreaElement;
-          if (el && val !== undefined && val !== null && String(val).trim() !== '') {
-            el.value = String(val);
-          }
-        };
-        const toDateInput = (d: any) => {
-          if (!d) return '';
-          const date = new Date(d);
-          return isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
-        };
-        const typeLabels: Record<string, string> = {
-          phone: 'የስልክ',
-          letter: 'የመልክት መፃፃፍ',
-          in_person: 'ቀጥታ በአካል',
-          interview: 'በኢንተርቪው',
-        };
-
-        // Section 2: የጥቆማው ዝርዝር (indices 6,7,8)
-        setVal(6, toDateInput(fd.complaintInfo?.reportDate || report.createdAt || inv.createdAt));
-        const suspectNames = Array.isArray(fd.suspects)
-          ? fd.suspects.map((s: any) => s?.name || s?.department || '').filter(Boolean).join(', ')
-          : '';
-        setVal(7, suspectNames || report.suspectName || report.suspect || '');
-        setVal(8, fd.complaintInfo?.content || fd.complaintInfo?.description || report.description || '');
-
-        // Section 3: የተከናወኑ የምርመራ ሂደቶች (index 9)
-        const processes = Array.isArray(fd.processes) ? fd.processes : [];
-        const methodologyParts: string[] = [];
-        const documents = fd.documents || fd.reviewedDocuments || fd.evidenceDocuments;
-        if (Array.isArray(documents) && documents.length) {
-          methodologyParts.push(`- የተመረመሩ ሰነዶች: ${documents.map((d: any) => d?.name || d?.title || d).filter(Boolean).join(', ')}`);
-        }
-        methodologyParts.push(...processes.map((p: any) =>
-          `- ${typeLabels[p?.type] || p?.type || ''}${p?.date ? ` (${p.date})` : ''}: ${p?.info || ''}`.trim()
-        ));
-        const witnessInfo = fd.witnesses || fd.witnessCount || fd.numWitnesses;
-        if (witnessInfo) methodologyParts.push(`- ምስክሮች ብዛት: ${witnessInfo}`);
-        const suspectResponse = fd.suspectResponse || fd.response || fd.suspectReply;
-        if (suspectResponse) methodologyParts.push(`- የተጠርጣሪው ምላሽ: ${suspectResponse}`);
-        setVal(9, methodologyParts.filter(Boolean).join('\n'));
-
-        // Section 4: የምርመራው ግኝቶች (indices 10,11,12)
-        setVal(10, fd.finding || '');
-        setVal(11, fd.finding2 || '');
-        setVal(12, fd.challenges || fd.defense || '');
-      } catch (error) {
-        console.error('Error auto-filling template from report:', error);
-      }
-    };
-    fillFromReport();
-  }, [showTemplateModal]);
 
   const openReport = async (id: string) => {
     setReportLoading(true);
@@ -464,16 +311,6 @@ export default function InvestigationsPage() {
               </p>
             </div>
             <div className="flex gap-2">
-              {!isEthicsOfficer && (
-                <Button
-                  variant="outline"
-                  onClick={() => setShowTemplateModal(true)}
-                  className="gap-2"
-                >
-                  <FileText className="w-4 h-4" />
-                  የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
-                </Button>
-              )}
               {statusFilter !== 'Closed' && (
                 <Button
                   onClick={() => router.push("/ethics/investigations/new")}
@@ -678,111 +515,6 @@ export default function InvestigationsPage() {
               </div>
             )}
           </div>
-
-          {/* Investigation Report Template Modal */}
-          {showTemplateModal && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-              <div className="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                    <FileText className="w-5 h-5" />
-                    የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
-                  </h2>
-                  <Button variant="ghost" size="sm" onClick={() => setShowTemplateModal(false)}>
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-                <div className="space-y-6 text-gray-900" ref={templateRef}>
-                  {/* Header */}
-                  <div className="text-center border-b pb-4">
-                    <input disabled={!isAntiCorruptionManager} className="text-xl font-bold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none" />
-                    <input disabled={!isAntiCorruptionManager} className="text-lg font-semibold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none mt-1" />
-                    <p className="text-sm font-bold text-red-700 mt-2">ጥብቅ ሚስጥር (CONFIDENTIAL)</p>
-                    <div className="flex justify-between text-sm mt-4 gap-4">
-                      <label className="flex items-center gap-2">መዝገብ ቁጥር፡- <input disabled={!isAntiCorruptionManager} className="bg-transparent border-b border-gray-400 outline-none w-32 text-center" /></label>
-                      <label className="flex items-center gap-2">ሪፖርቱ የቀረበበት ቀን፡- <input disabled={!isAntiCorruptionManager} type="date" className="bg-transparent border-b border-gray-400 outline-none" /></label>
-                    </div>
-                    <label className="flex items-center gap-2 text-sm mt-2 justify-center">ለ፡- <input disabled={!isAntiCorruptionManager} className="bg-transparent border-b border-gray-400 outline-none flex-1 max-w-md text-center" /></label>
-                  </div>
-
-                  {/* 1. አጭር መግቢያ */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">1. አጭር መግቢያ (Executive Summary)</h3>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
-                  </div>
-
-                  {/* 2. የጥቆማው ዝርዝር */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">2. የጥቆማው ዝርዝር (Summary of Allegation)</h3>
-                    <div className="space-y-2">
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">ጥቆማው የቀረበበት ቀን፡-</span> <input disabled={!isAntiCorruptionManager} type="date" className="border-b border-gray-400 bg-transparent outline-none px-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">ተጠርጣሪው ግለሰብ/ክፍል፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የቀረበው ክስ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                    </div>
-                  </div>
-
-                  {/* 3. የተከናወኑ የምርመራ ሂደቶች */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">3. የተከናወኑ የምርመራ ሂደቶች (Methodology)</h3>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} placeholder="የተመረመሩ ሰነዶችን፣ ምስክሮችን እና ተጠርጣሪውን ምላሽ ይመዝግቡ..." className="w-full mt-3 px-3 py-2 border rounded-lg bg-white text-sm disabled:bg-gray-50" />
-                  </div>
-
-                  {/* 4. የምርመራው ግኝቶች */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">4. የምርመራው ግኝቶች (Findings)</h3>
-                    <div className="space-y-2">
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 1፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 2፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የተጠርጣሪው መከላከያ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                    </div>
-                  </div>
-
-                  {/* 5. ማጠቃለያ */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">5. ማጠቃለያ (Conclusion)</h3>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
-                  </div>
-
-                  {/* 6. የውሳኔ ሀሳቦች */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">6. የውሳኔ ሀሳቦች (Recommendations)</h3>
-                    <div className="space-y-2">
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 1 (በግለሰቡ ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 2 (በአሰራር ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                    </div>
-                  </div>
-
-                  {/* 7. አባሪዎች */}
-                  <div>
-                    <h3 className="text-md font-semibold border-b pb-2 mb-3">7. አባሪዎች (Attachments)</h3>
-                    <div className="space-y-2">
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ሀ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ለ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                    </div>
-                  </div>
-
-                  {/* Signature */}
-                  <div className="border-t pt-6 mt-8">
-                    <label className="flex items-center gap-2 text-gray-700"><span className="font-medium whitespace-nowrap">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                    <div className="flex gap-16 mt-4">
-                      <label className="flex items-center gap-2 text-gray-700"><span className="font-medium">ፊርማ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 w-40 disabled:bg-gray-50" /></label>
-                      <label className="flex items-center gap-2 text-gray-700"><span className="font-medium">ቀን፡-</span> <input disabled={!isAntiCorruptionManager} type="date" className="border-b border-gray-400 bg-transparent outline-none disabled:bg-gray-50" /></label>
-                    </div>
-                  </div>
-                </div>
-                {isAntiCorruptionManager && (
-                  <div className="flex justify-end gap-2 mt-6 pt-4 border-t">
-                    <Button variant="outline" onClick={handleSaveTemplate}>
-                      Save
-                    </Button>
-                    <Button onClick={handleSendTemplateToOrgHead} disabled={sendingTemplate}>
-                      {sendingTemplate ? 'Sending...' : 'Send to Org Head'}
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
 
           {/* Investigation Report Modal */}
           {(reportInvestigation || reportLoading) && (
