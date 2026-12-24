@@ -197,9 +197,14 @@ export default function InvestigationsPage() {
 
         // Section 3: የተከናወኑ የምርመራ ሂደቶች (index 9)
         const processes = Array.isArray(fd.processes) ? fd.processes : [];
-        const methodologyParts = processes.map((p: any) =>
+        const methodologyParts: string[] = [];
+        const documents = fd.documents || fd.reviewedDocuments || fd.evidenceDocuments;
+        if (Array.isArray(documents) && documents.length) {
+          methodologyParts.push(`- የተመረመሩ ሰነዶች: ${documents.map((d: any) => d?.name || d?.title || d).filter(Boolean).join(', ')}`);
+        }
+        methodologyParts.push(...processes.map((p: any) =>
           `- ${typeLabels[p?.type] || p?.type || ''}${p?.date ? ` (${p.date})` : ''}: ${p?.info || ''}`.trim()
-        );
+        ));
         const witnessInfo = fd.witnesses || fd.witnessCount || fd.numWitnesses;
         if (witnessInfo) methodologyParts.push(`- ምስክሮች ብዛት: ${witnessInfo}`);
         const suspectResponse = fd.suspectResponse || fd.response || fd.suspectReply;
@@ -719,11 +724,6 @@ export default function InvestigationsPage() {
                   {/* 3. የተከናወኑ የምርመራ ሂደቶች */}
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">3. የተከናወኑ የምርመራ ሂደቶች (Methodology)</h3>
-                    <ul className="list-disc list-inside space-y-2 text-gray-700">
-                      <li>የተመረመሩ ሰነዶች ዝርዝር (ለምሳሌ፡ የግዥ ሰነዶች፣ ደረሰኞች፣ ቃለ-ጉባኤዎች)።</li>
-                      <li>ቃላቸውን የሰጡ ምስክሮች ብዛት (ስማቸው በሚስጥር ኮድ ተተክቶ፣ ለምሳሌ፡ ምስክር 01፣ ምስክር 02)።</li>
-                      <li>ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ።</li>
-                    </ul>
                     <textarea disabled={!isAntiCorruptionManager} rows={4} placeholder="የተመረመሩ ሰነዶችን፣ ምስክሮችን እና ተጠርጣሪውን ምላሽ ይመዝግቡ..." className="w-full mt-3 px-3 py-2 border rounded-lg bg-white text-sm disabled:bg-gray-50" />
                   </div>
 
