@@ -434,6 +434,9 @@ export default function InvestigationDetailPage() {
     return userRoles.some(role => role === 'ethics_officer');
   };
 
+  const managerHasCommented = messages.some(m => /anti.?corruption/i.test(m.senderRole || ''));
+  const isFormReadOnly = investigation?.status === 'Report Submitted' && !managerHasCommented;
+
   const handlePlanSubmit = async () => {
     if (!investigation) return;
 
@@ -3360,6 +3363,13 @@ export default function InvestigationDetailPage() {
                 </Badge>
               </div>
 
+              {isFormReadOnly && (
+                <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800">
+                  This report has been sent to the Anti-Corruption Manager and is now read-only. It will become editable again after the manager comments.
+                </div>
+              )}
+
+              <div className={isFormReadOnly ? 'pointer-events-none opacity-60 select-none' : ''}>
               {/* FR-01: Complaint Information (Read-only) */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
@@ -3797,10 +3807,11 @@ export default function InvestigationDetailPage() {
                     />
                   </div>
                 </div>
+              </div>
                 <div className="flex justify-end mt-6 pt-4 border-t">
                   <Button
                     onClick={handleSendToManager}
-                    disabled={sendingToManager || investigation?.status === 'Report Submitted'}
+                    disabled={sendingToManager || isFormReadOnly}
                     className="gap-2"
                   >
                     <Send className="w-4 h-4" />
