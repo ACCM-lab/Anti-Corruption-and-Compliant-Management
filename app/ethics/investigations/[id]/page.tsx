@@ -238,6 +238,8 @@ export default function InvestigationDetailPage() {
     // Section 6: Recommendations
     recommendation1: "",
     recommendation2: "",
+    // የውሳኔ ሀሳቦች
+    decisionThoughts: "",
     // Section 7: Attachments
     attachments: "",
     // Signature
@@ -903,6 +905,7 @@ export default function InvestigationDetailPage() {
       conclusion: fd.conclusions?.conclusion || investigation.decision || '',
       recommendation1: fd.conclusions?.recommendation1 || investigation.recommendation || '',
       recommendation2: fd.conclusions?.recommendation2 || '',
+      decisionThoughts: fd.conclusions?.decisionThoughts || investigation.decision || '',
       attachments: '',
       preparedBy: investigatorName,
       signature: '',
@@ -936,6 +939,7 @@ export default function InvestigationDetailPage() {
           conclusion: investigationReportData.conclusion,
           recommendation1: investigationReportData.recommendation1,
           recommendation2: investigationReportData.recommendation2,
+          decision: investigationReportData.decisionThoughts || investigationReportData.conclusion,
           attachments: investigationReportData.attachments,
           preparedBy: investigationReportData.preparedBy,
           signature: investigationReportData.signature,
@@ -3272,11 +3276,11 @@ export default function InvestigationDetailPage() {
               )}
               {isEthicsDepartment() && (investigation?.status === "Under Investigation" || investigation?.status === "Report Submitted") && (
                 <Button
-                  onClick={() => setShowReviewModal(true)}
+                  onClick={openInvestigationReportModal}
                   className="gap-2"
                 >
                   <CheckCircle className="w-4 h-4" />
-                  Review & Approve
+                  Review & Approve Investigation
                 </Button>
               )}
               {isEthicsDepartment() && investigation?.status === "Under Review" && (
@@ -5408,6 +5412,20 @@ export default function InvestigationDetailPage() {
                           placeholder="ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]።"
                         />
                       </div>
+                    </div>
+                  </div>
+
+                  {/* የውሳኔ ሀሳቦች */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኔ ሀሳቦች</h4>
+                    <div>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg leading-relaxed"
+                        rows={5}
+                        value={investigationReportData.decisionThoughts}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, decisionThoughts: e.target.value})}
+                        placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
+                      />
                     </div>
                   </div>
 
