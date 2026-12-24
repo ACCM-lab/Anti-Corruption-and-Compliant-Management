@@ -3758,7 +3758,11 @@ export default function InvestigationDetailPage() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">የዘጋጀው ስም</label>
                       <p className="text-gray-900">
-                        {(investigationFormData?.conclusions?.preparedBy || (investigation as any)?.preparedBy || investigation?.assignedInvestigator || 'N/A')}
+                        {investigationFormData?.conclusions?.preparedBy
+                          || (investigation as any)?.preparedBy
+                          || (typeof investigation?.assignedInvestigator === 'object' && investigation?.assignedInvestigator
+                            ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}`
+                            : (investigation?.assignedInvestigator || 'N/A'))}
                       </p>
                     </div>
                     <div>
