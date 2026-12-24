@@ -40,6 +40,18 @@ export class InvestigationsController {
     });
   }
 
+  @Post('template/send')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Send investigation report template to Org Heads' })
+  @ApiResponse({ status: 200, description: 'Template sent successfully' })
+  async sendInvestigationTemplate(
+    @Body() body: { content: string },
+    @Request() req
+  ) {
+    const userId = req.user?.id || req.user?.sub;
+    return this.ethicsService.sendInvestigationTemplate(body.content, userId);
+  }
+
   @Get(':id')
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: 'Get investigation by ID' })

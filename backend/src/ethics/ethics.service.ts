@@ -582,6 +582,29 @@ export class EthicsService {
     }
   }
 
+  // Send investigation report template to Org Heads
+  async sendInvestigationTemplate(content: string, senderId?: string) {
+    const orgHeads = await this.prisma.user.findMany({
+      where: {
+        roles: { has: 'OrgHead' },
+        ...(senderId ? { id: { not: senderId } } : {}),
+      },
+    });
+
+    for (const orgHead of orgHeads) {
+      await this.notificationService.createNotification(
+        orgHead.id,
+        'Investigation Report Template',
+        content,
+        'INVESTIGATION_TEMPLATE',
+        undefined,
+        undefined,
+      );
+    }
+
+    return { sent: orgHeads.length };
+  }
+
   // Step 7: Review Investigation Report (Reviewer / Supervisor)
   async reviewInvestigationReport(investigationId: string, reviewData: any, reviewerId: string) {
     const investigation = await this.prisma.antiCorruptionInvestigation.findUnique({

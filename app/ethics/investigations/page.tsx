@@ -3,7 +3,7 @@
 import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Search, Filter, Download, Eye, Plus, AlertTriangle, Clock, CheckCircle, FileText, X } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
@@ -65,11 +65,82 @@ export default function InvestigationsPage() {
   const [newReportMessage, setNewReportMessage] = useState("");
   const [sendingReportMessage, setSendingReportMessage] = useState(false);
   const [showTemplateModal, setShowTemplateModal] = useState(false);
+  const [sendingTemplate, setSendingTemplate] = useState(false);
+  const templateRef = useRef<HTMLDivElement>(null);
   const userRoles = getCurrentUserRoles();
   const isEthicsOfficer = userRoles.includes('ethics_officer');
   const isAntiCorruptionManager = userRoles.includes('ethics_anti_corruption');
 
   const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
+
+  const collectTemplateFields = () => {
+    if (!templateRef.current) return [] as { label: string; value: string }[];
+    const fields: { label: string; value: string }[] = [];
+    templateRef.current.querySelectorAll('input, textarea').forEach((el) => {
+      const input = el as HTMLInputElement | HTMLTextAreaElement;
+      const labelEl = input.closest('label');
+      let label = labelEl ? (labelEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (!label) {
+        const prev = input.previousElementSibling;
+        label = prev?.textContent?.trim() || '';
+      }
+      fields.push({ label, value: input.value });
+    });
+    return fields;
+  };
+
+  const handleSaveTemplate = () => {
+    const values = collectTemplateFields().map(f => f.value);
+    localStorage.setItem('investigation_template', JSON.stringify(values));
+    alert('Template saved successfully.');
+  };
+
+  const handleSendTemplateToOrgHead = async () => {
+    const content = collectTemplateFields()
+      .filter(f => f.value.trim())
+      .map(f => `${f.label}: ${f.value}`)
+      .join('\n');
+    if (!content.trim()) {
+      alert('Template is empty. Please fill in the fields first.');
+      return;
+    }
+    setSendingTemplate(true);
+    try {
+      const token = readToken();
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/template/send`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ content }),
+      });
+      if (response.ok) {
+        alert('Template sent to Org Head successfully.');
+      } else {
+        alert('Failed to send template to Org Head.');
+      }
+    } catch (error) {
+      console.error('Error sending template:', error);
+      alert('Failed to send template to Org Head.');
+    } finally {
+      setSendingTemplate(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!showTemplateModal) return;
+    const saved = localStorage.getItem('investigation_template');
+    if (!saved || !templateRef.current) return;
+    try {
+      const values: string[] = JSON.parse(saved);
+      const fields = templateRef.current.querySelectorAll('input, textarea');
+      fields.forEach((el, i) => {
+        const input = el as HTMLInputElement | HTMLTextAreaElement;
+        if (values[i] !== undefined) input.value = values[i];
+      });
+    } catch {}
+  }, [showTemplateModal]);
 
   const openReport = async (id: string) => {
     setReportLoading(true);
@@ -541,7 +612,7 @@ export default function InvestigationsPage() {
                     <X className="w-4 h-4" />
                   </Button>
                 </div>
-                <div className="space-y-6 text-gray-900">
+                <div className="space-y-6 text-gray-900" ref={templateRef}>
                   {/* Header */}
                   <div className="text-center border-b pb-4">
                     <input disabled={!isAntiCorruptionManager} className="text-xl font-bold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none" />
@@ -624,6 +695,16 @@ export default function InvestigationsPage() {
                     </div>
                   </div>
                 </div>
+                {isAntiCorruptionManager && (
+                  <div className="flex justify-end gap-2 mt-6 pt-4 border-t">
+                    <Button variant="outline" onClick={handleSaveTemplate}>
+                      Save
+                    </Button>
+                    <Button onClick={handleSendTemplateToOrgHead} disabled={sendingTemplate}>
+                      {sendingTemplate ? 'Sending...' : 'Send to Org Head'}
+                    </Button>
+                  </div>
+                )}
               </div>
             </div>
           )}
