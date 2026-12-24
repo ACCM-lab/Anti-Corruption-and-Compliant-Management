@@ -3606,7 +3606,7 @@ export default function InvestigationDetailPage() {
                         {process.type && (
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                              ማጠቃለያ
+                              የተገኘ መረጃ
                             </label>
                             <textarea
                               className="w-full px-3 py-2 border rounded-lg"
