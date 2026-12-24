@@ -3456,7 +3456,7 @@ export default function InvestigationDetailPage() {
                     <div key={activity.id} className="border rounded-lg p-4 bg-gray-50">
                       <div className="flex items-center justify-between mb-4">
                         <h4 className="font-semibold text-gray-900">
-                          ምርመራ {index + 1} (Investigation {index + 1})
+                          ምርመራ {index + 1}
                         </h4>
                         <div className="flex gap-2">
                           <Button
@@ -3630,7 +3630,7 @@ export default function InvestigationDetailPage() {
                     <div key={finding.id} className="border rounded-lg p-4 bg-gray-50">
                       <div className="flex items-center justify-between mb-4">
                         <h4 className="font-semibold text-gray-900">
-                          ግኝት {index + 1} (Finding {index + 1})
+                          ግኝት {index + 1}
                         </h4>
                         <div className="flex gap-2">
                           <Button
