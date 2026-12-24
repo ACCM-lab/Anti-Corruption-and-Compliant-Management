@@ -301,6 +301,7 @@ export default function InvestigationDetailPage() {
   const [savingTemplate, setSavingTemplate] = useState(false);
   const [finalDecisionText, setFinalDecisionText] = useState("");
   const [finalDecisionLoading, setFinalDecisionLoading] = useState(false);
+  const [penaltyType, setPenaltyType] = useState("");
 
   const fetchInvestigation = async () => {
     try {
@@ -1222,6 +1223,11 @@ export default function InvestigationDetailPage() {
     try {
       const token = readToken();
       const newStatus = action === 'approve' ? 'Approved' : 'Returned for Further Investigation';
+      const existingFd = investigationFormData || (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData || {});
+      const mergedFormData = {
+        ...existingFd,
+        penaltyType: penaltyType || undefined,
+      };
       const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
         method: 'PATCH',
         credentials: "include",
@@ -1232,12 +1238,14 @@ export default function InvestigationDetailPage() {
         body: JSON.stringify({
           status: newStatus,
           decision: finalDecisionText.trim() || undefined,
+          formData: JSON.stringify(mergedFormData),
         }),
       });
       if (!response.ok) {
         throw new Error('Failed to submit final decision');
       }
       setFinalDecisionText("");
+      setPenaltyType("");
       await fetchInvestigation();
     } catch (error) {
       console.error('Error submitting final decision:', error);
@@ -3921,6 +3929,26 @@ export default function InvestigationDetailPage() {
                 Final Decision
               </h2>
               <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Penalty Type
+                  </label>
+                  <select
+                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                    value={penaltyType}
+                    onChange={(e) => setPenaltyType(e.target.value)}
+                  >
+                    <option value="">Select penalty type...</option>
+                    <option value="Written warning">Written warning — የጽሑፍ ማስጠንቀቂያ</option>
+                    <option value="Salary deduction">Salary deduction — የደመወዝ ቅጣት</option>
+                    <option value="Suspension">Suspension — ከሥራ ማገድ</option>
+                    <option value="Demotion">Demotion — የደረጃ ዝቅ ማድረግ</option>
+                    <option value="Dismissal">Dismissal — ከሥራ ማሰናበት</option>
+                    <option value="Restitution">Restitution — የገንዘብ ወይም ንብረት መመለስ</option>
+                    <option value="Court-imposed fine">Court-imposed fine — በፍርድ ቤት የተወሰነ መቀጮ</option>
+                    <option value="Imprisonment">Imprisonment — እስራት</option>
+                  </select>
+                </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Final Decision
