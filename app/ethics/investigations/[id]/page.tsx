@@ -462,10 +462,11 @@ export default function InvestigationDetailPage() {
   };
 
   const managerHasCommented = messages.some(m => /anti.?corruption/i.test(m.senderRole || ''));
-  const isFormReadOnly = investigation?.status === 'Report Submitted' && !managerHasCommented;
   const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
-  const canEditAfterManagerComment = managerHasCommented && isEthicsOfficer() && !isEthicsDepartment();
-  const showManagerReport = submittedStatuses.includes(investigation?.status || '') && !canEditAfterManagerComment;
+  const isSubmitted = submittedStatuses.includes(investigation?.status || '');
+  const canReviseReturnedReport = investigation?.status === 'Returned for Further Investigation' && isEthicsOfficer() && !isEthicsDepartment();
+  const isFormReadOnly = isSubmitted && !canReviseReturnedReport;
+  const showManagerReport = isSubmitted && !canReviseReturnedReport;
 
   const handlePlanSubmit = async () => {
     if (!investigation) return;
@@ -3794,7 +3795,7 @@ export default function InvestigationDetailPage() {
 
               {isFormReadOnly && (
                 <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800">
-                  This report has been sent to the Anti-Corruption Manager and is now read-only. It will become editable again after the manager comments.
+                  This report has been sent to the Anti-Corruption Manager and is now read-only.
                 </div>
               )}
 
