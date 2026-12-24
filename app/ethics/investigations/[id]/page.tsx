@@ -5494,11 +5494,13 @@ export default function InvestigationDetailPage() {
 
                   <div className="flex gap-2 justify-end pt-4 border-t">
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
-                      Cancel
+                      {showManagerReport ? 'Close' : 'Cancel'}
                     </Button>
-                    <Button onClick={handleInvestigationReportSubmit}>
-                      Submit Report
-                    </Button>
+                    {!showManagerReport && (
+                      <Button onClick={handleInvestigationReportSubmit}>
+                        Submit Report
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>
