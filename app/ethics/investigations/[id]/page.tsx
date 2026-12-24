@@ -3788,31 +3788,17 @@ export default function InvestigationDetailPage() {
                       placeholder="Enter investigation conclusion..."
                     />
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Recommendation 1
-                      </label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
-                        rows={3}
-                        value={conclusions.recommendation1}
-                        onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
-                        placeholder="First recommendation..."
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Recommendation 2
-                      </label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
-                        rows={3}
-                        value={conclusions.recommendation2}
-                        onChange={(e) => setConclusions({...conclusions, recommendation2: e.target.value})}
-                        placeholder="Second recommendation..."
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Recommendation 1
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg"
+                      rows={3}
+                      value={conclusions.recommendation1}
+                      onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
+                      placeholder="First recommendation..."
+                    />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
