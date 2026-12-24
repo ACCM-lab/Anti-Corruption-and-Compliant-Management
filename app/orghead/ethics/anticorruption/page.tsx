@@ -7,12 +7,13 @@ import { useEffect, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Button } from "@/app/components/ui/button";
-import { ArrowLeft, CheckCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle, FileText } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
 export default function OrgHeadEthicsPage() {
   const router = useRouter();
   const [closedReports, setClosedReports] = useState<any[]>([]);
+  const [submittedInvestigations, setSubmittedInvestigations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   function getToken() {
@@ -88,6 +89,22 @@ export default function OrgHeadEthicsPage() {
         console.log('=== END ETHICS DEBUG ===');
         
         setClosedReports(closedData);
+
+        // Fetch submitted investigation reports
+        const invRes = await fetch(`${API_BASE}/api/ethics/investigations?bypassUserFilter=true`, { credentials: "include",
+          headers,
+          signal: abortController.signal
+        });
+        if (invRes.ok) {
+          const invData = await invRes.json();
+          const invArray = Array.isArray(invData) ? invData : (invData.investigations || invData.data || []);
+          const submittedStatuses = [
+            'Report Submitted', 'Under Review', 'Returned for Further Investigation',
+            'Pending Decision', 'Referred', 'Closed', 'Reopened', 'Approved'
+          ];
+          const submitted = invArray.filter((inv: any) => submittedStatuses.includes(inv.status));
+          setSubmittedInvestigations(submitted);
+        }
       } catch (error) {
         if (error instanceof Error && error.name !== 'AbortError') {
           console.error('Failed to fetch closed reports:', error);
@@ -112,6 +129,37 @@ export default function OrgHeadEthicsPage() {
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
+
+          {/* Submitted Investigation Reports */}
+          <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">Submitted Investigation Reports</h2>
+            {submittedInvestigations.length === 0 ? (
+              <div className="p-8 text-center">
+                <FileText className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                <p className="text-gray-600">No investigation reports have been submitted yet.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {submittedInvestigations.map((inv) => (
+                  <Card
+                    key={inv.id}
+                    className="cursor-pointer hover:shadow-lg transition-shadow"
+                    onClick={() => router.push(`/ethics/investigations/${inv.id}`)}
+                  >
+                    <CardContent className="p-6 text-center">
+                      <p className="text-lg font-semibold text-blue-600">
+                        {inv.caseNumber || inv.id}
+                      </p>
+                      <p className="text-sm text-gray-500 mt-1">{inv.category || ''}</p>
+                      <span className="inline-block mt-2 px-2 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-800">
+                        {inv.status}
+                      </span>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Closed Reports Grid */}
           <div className="bg-white rounded-xl shadow-sm border p-6">
