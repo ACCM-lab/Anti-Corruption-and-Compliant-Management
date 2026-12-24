@@ -3275,68 +3275,6 @@ export default function InvestigationDetailPage() {
 
           {/* All Sections in Single Scrollable Layout */}
           <div className="space-y-8">
-            {/* Conclusion */}
-            {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.decision && (
-              <div className="border rounded-lg p-6 bg-green-50">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5" />
-                    5. ማጠቃለያ (Conclusion)
-                  </h2>
-                  <Badge className="bg-green-100 text-green-800">
-                    {investigation.status}
-                  </Badge>
-                </div>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      ማጠቃለያ
-                    </label>
-                    <p className="text-gray-900 whitespace-pre-wrap">{investigation.decision}</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Investigator's Recommendations */}
-            {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.recommendation && (
-              <div className="border rounded-lg p-6 bg-blue-50">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                    <ClipboardList className="w-5 h-5" />
-                    6. የውሳኔ ሀሳቦች (Recommendations)
-                  </h2>
-                  <Badge className="bg-blue-100 text-blue-800">
-                    {investigation.status}
-                  </Badge>
-                </div>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      እርምጃ 1 (በግለሰቡ ላይ)
-                    </label>
-                    <p className="text-gray-900 whitespace-pre-wrap">{investigation.recommendation}</p>
-                  </div>
-                  {investigation.decision && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        እርምጃ 2 (በአሰራር ላይ)
-                      </label>
-                      <p className="text-gray-900 whitespace-pre-wrap">{investigation.decision}</p>
-                    </div>
-                  )}
-                  {investigation.outcome && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        ዉጤት
-                      </label>
-                      <Badge className="bg-green-100 text-green-800">{investigation.outcome}</Badge>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
             {/* Attachments */}
             {(investigation?.status === 'Report Submitted' || investigation?.status === 'Under Review' || investigation?.status === 'Approved') && investigation?.evidence && investigation.evidence.length > 0 && (
               <div className="border rounded-lg p-6 bg-purple-50">
