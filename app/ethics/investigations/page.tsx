@@ -4,7 +4,7 @@ import { DashboardLayout } from "@/app/components/dashboard-layout";
 import { AuthGuard } from "@/app/components/auth-guard";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search, Filter, Download, Eye, Plus, AlertTriangle, Clock, CheckCircle } from "lucide-react";
+import { Search, Filter, Download, Eye, Plus, AlertTriangle, Clock, CheckCircle, FileText, X } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select";
@@ -59,6 +59,36 @@ export default function InvestigationsPage() {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [activeTab, setActiveTab] = useState("all");
+  const [reportInvestigation, setReportInvestigation] = useState<any>(null);
+  const [reportLoading, setReportLoading] = useState(false);
+
+  const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
+
+  const openReport = async (id: string) => {
+    setReportLoading(true);
+    try {
+      const token = readToken();
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${id}`, { credentials: "include",
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      if (response.ok) {
+        setReportInvestigation(await response.json());
+      }
+    } catch (error) {
+      console.error('Error fetching investigation report:', error);
+    } finally {
+      setReportLoading(false);
+    }
+  };
+
+  const getReportFormData = () => {
+    if (!reportInvestigation?.formData) return null;
+    try {
+      return typeof reportInvestigation.formData === 'string' ? JSON.parse(reportInvestigation.formData) : reportInvestigation.formData;
+    } catch {
+      return null;
+    }
+  };
 
   useEffect(() => {
     // Check URL parameters for filter
@@ -407,15 +437,29 @@ export default function InvestigationsPage() {
                           {formatDate(investigation.targetCompletionDate)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => router.push(`/ethics/investigations/${investigation.id}`)}
-                            className="gap-1"
-                          >
-                            <Eye className="w-4 h-4" />
-                            View
-                          </Button>
+                          <div className="flex items-center gap-1">
+                            {submittedStatuses.includes(investigation.status) && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => openReport(investigation.id)}
+                                className="gap-1"
+                                title="View Investigation Report"
+                              >
+                                <FileText className="w-4 h-4" />
+                                Report
+                              </Button>
+                            )}
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => router.push(`/ethics/investigations/${investigation.id}`)}
+                              className="gap-1"
+                            >
+                              <Eye className="w-4 h-4" />
+                              View
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -424,6 +468,188 @@ export default function InvestigationsPage() {
               </div>
             )}
           </div>
+
+          {/* Investigation Report Modal */}
+          {(reportInvestigation || reportLoading) && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+              <div className="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                    <FileText className="w-5 h-5" />
+                    Investigation Report
+                  </h2>
+                  <Button variant="ghost" size="sm" onClick={() => { setReportInvestigation(null); setReportLoading(false); }}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                {reportLoading ? (
+                  <div className="text-center py-8 text-gray-500">Loading report...</div>
+                ) : reportInvestigation && (() => {
+                  const formData = getReportFormData();
+                  const inv = reportInvestigation;
+                  const report = inv.report || inv.complaint || {};
+                  const typeLabels: Record<string, string> = {
+                    phone: 'የስልክ',
+                    letter: 'የመልክት መፃፃፍ',
+                    in_person: 'ቀጥታ በአካል',
+                    interview: 'በኢንተርቪው',
+                  };
+                  return (
+                    <div className="space-y-8">
+                      {/* 1. የጥቆማ መረጃ */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">1. የጥቆማ መረጃ</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዝርዝር</label>
+                            <p className="text-gray-900">{report.description || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">ሪፖርቱ የቀረበበት ቀን</label>
+                            <p className="text-gray-900">{inv.createdAt ? new Date(inv.createdAt).toLocaleDateString() : 'N/A'}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማ ይዘት</label>
+                            <p className="text-gray-900">{report.description || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">ጥቆማ የቀረበበት አካል</label>
+                            <p className="text-gray-900">{report.institution || report.complainantDepartment || report.departmentName || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዓይነት</label>
+                            <p className="text-gray-900">{inv.category || report.category || 'N/A'}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 2. ተጠርጣሪው ግለሰብ/ክፍል */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">2. ተጠርጣሪው ግለሰብ/ክፍል</h3>
+                        {formData?.suspects?.length > 0 ? (
+                          <div className="space-y-3">
+                            {formData.suspects.map((suspect: any, index: number) => (
+                              <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                                <div className="flex items-start justify-between mb-2">
+                                  <div>
+                                    <h4 className="font-semibold text-gray-900">{suspect.name || `Suspect ${index + 1}`}</h4>
+                                    <Badge className="bg-yellow-100 text-yellow-800 mt-1">
+                                      {suspect.type === 'individual' ? 'Individual' : 'Department'}
+                                    </Badge>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4 text-sm">
+                                  {suspect.department && (
+                                    <div>
+                                      <p className="text-gray-500">Department</p>
+                                      <p className="text-gray-900">{suspect.department}</p>
+                                    </div>
+                                  )}
+                                  {suspect.position && (
+                                    <div>
+                                      <p className="text-gray-500">Position</p>
+                                      <p className="text-gray-900">{suspect.position}</p>
+                                    </div>
+                                  )}
+                                  {suspect.reason && (
+                                    <div className="col-span-2">
+                                      <p className="text-gray-500">Reason for Suspicion</p>
+                                      <p className="text-gray-900">{suspect.reason}</p>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-gray-500">N/A</p>
+                        )}
+                      </div>
+
+                      {/* 3. የምርመራ ሂደት */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">3. የምርመራ ሂደት</h3>
+                        {formData?.processes?.length > 0 ? (
+                          <div className="space-y-3">
+                            {formData.processes.map((process: any, index: number) => (
+                              <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h4 className="font-semibold text-gray-900">
+                                    ሂደት {index + 1}: {typeLabels[process.type] || process.type || 'N/A'}
+                                  </h4>
+                                  {process.date && (
+                                    <span className="text-sm text-gray-500">{process.date}</span>
+                                  )}
+                                </div>
+                                <div className="space-y-2 text-sm">
+                                  {process.phoneNumber && (
+                                    <div>
+                                      <p className="text-gray-500">የስልክ ቁጥር</p>
+                                      <p className="text-gray-900">{process.phoneNumber}</p>
+                                    </div>
+                                  )}
+                                  {process.letterDetails && (
+                                    <div>
+                                      <p className="text-gray-500">የመልክት ዝርዝር</p>
+                                      <p className="text-gray-900 whitespace-pre-wrap">{process.letterDetails}</p>
+                                    </div>
+                                  )}
+                                  {process.inPersonDetails && (
+                                    <div>
+                                      <p className="text-gray-500">ዝርዝር</p>
+                                      <p className="text-gray-900 whitespace-pre-wrap">{process.inPersonDetails}</p>
+                                    </div>
+                                  )}
+                                  {process.interviewDetails && (
+                                    <div>
+                                      <p className="text-gray-500">የቃለ መጠይቅ ዝርዝር</p>
+                                      <p className="text-gray-900 whitespace-pre-wrap">{process.interviewDetails}</p>
+                                    </div>
+                                  )}
+                                  {process.summary && (
+                                    <div>
+                                      <p className="text-gray-500">የተገኘ መረጃ</p>
+                                      <p className="text-gray-900 whitespace-pre-wrap">{process.summary}</p>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-gray-500">N/A</p>
+                        )}
+                      </div>
+
+                      {/* 4. የምርመራ ግኝት */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">4. የምርመራ ግኝት</h3>
+                        <p className="text-gray-900 whitespace-pre-wrap">
+                          {formData?.findingText || inv.findings || 'N/A'}
+                        </p>
+                      </div>
+
+                      {/* 5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች</h3>
+                        <p className="text-gray-900 whitespace-pre-wrap">
+                          {formData?.conclusions?.conclusion || inv.decision || 'N/A'}
+                        </p>
+                      </div>
+
+                      {/* 6. የባለሙያ አስተያየት */}
+                      <div>
+                        <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">6. የባለሙያ አስተያየት</h3>
+                        <p className="text-gray-900 whitespace-pre-wrap">
+                          {formData?.conclusions?.recommendation1 || inv.recommendation || 'N/A'}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+          )}
         </div>
       </DashboardLayout>
     </AuthGuard>
