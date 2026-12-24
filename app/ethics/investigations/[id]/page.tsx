@@ -862,13 +862,15 @@ export default function InvestigationDetailPage() {
       : (investigation.assignedInvestigator || getCurrentUserName() || '');
 
     // Parse the ethics officer's investigation report form data
-    let fd: any = {};
-    try {
-      fd = investigation.formData
-        ? (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData)
-        : {};
-    } catch (e) {
-      console.error('Error parsing investigation formData:', e);
+    let fd: any = investigationFormData || {};
+    if (!fd || Object.keys(fd).length === 0) {
+      try {
+        fd = investigation.formData
+          ? (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData)
+          : {};
+      } catch (e) {
+        console.error('Error parsing investigation formData:', e);
+      }
     }
     const suspects = Array.isArray(fd.suspects) ? fd.suspects : [];
     const processes = Array.isArray(fd.processes) ? fd.processes : [];
@@ -877,16 +879,28 @@ export default function InvestigationDetailPage() {
       .filter(Boolean)
       .join(', ');
     const processSummaries = processes
-      .map((p: any) => {
+      .map((p: any, idx: number) => {
         const typeLabels: Record<string, string> = {
           phone: 'የስልክ', letter: 'የመልክት መፃፃፍ', in_person: 'ቀጥታ በአካል', interview: 'በኢንተርቪው',
         };
         const label = typeLabels[p?.type] || p?.type || '';
-        const detail = p?.summary || p?.info || p?.description || '';
-        return [label, p?.date, detail].filter(Boolean).join(' - ');
+        const details: string[] = [];
+        if (p?.phoneNumber) details.push(`የስልክ ቁጥር: ${p.phoneNumber}`);
+        if (p?.callTime) details.push(`ሰዓት: ${p.callTime}`);
+        if (p?.letterNumber) details.push(`የመልክት ቁጥር: ${p.letterNumber}`);
+        if (p?.recipient) details.push(`ለተላከለት: ${p.recipient}`);
+        if (p?.location) details.push(`ቦታ: ${p.location}`);
+        if (p?.participants) details.push(`ተሳታፊዎች: ${p.participants}`);
+        if (p?.interviewee) details.push(`የተጠየቀ ሰው/ክፍል: ${p.interviewee}`);
+        if (p?.letterDetails) details.push(`የመልክት ዝርዝር: ${p.letterDetails}`);
+        if (p?.inPersonDetails) details.push(`ዝርዝር: ${p.inPersonDetails}`);
+        if (p?.interviewDetails) details.push(`የቃለ መጠይቅ ዝርዝር: ${p.interviewDetails}`);
+        if (p?.summary) details.push(`የተገኘ መረጃ: ${p.summary}`);
+        const header = [`ሂደት ${idx + 1}${label ? ` - ${label}` : ''}`, p?.date].filter(Boolean).join(' - ');
+        return [header, ...details].filter(Boolean).join('\n');
       })
       .filter(Boolean)
-      .join('\n');
+      .join('\n\n');
     const interviewCount = processes.filter((p: any) => p?.type === 'interview').length;
 
     setInvestigationReportData({
