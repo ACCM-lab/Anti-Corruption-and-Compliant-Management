@@ -3463,6 +3463,46 @@ export default function InvestigationDetailPage() {
             </div>
           </div>
 
+          {/* Manager Review: Comment, Approve & Reject */}
+          {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
+            <div className="border rounded-lg p-6 bg-white shadow-sm">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5" />
+                Manager Review
+              </h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Manager Comment
+                  </label>
+                  <textarea
+                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                    rows={3}
+                    value={managerReviewComment}
+                    onChange={(e) => setManagerReviewComment(e.target.value)}
+                    placeholder="Add your comment or decision remarks..."
+                  />
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <Button
+                    variant="outline"
+                    className="text-red-600 border-red-300 hover:bg-red-50"
+                    onClick={() => handleManagerDecision('reject')}
+                    disabled={managerDecisionLoading}
+                  >
+                    {managerDecisionLoading ? 'Processing...' : 'Reject'}
+                  </Button>
+                  <Button
+                    className="bg-green-600 hover:bg-green-700"
+                    onClick={() => handleManagerDecision('approve')}
+                    disabled={managerDecisionLoading}
+                  >
+                    {managerDecisionLoading ? 'Processing...' : 'Approve'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* All Sections in Single Scrollable Layout */}
           <div className="space-y-8">
@@ -5673,6 +5713,34 @@ export default function InvestigationDetailPage() {
                   </div>
 
 
+                  {/* ማጠቃለያ (Conclusion) - Final Conclusion */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
+                    <div>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                        rows={4}
+                        value={investigationReportData.conclusion}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, conclusion: e.target.value})}
+                        placeholder="Final conclusion of the investigation..."
+                      />
+                    </div>
+                  </div>
+
+                  {/* የውሳኇ ሀሳቦች - Final Conclusion */}
+                  <div className="border-b pb-4">
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
+                    <div>
+                      <textarea
+                        className="w-full px-3 py-2 border rounded-lg leading-relaxed"
+                        rows={5}
+                        value={investigationReportData.decisionThoughts}
+                        onChange={(e) => setInvestigationReportData({...investigationReportData, decisionThoughts: e.target.value})}
+                        placeholder="Final decision thoughts and recommendations..."
+                      />
+                    </div>
+                  </div>
+
                   {/* Section 5: Attachments */}
                   <div className="border-b pb-4">
                     <h4 className="text-md font-semibold text-gray-900 mb-3">5. አባሪዎች (Attachments)</h4>
@@ -5721,38 +5789,6 @@ export default function InvestigationDetailPage() {
                       </div>
                     </div>
                   </div>
-
-                  {isEthicsDepartment() && (
-                    <div className="border-t pt-4 mt-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Manager Comment
-                      </label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={3}
-                        value={managerReviewComment}
-                        onChange={(e) => setManagerReviewComment(e.target.value)}
-                        placeholder="Add your comment or decision remarks..."
-                      />
-                      <div className="flex gap-2 justify-end mt-3">
-                        <Button
-                          variant="outline"
-                          className="text-red-600 border-red-300 hover:bg-red-50"
-                          onClick={() => handleManagerDecision('reject')}
-                          disabled={managerDecisionLoading}
-                        >
-                          {managerDecisionLoading ? 'Processing...' : 'Reject'}
-                        </Button>
-                        <Button
-                          className="bg-green-600 hover:bg-green-700"
-                          onClick={() => handleManagerDecision('approve')}
-                          disabled={managerDecisionLoading}
-                        >
-                          {managerDecisionLoading ? 'Processing...' : 'Approve'}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
 
                   <div className="flex gap-2 justify-end pt-4 border-t">
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
