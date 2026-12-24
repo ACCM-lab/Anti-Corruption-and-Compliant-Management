@@ -131,15 +131,90 @@ export default function InvestigationsPage() {
   useEffect(() => {
     if (!showTemplateModal) return;
     const saved = localStorage.getItem('investigation_template');
-    if (!saved || !templateRef.current) return;
-    try {
-      const values: string[] = JSON.parse(saved);
-      const fields = templateRef.current.querySelectorAll('input, textarea');
-      fields.forEach((el, i) => {
-        const input = el as HTMLInputElement | HTMLTextAreaElement;
-        if (values[i] !== undefined) input.value = values[i];
-      });
-    } catch {}
+    if (saved && templateRef.current) {
+      try {
+        const values: string[] = JSON.parse(saved);
+        const fields = templateRef.current.querySelectorAll('input, textarea');
+        fields.forEach((el, i) => {
+          const input = el as HTMLInputElement | HTMLTextAreaElement;
+          if (values[i] !== undefined) input.value = values[i];
+        });
+      } catch {}
+    }
+
+    // Auto-fill sections 2-4 from the latest submitted investigation report
+    const fillFromReport = async () => {
+      try {
+        const token = readToken();
+        const listRes = await fetch(`${API_ORIGIN}/api/ethics/investigations?bypassUserFilter=true`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        if (!listRes.ok) return;
+        const listData = await listRes.json();
+        const list = Array.isArray(listData) ? listData : (listData.investigations || listData.data || []);
+        const submitted = list
+          .filter((i: any) => submittedStatuses.includes(i.status))
+          .sort((a: any, b: any) => new Date(b.createdAt || b.startDate || 0).getTime() - new Date(a.createdAt || a.startDate || 0).getTime());
+        if (!submitted.length) return;
+
+        const detailRes = await fetch(`${API_ORIGIN}/api/ethics/investigations/${submitted[0].id}`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        if (!detailRes.ok) return;
+        const inv = await detailRes.json();
+        const fd = inv.formData
+          ? (typeof inv.formData === 'string' ? JSON.parse(inv.formData) : inv.formData)
+          : {};
+        const report = inv.report || inv.complaint || {};
+
+        const fields = templateRef.current?.querySelectorAll('input, textarea');
+        if (!fields) return;
+        const setVal = (idx: number, val: any) => {
+          const el = fields[idx] as HTMLInputElement | HTMLTextAreaElement;
+          if (el && val !== undefined && val !== null && String(val).trim() !== '') {
+            el.value = String(val);
+          }
+        };
+        const toDateInput = (d: any) => {
+          if (!d) return '';
+          const date = new Date(d);
+          return isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+        };
+        const typeLabels: Record<string, string> = {
+          phone: 'የስልክ',
+          letter: 'የመልክት መፃፃፍ',
+          in_person: 'ቀጥታ በአካል',
+          interview: 'በኢንተርቪው',
+        };
+
+        // Section 2: የጥቆማው ዝርዝር (indices 6,7,8)
+        setVal(6, toDateInput(fd.complaintInfo?.reportDate || report.createdAt || inv.createdAt));
+        const suspectNames = Array.isArray(fd.suspects)
+          ? fd.suspects.map((s: any) => s?.name || s?.department || '').filter(Boolean).join(', ')
+          : '';
+        setVal(7, suspectNames || report.suspectName || report.suspect || '');
+        setVal(8, fd.complaintInfo?.content || fd.complaintInfo?.description || report.description || '');
+
+        // Section 3: የተከናወኑ የምርመራ ሂደቶች (index 9)
+        const processes = Array.isArray(fd.processes) ? fd.processes : [];
+        const methodologyParts = processes.map((p: any) =>
+          `- ${typeLabels[p?.type] || p?.type || ''}${p?.date ? ` (${p.date})` : ''}: ${p?.info || ''}`.trim()
+        );
+        const witnessInfo = fd.witnesses || fd.witnessCount || fd.numWitnesses;
+        if (witnessInfo) methodologyParts.push(`- ምስክሮች ብዛት: ${witnessInfo}`);
+        const suspectResponse = fd.suspectResponse || fd.response || fd.suspectReply;
+        if (suspectResponse) methodologyParts.push(`- የተጠርጣሪው ምላሽ: ${suspectResponse}`);
+        setVal(9, methodologyParts.filter(Boolean).join('\n'));
+
+        // Section 4: የምርመራው ግኝቶች (indices 10,11,12)
+        setVal(10, fd.finding || '');
+        setVal(11, fd.finding2 || '');
+        setVal(12, fd.challenges || fd.defense || '');
+      } catch (error) {
+        console.error('Error auto-filling template from report:', error);
+      }
+    };
+    fillFromReport();
   }, [showTemplateModal]);
 
   const openReport = async (id: string) => {
