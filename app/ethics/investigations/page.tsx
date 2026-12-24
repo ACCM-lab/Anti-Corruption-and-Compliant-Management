@@ -64,6 +64,7 @@ export default function InvestigationsPage() {
   const [reportMessages, setReportMessages] = useState<any[]>([]);
   const [newReportMessage, setNewReportMessage] = useState("");
   const [sendingReportMessage, setSendingReportMessage] = useState(false);
+  const [showTemplateModal, setShowTemplateModal] = useState(false);
   const userRoles = getCurrentUserRoles();
   const isEthicsOfficer = userRoles.includes('ethics_officer');
 
@@ -310,15 +311,25 @@ export default function InvestigationsPage() {
                 {statusFilter === 'Closed' ? 'View all closed investigation cases' : 'Manage investigation lifecycle from assessment to closure'}
               </p>
             </div>
-            {statusFilter !== 'Closed' && (
+            <div className="flex gap-2">
               <Button
-                onClick={() => router.push("/ethics/investigations/new")}
+                variant="outline"
+                onClick={() => setShowTemplateModal(true)}
                 className="gap-2"
               >
-                <Plus className="w-4 h-4" />
-                New Case
+                <FileText className="w-4 h-4" />
+                የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
               </Button>
-            )}
+              {statusFilter !== 'Closed' && (
+                <Button
+                  onClick={() => router.push("/ethics/investigations/new")}
+                  className="gap-2"
+                >
+                  <Plus className="w-4 h-4" />
+                  New Case
+                </Button>
+              )}
+            </div>
           </div>
 
           {/* Tabs */}
@@ -513,6 +524,128 @@ export default function InvestigationsPage() {
               </div>
             )}
           </div>
+
+          {/* Investigation Report Template Modal */}
+          {showTemplateModal && (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+              <div className="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                    <FileText className="w-5 h-5" />
+                    የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
+                  </h2>
+                  <Button variant="ghost" size="sm" onClick={() => setShowTemplateModal(false)}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+                <div className="space-y-8">
+                  {/* 1. የጥቆማ መረጃ */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">1. የጥቆማ መረጃ</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዝርዝር</label>
+                        <p className="text-gray-400">[የጥቆማው ዝርዝር]</p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">ሪፖርቱ የቀረበበት ቀን</label>
+                        <p className="text-gray-400">[ቀን]</p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማ ይዘት</label>
+                        <p className="text-gray-400">[የጥቆማ ይዘት]</p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">ጥቆማ የቀረበበት አካል</label>
+                        <p className="text-gray-400">[አካል]</p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዓይነት</label>
+                        <p className="text-gray-400">[ዓይነት]</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. ተጠርጣሪው ግለሰብ/ክፍል */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">2. ተጠርጣሪው ግለሰብ/ክፍል</h3>
+                    <div className="border rounded-lg p-4 bg-gray-50">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                          <Input disabled placeholder="Enter name or department name" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                          <select disabled className="w-full px-3 py-2 border rounded-lg bg-gray-100">
+                            <option>Individual</option>
+                            <option>Department</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                          <Input disabled placeholder="Department" />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Position</label>
+                          <Input disabled placeholder="Position" />
+                        </div>
+                        <div className="md:col-span-2">
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Reason for Suspicion</label>
+                          <textarea disabled rows={2} className="w-full px-3 py-2 border rounded-lg bg-gray-100" placeholder="Explain why this person/department is suspected..." />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. የምርመራ ሂደት */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">3. የምርመራ ሂደት</h3>
+                    <div className="border rounded-lg p-4 bg-gray-50 space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">የምርመራ አይነት</label>
+                          <select disabled className="w-full px-3 py-2 border rounded-lg bg-gray-100">
+                            <option value="">Select type</option>
+                            <option value="phone">የስልክ</option>
+                            <option value="letter">የመልክት መፃፃፍ</option>
+                            <option value="in_person">ቀጥታ በአካል</option>
+                            <option value="interview">በኢንተርቪው</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">ቀን</label>
+                          <Input disabled type="date" />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">የተገኘ መረጃ</label>
+                        <textarea disabled rows={3} className="w-full px-3 py-2 border rounded-lg bg-gray-100" placeholder="የተገኘ መረጃ ይጻፉ..." />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 4. የምርመራ ግኝት */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">4. የምርመራ ግኝት</h3>
+                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="የምርመራ ግኝት ይጻፉ..." />
+                  </div>
+
+                  {/* 5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች</h3>
+                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="በምርመራ ወቅት ያጋጠሙ እንቅፋቶች ይጻፉ..." />
+                  </div>
+
+                  {/* 6. የባለሙያ አስተያየት */}
+                  <div>
+                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">6. የባለሙያ አስተያየት</h3>
+                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="የባለሙያ አስተያየት ይጻፉ..." />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Investigation Report Modal */}
           {(reportInvestigation || reportLoading) && (
