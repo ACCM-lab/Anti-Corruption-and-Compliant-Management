@@ -3281,7 +3281,8 @@ export default function InvestigationDetailPage() {
             {/* Messages */}
             <MessagesTab investigation={investigation} onSendReport={() => setShowReportModal(true)} />
 
-            {/* Dynamic Investigation Form */}
+            {/* Dynamic Investigation Form - hidden from anti-corruption manager */}
+            {!(isEthicsDepartment() && !isEthicsOfficer()) && (
             <div className="border rounded-lg p-6 bg-white shadow-sm">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
@@ -3860,6 +3861,7 @@ export default function InvestigationDetailPage() {
                 )}
               </div>
             </div>
+            )}
           </div>
 
           {/* Suspect Modal */}
