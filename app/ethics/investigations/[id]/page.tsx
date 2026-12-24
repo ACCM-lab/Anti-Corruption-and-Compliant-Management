@@ -276,6 +276,9 @@ export default function InvestigationDetailPage() {
     recommendation1: "",
     recommendation2: "",
     attachments: "",
+    preparedBy: "",
+    signature: "",
+    signatureDate: "",
     outcome: ""
   });
   const [auditTrail, setAuditTrail] = useState<any[]>([]);
@@ -1061,6 +1064,8 @@ export default function InvestigationDetailPage() {
           findings: investigationFindingText || undefined,
           decision: conclusions.decisionThoughts || conclusions.conclusion || undefined,
           recommendation: conclusions.recommendation1 || undefined,
+          preparedBy: conclusions.preparedBy || undefined,
+          signature: conclusions.signature || undefined,
           formData: JSON.stringify({
             suspects: suspectedIndividuals,
             processes: investigationProcesses,
@@ -1222,6 +1227,7 @@ export default function InvestigationDetailPage() {
     }
     const fdSuspects: any[] = Array.isArray(fd.suspects) ? fd.suspects : [];
     const fdProcesses: any[] = Array.isArray(fd.processes) ? fd.processes : [];
+    const preparedByName = fd.conclusions?.preparedBy || investigatorName;
     const accusedNames = fdSuspects
       .map((s: any) => s?.name || s?.department || '')
       .filter(Boolean)
@@ -1561,7 +1567,7 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({
-            text: investigatorName !== 'N/A' ? investigatorName : "_____________________",
+            text: preparedByName !== 'N/A' ? preparedByName : "_____________________",
             bold: true
           })
         ],
@@ -1575,8 +1581,9 @@ export default function InvestigationDetailPage() {
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "ፊርማ፡- _______________", }),
-          new TextRun({ text: "        ቀን፡- _______________" })
+          new TextRun({ text: `ፊርማ፡- ${fd.conclusions?.signature || "_______________"}` }),
+          new TextRun({ text: "        ቀን፡- " }),
+          new TextRun({ text: fd.conclusions?.signatureDate || "_______________" })
         ],
         alignment: AlignmentType.RIGHT,
         spacing: { after: 200 }
@@ -3744,6 +3751,35 @@ export default function InvestigationDetailPage() {
                     {investigationFormData?.attachments || investigationFormData?.conclusions?.attachments || 'N/A'}
                   </p>
                 </div>
+
+                {/* 8. Signature */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    8. Signature
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">የዘጋጀው ስም</label>
+                      <p className="text-gray-900">
+                        {(investigationFormData?.conclusions?.preparedBy || (investigation as any)?.preparedBy || investigation?.assignedInvestigator || 'N/A')}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">ፊርማ</label>
+                      <p className="text-gray-900">
+                        {investigationFormData?.conclusions?.signature || (investigation as any)?.signature || 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">ቀን</label>
+                      <p className="text-gray-900">
+                        {investigationFormData?.conclusions?.signatureDate
+                          ? new Date(investigationFormData.conclusions.signatureDate).toLocaleDateString()
+                          : (investigation?.createdAt ? new Date(investigation.createdAt).toLocaleDateString() : 'N/A')}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -4251,26 +4287,24 @@ export default function InvestigationDetailPage() {
                 />
               </div>
 
-              {/* የውሳኔ ሀሳቦች */}
+              {/* 6. የውሳኔ ሀሳቦች */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  የውሳኔ ሀሳቦች
-                </h3>
-                <textarea
-                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                  rows={5}
-                  value={conclusions.decisionThoughts}
-                  onChange={(e) => setConclusions({...conclusions, decisionThoughts: e.target.value})}
-                  placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
-                />
-              </div>
-
-              {/* 6. የውሳኔ ሀሳቦች (Recommendations) */}
-              <div className="mb-8">
-                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  6. የውሳኔ ሀሳቦች (Recommendations)
+                  6. የውሳኔ ሀሳቦች
                 </h3>
                 <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      የውሳኔ ሀሳብ
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={5}
+                      value={conclusions.decisionThoughts}
+                      onChange={(e) => setConclusions({...conclusions, decisionThoughts: e.target.value})}
+                      placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
+                    />
+                  </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       እርምጃ 1 (በግለሰቡ ላይ)
@@ -4310,6 +4344,48 @@ export default function InvestigationDetailPage() {
                   onChange={(e) => setConclusions({...conclusions, attachments: e.target.value})}
                   placeholder="የምርመራ ሪፖርቱ አባሪዎች ይጻፉ..."
                 />
+              </div>
+
+              {/* 8. Signature */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  8. Signature
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      የዘጋጀው ስም
+                    </label>
+                    <Input
+                      className="w-full"
+                      value={conclusions.preparedBy || (typeof investigation?.assignedInvestigator === 'object' && investigation?.assignedInvestigator ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}` : (getCurrentUserName() || ''))}
+                      onChange={(e) => setConclusions({...conclusions, preparedBy: e.target.value})}
+                      placeholder="የዘጋጀው ስም"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ፊርማ
+                    </label>
+                    <Input
+                      className="w-full"
+                      value={conclusions.signature}
+                      onChange={(e) => setConclusions({...conclusions, signature: e.target.value})}
+                      placeholder="ፊርማ"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ቀን
+                    </label>
+                    <Input
+                      type="date"
+                      className="w-full"
+                      value={conclusions.signatureDate || new Date().toISOString().split('T')[0]}
+                      onChange={(e) => setConclusions({...conclusions, signatureDate: e.target.value})}
+                    />
+                  </div>
+                </div>
               </div>
                 <div className="flex justify-end mt-6 pt-4 border-t">
                   <Button
