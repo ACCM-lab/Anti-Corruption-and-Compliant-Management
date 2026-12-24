@@ -250,6 +250,13 @@ export default function InvestigationDetailPage() {
     { id: 2, title: "", description: "", evidenceReference: "", date: "", recordedBy: "", attachments: [] }
   ]);
   const [investigationFindingText, setInvestigationFindingText] = useState("");
+  const [investigationProcesses, setInvestigationProcesses] = useState<any[]>([]);
+  const investigationTypes = [
+    { value: "phone", label: "የስልክ" },
+    { value: "letter", label: "የመልክት መፃፃፍ" },
+    { value: "in_person", label: "ቀጥታ በአካል" },
+    { value: "interview", label: "በኢንተርቪው" }
+  ];
   const [conclusions, setConclusions] = useState({
     conclusion: "",
     recommendation1: "",
@@ -1455,6 +1462,12 @@ export default function InvestigationDetailPage() {
 
   const handleRemoveFinding = (id: number) => {
     setInvestigationFindings(investigationFindings.filter(f => f.id !== id));
+  };
+
+  const updateProcess = (id: number, field: string, value: string) => {
+    setInvestigationProcesses(investigationProcesses.map(p =>
+      p.id === id ? { ...p, [field]: value } : p
+    ));
   };
 
   // Section Components
@@ -3425,7 +3438,7 @@ export default function InvestigationDetailPage() {
                 )}
               </div>
 
-              {/* FR-02: Dynamic Investigation Activities */}
+              {/* FR-02: Dynamic Investigation Process */}
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
@@ -3434,17 +3447,20 @@ export default function InvestigationDetailPage() {
                   <Button
                     size="sm"
                     onClick={() => {
-                      const newId = Math.max(...investigationActivities.map(a => a.id || 0), 0) + 1;
-                      setCurrentActivity({
+                      const newId = Math.max(...investigationProcesses.map(p => p.id || 0), 0) + 1;
+                      setInvestigationProcesses([...investigationProcesses, {
                         id: newId,
-                        title: "",
+                        type: "",
                         date: "",
-                        investigator: "",
-                        activity: "",
-                        result: "",
-                        attachments: []
-                      });
-                      setShowActivityModal(true);
+                        phoneNumber: "",
+                        callTime: "",
+                        letterNumber: "",
+                        recipient: "",
+                        location: "",
+                        participants: "",
+                        interviewee: "",
+                        summary: ""
+                      }]);
                     }}
                     className="gap-2"
                   >
@@ -3452,151 +3468,164 @@ export default function InvestigationDetailPage() {
                     Add Investigation
                   </Button>
                 </div>
-                <div className="space-y-6">
-                  {investigationActivities.map((activity, index) => (
-                    <div key={activity.id} className="border rounded-lg p-4 bg-gray-50">
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="font-semibold text-gray-900">
-                          ምርመራ {index + 1}
-                        </h4>
-                        <div className="flex gap-2">
+                {investigationProcesses.length > 0 ? (
+                  <div className="space-y-6">
+                    {investigationProcesses.map((process, index) => (
+                      <div key={process.id} className="border rounded-lg p-4 bg-gray-50">
+                        <div className="flex items-center justify-between mb-4">
+                          <h4 className="font-semibold text-gray-900">
+                            ሂደት {index + 1}
+                          </h4>
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => handleEditActivity(activity)}
-                          >
-                            <Edit className="w-4 h-4 text-blue-600" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleRemoveActivity(activity.id)}
+                            onClick={() => setInvestigationProcesses(investigationProcesses.filter(p => p.id !== process.id))}
                           >
                             <Trash2 className="w-4 h-4 text-red-600" />
                           </Button>
                         </div>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Investigation Title
-                          </label>
-                          <Input
-                            className="w-full"
-                            value={activity.title}
-                            onChange={(e) => {
-                              const updated = [...investigationActivities];
-                              updated[index] = { ...updated[index], title: e.target.value };
-                              setInvestigationActivities(updated);
-                            }}
-                            placeholder="Investigation title"
-                          />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              የምርመራ አይነት
+                            </label>
+                            <select
+                              className="w-full px-3 py-2 border rounded-lg"
+                              value={process.type}
+                              onChange={(e) => updateProcess(process.id, 'type', e.target.value)}
+                            >
+                              <option value="">Select type...</option>
+                              {investigationTypes.map(t => (
+                                <option key={t.value} value={t.value}>{t.label}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              ቀን
+                            </label>
+                            <Input
+                              type="date"
+                              className="w-full"
+                              value={process.date}
+                              onChange={(e) => updateProcess(process.id, 'date', e.target.value)}
+                            />
+                          </div>
                         </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Investigation Date
-                          </label>
-                          <Input
-                            type="date"
-                            className="w-full"
-                            value={activity.date}
-                            onChange={(e) => {
-                              const updated = [...investigationActivities];
-                              updated[index] = { ...updated[index], date: e.target.value };
-                              setInvestigationActivities(updated);
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Investigator Name
-                        </label>
-                        <Input
-                          className="w-full"
-                          value={activity.investigator}
-                          onChange={(e) => {
-                            const updated = [...investigationActivities];
-                            updated[index] = { ...updated[index], investigator: e.target.value };
-                            setInvestigationActivities(updated);
-                          }}
-                          placeholder="Select or enter investigator name"
-                        />
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Investigation Activity
-                        </label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
-                          rows={3}
-                          value={activity.activity}
-                          onChange={(e) => {
-                            const updated = [...investigationActivities];
-                            updated[index] = { ...updated[index], activity: e.target.value };
-                            setInvestigationActivities(updated);
-                          }}
-                          placeholder="Describe the investigation activity..."
-                        />
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Investigation Result
-                        </label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
-                          rows={3}
-                          value={activity.result}
-                          onChange={(e) => {
-                            const updated = [...investigationActivities];
-                            updated[index] = { ...updated[index], result: e.target.value };
-                            setInvestigationActivities(updated);
-                          }}
-                          placeholder="Describe the investigation result..."
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Supporting Attachments
-                        </label>
-                        <input
-                          type="file"
-                          multiple
-                          className="w-full px-3 py-2 border rounded-lg"
-                          onChange={(e) => {
-                            const files = Array.from(e.target.files || []);
-                            const updated = [...investigationActivities];
-                            updated[index] = { ...updated[index], attachments: [...updated[index].attachments, ...files] };
-                            setInvestigationActivities(updated);
-                          }}
-                        />
-                        {activity.attachments.length > 0 && (
-                          <div className="mt-2 space-y-1">
-                            {activity.attachments.map((file: File, fileIndex: number) => (
-                              <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
-                                <span>{file.name}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const updated = [...investigationActivities];
-                                    updated[index].attachments = updated[index].attachments.filter((_: File, i: number) => i !== fileIndex);
-                                    setInvestigationActivities(updated);
-                                  }}
-                                  className="text-red-600 hover:text-red-800 font-medium"
-                                >
-                                  Remove
-                                </button>
-                              </div>
-                            ))}
+                        {process.type === "phone" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                የስልክ ቁጥር
+                              </label>
+                              <Input
+                                className="w-full"
+                                value={process.phoneNumber}
+                                onChange={(e) => updateProcess(process.id, 'phoneNumber', e.target.value)}
+                                placeholder="Phone number"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                የደውል ሰዓት
+                              </label>
+                              <Input
+                                type="time"
+                                className="w-full"
+                                value={process.callTime}
+                                onChange={(e) => updateProcess(process.id, 'callTime', e.target.value)}
+                              />
+                            </div>
+                          </div>
+                        )}
+                        {process.type === "letter" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                የመልክት ቁጥር
+                              </label>
+                              <Input
+                                className="w-full"
+                                value={process.letterNumber}
+                                onChange={(e) => updateProcess(process.id, 'letterNumber', e.target.value)}
+                                placeholder="Letter number"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                ለተላከለት አካል/ሰው
+                              </label>
+                              <Input
+                                className="w-full"
+                                value={process.recipient}
+                                onChange={(e) => updateProcess(process.id, 'recipient', e.target.value)}
+                                placeholder="Recipient"
+                              />
+                            </div>
+                          </div>
+                        )}
+                        {process.type === "in_person" && (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                ቦታ
+                              </label>
+                              <Input
+                                className="w-full"
+                                value={process.location}
+                                onChange={(e) => updateProcess(process.id, 'location', e.target.value)}
+                                placeholder="Location"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 mb-1">
+                                ተሳታፊዎች
+                              </label>
+                              <Input
+                                className="w-full"
+                                value={process.participants}
+                                onChange={(e) => updateProcess(process.id, 'participants', e.target.value)}
+                                placeholder="Participants"
+                              />
+                            </div>
+                          </div>
+                        )}
+                        {process.type === "interview" && (
+                          <div className="mb-4">
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              የተጠየቀ ሰው/ክፍል
+                            </label>
+                            <Input
+                              className="w-full"
+                              value={process.interviewee}
+                              onChange={(e) => updateProcess(process.id, 'interviewee', e.target.value)}
+                              placeholder="Interviewee"
+                            />
+                          </div>
+                        )}
+                        {process.type && (
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                              ማጠቃለያ
+                            </label>
+                            <textarea
+                              className="w-full px-3 py-2 border rounded-lg"
+                              rows={3}
+                              value={process.summary}
+                              onChange={(e) => updateProcess(process.id, 'summary', e.target.value)}
+                              placeholder="Describe the investigation process..."
+                            />
                           </div>
                         )}
                       </div>
-                      <div className="mt-4 text-sm text-gray-500">
-                        Created: {new Date().toLocaleDateString()}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center text-gray-500 py-8 border-2 border-dashed rounded-lg">
+                    <p>No investigation process recorded yet</p>
+                    <p className="text-sm mt-1">Click "Add Investigation" to record investigation activities</p>
+                  </div>
+                )}
               </div>
 
               {/* FR-03: Dynamic Investigation Findings */}
