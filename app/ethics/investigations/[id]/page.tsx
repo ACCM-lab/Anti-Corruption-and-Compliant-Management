@@ -3598,47 +3598,6 @@ export default function InvestigationDetailPage() {
             </div>
           )}
 
-          {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
-          {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
-            <div className="border rounded-lg p-6 bg-white shadow-sm">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <FileText className="w-5 h-5" />
-                የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
-              </h2>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
-                  <textarea
-                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                    rows={6}
-                    value={templateConclusion}
-                    onChange={(e) => setTemplateConclusion(e.target.value)}
-                    placeholder="Final conclusion of the investigation..."
-                  />
-                </div>
-                <div>
-                  <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
-                  <textarea
-                    className="w-full px-3 py-2 border rounded-lg leading-relaxed"
-                    rows={8}
-                    value={templateDecisionThoughts}
-                    onChange={(e) => setTemplateDecisionThoughts(e.target.value)}
-                    placeholder="Final decision thoughts and recommendations..."
-                  />
-                </div>
-                <div className="flex gap-2 justify-end">
-                  <Button
-                    variant="outline"
-                    onClick={handleSaveTemplateToMain}
-                    disabled={savingTemplate}
-                  >
-                    {savingTemplate ? 'Saving...' : 'Add to Main Investigation'}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* All Sections in Single Scrollable Layout */}
           <div className="space-y-8">
             {/* Attachments */}
@@ -3675,6 +3634,47 @@ export default function InvestigationDetailPage() {
                       )}
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
+            {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
+              <div className="border rounded-lg p-6 bg-white shadow-sm">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                  <FileText className="w-5 h-5" />
+                  የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
+                </h2>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={6}
+                      value={templateConclusion}
+                      onChange={(e) => setTemplateConclusion(e.target.value)}
+                      placeholder="Final conclusion of the investigation..."
+                    />
+                  </div>
+                  <div>
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg leading-relaxed"
+                      rows={8}
+                      value={templateDecisionThoughts}
+                      onChange={(e) => setTemplateDecisionThoughts(e.target.value)}
+                      placeholder="Final decision thoughts and recommendations..."
+                    />
+                  </div>
+                  <div className="flex gap-2 justify-end">
+                    <Button
+                      variant="outline"
+                      onClick={handleSaveTemplateToMain}
+                      disabled={savingTemplate}
+                    >
+                      {savingTemplate ? 'Saving...' : 'Add to Main Investigation'}
+                    </Button>
+                  </div>
                 </div>
               </div>
             )}
