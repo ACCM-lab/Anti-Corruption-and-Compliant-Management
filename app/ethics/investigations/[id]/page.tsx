@@ -53,6 +53,7 @@ interface Investigation {
     category?: string;
     incidentDate?: string;
     incidentLocation?: string;
+    institution?: string;
   };
   complaint?: {
     complainantName?: string;
@@ -62,6 +63,7 @@ interface Investigation {
     category?: string;
     incidentDate?: string;
     incidentLocation?: string;
+    institution?: string;
   };
 }
 
@@ -3344,7 +3346,7 @@ export default function InvestigationDetailPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       ጥቆማ የቀረበበት አካል
                     </label>
-                    <p className="text-gray-900">{investigation?.submittingInstitution || investigation?.institution || 'N/A'}</p>
+                    <p className="text-gray-900">{investigation?.report?.institution || investigation?.complaint?.institution || investigation?.submittingInstitution || investigation?.institution || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
