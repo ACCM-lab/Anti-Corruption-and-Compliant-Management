@@ -267,9 +267,15 @@ export default function InvestigationDetailPage() {
     { value: "interview", label: "በኢንተርቪው" }
   ];
   const [conclusions, setConclusions] = useState({
+    executiveSummary: "",
     conclusion: "",
+    findings2: "",
+    accusedDefense: "",
+    accusedResponse: "",
+    decisionThoughts: "",
     recommendation1: "",
     recommendation2: "",
+    attachments: "",
     outcome: ""
   });
   const [auditTrail, setAuditTrail] = useState<any[]>([]);
@@ -904,7 +910,7 @@ export default function InvestigationDetailPage() {
     const interviewCount = processes.filter((p: any) => p?.type === 'interview').length;
 
     setInvestigationReportData({
-      executiveSummary: investigation.findings || fd.findingText || '',
+      executiveSummary: fd.executiveSummary || fd.conclusions?.executiveSummary || investigation.findings || fd.findingText || '',
       allegationDate: report.incidentDate
         ? new Date(report.incidentDate).toISOString().split('T')[0]
         : (complaint.incidentDate ? new Date(complaint.incidentDate).toISOString().split('T')[0] : (investigation.startDate ? investigation.startDate.split('T')[0] : '')),
@@ -912,15 +918,15 @@ export default function InvestigationDetailPage() {
       allegationDescription: report.description || complaint.description || '',
       documentsExamined: processSummaries,
       witnessesCount: interviewCount > 0 ? String(interviewCount) : '',
-      accusedResponse: fd.accusedResponse || fd.suspectResponse || '',
+      accusedResponse: fd.accusedResponse || fd.conclusions?.accusedResponse || fd.suspectResponse || '',
       findings1: fd.findingText || investigation.findings || '',
-      findings2: '',
-      accusedDefense: fd.accusedDefense || fd.challenges || '',
+      findings2: fd.findings2 || fd.conclusions?.findings2 || '',
+      accusedDefense: fd.accusedDefense || fd.conclusions?.accusedDefense || fd.challenges || '',
       conclusion: fd.conclusions?.conclusion || investigation.decision || '',
       recommendation1: fd.conclusions?.recommendation1 || investigation.recommendation || '',
-      recommendation2: fd.conclusions?.recommendation2 || '',
-      decisionThoughts: fd.conclusions?.decisionThoughts || investigation.decision || '',
-      attachments: '',
+      recommendation2: fd.conclusions?.recommendation2 || fd.recommendation2 || '',
+      decisionThoughts: fd.conclusions?.decisionThoughts || fd.decisionThoughts || investigation.decision || '',
+      attachments: fd.attachments || fd.conclusions?.attachments || '',
       preparedBy: investigatorName,
       signature: '',
       date: new Date().toISOString().split('T')[0],
@@ -1053,7 +1059,7 @@ export default function InvestigationDetailPage() {
         body: JSON.stringify({
           status: 'Report Submitted',
           findings: investigationFindingText || undefined,
-          decision: conclusions.conclusion || undefined,
+          decision: conclusions.decisionThoughts || conclusions.conclusion || undefined,
           recommendation: conclusions.recommendation1 || undefined,
           formData: JSON.stringify({
             suspects: suspectedIndividuals,
@@ -1309,7 +1315,7 @@ export default function InvestigationDetailPage() {
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
-        text: fd.findingText || investigation.findings ||
+        text: fd.executiveSummary || fd.conclusions?.executiveSummary || fd.findingText || investigation.findings ||
               `በቀን ${allegationDate} በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።`,
         alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
@@ -1398,7 +1404,7 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ፡- ", bold: true }),
-          new TextRun(fd.accusedResponse || fd.suspectResponse || investigation.findings || '[የተጠርጣሪው ምላሽ]')
+          new TextRun(fd.accusedResponse || fd.conclusions?.accusedResponse || fd.suspectResponse || investigation.findings || '[የተጠርጣሪው ምላሽ]')
         ],
         alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
@@ -1448,14 +1454,29 @@ export default function InvestigationDetailPage() {
       );
     }
 
-    // Add suspect's defense if available
-    if (investigation.findings && typeof investigation.findings === 'string' && investigation.findings.includes('defense')) {
+    // Add second finding and suspect's defense if available
+    const findings2Text = fd.findings2 || fd.conclusions?.findings2;
+    const defenseText = fd.accusedDefense || fd.conclusions?.accusedDefense;
+    if (findings2Text) {
+      docChildren.push(
+        new Paragraph({
+          children: [
+            new TextRun({ text: "ግኝት 2፡- ", bold: true }),
+            new TextRun(findings2Text)
+          ],
+          alignment: AlignmentType.JUSTIFIED,
+          spacing: { after: 100 }
+        })
+      );
+    }
+    if (defenseText) {
       docChildren.push(
         new Paragraph({
           children: [
             new TextRun({ text: "የተጠርጣሪው መከላከያ፡- ", bold: true }),
-            new TextRun("[የተጠርጣሪው መከላከያ]")
+            new TextRun(defenseText)
           ],
+          alignment: AlignmentType.JUSTIFIED,
           spacing: { after: 400 }
         })
       );
@@ -1530,7 +1551,7 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "አባሪ ለ፡- ", bold: true }),
-          new TextRun("የተጠርጣሪው የምርመራ ቃል")
+          new TextRun(fd.attachments || fd.conclusions?.attachments || "የተጠርጣሪው የምርመራ ቃል")
         ],
         spacing: { after: 400 }
       }),
@@ -3486,10 +3507,20 @@ export default function InvestigationDetailPage() {
                   </Badge>
                 </div>
 
-                {/* 1. የጥቆማ መረጃ */}
+                {/* 1. አጭር መግቢያ (Executive Summary) */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    1. የጥቆማ መረጃ
+                    1. አጭር መግቢያ (Executive Summary)
+                  </h3>
+                  <p className="text-gray-900 whitespace-pre-wrap">
+                    {investigationFormData?.executiveSummary || investigationFormData?.conclusions?.executiveSummary || investigationFormData?.findingText || investigation?.findings || 'N/A'}
+                  </p>
+                </div>
+
+                {/* 2. የጥቆማው ዝርዝል (Summary of Allegation) */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    2. የጥቆማው ዝርዝል (Summary of Allegation)
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
                     <div>
@@ -3623,6 +3654,22 @@ export default function InvestigationDetailPage() {
                   ) : (
                     <p className="text-gray-500">N/A</p>
                   )}
+                  <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">ቃላቸውን የሰጡ ምስክሮች ብዛት</label>
+                      <p className="text-gray-900">
+                        {investigationFormData?.processes?.filter((p: any) => p?.type === 'interview').length > 0
+                          ? String(investigationFormData.processes.filter((p: any) => p?.type === 'interview').length)
+                          : 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ</label>
+                      <p className="text-gray-900 whitespace-pre-wrap">
+                        {investigationFormData?.accusedResponse || investigationFormData?.conclusions?.accusedResponse || investigationFormData?.suspectResponse || 'N/A'}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* 4. የምርመራ ግኝት */}
@@ -3633,25 +3680,68 @@ export default function InvestigationDetailPage() {
                   <p className="text-gray-900 whitespace-pre-wrap">
                     {investigationFormData?.findingText || investigation?.findings || 'N/A'}
                   </p>
+                  {investigationFormData?.findings2 || investigationFormData?.conclusions?.findings2 ? (
+                    <div className="mt-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-1">ግኝት 2</label>
+                      <p className="text-gray-900 whitespace-pre-wrap">{investigationFormData?.findings2 || investigationFormData?.conclusions?.findings2}</p>
+                    </div>
+                  ) : null}
+                  {investigationFormData?.accusedDefense || investigationFormData?.conclusions?.accusedDefense ? (
+                    <div className="mt-4">
+                      <label className="block text-sm font-medium text-gray-700 mb-1">የተጠርጣሪው መከላከያ</label>
+                      <p className="text-gray-900 whitespace-pre-wrap">{investigationFormData?.accusedDefense || investigationFormData?.conclusions?.accusedDefense}</p>
+                    </div>
+                  ) : null}
                 </div>
 
-                {/* 5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች */}
+                {/* 5. ማጠቃለያ (Conclusion) */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች
+                    5. ማጠቃለያ (Conclusion)
                   </h3>
                   <p className="text-gray-900 whitespace-pre-wrap">
                     {investigationFormData?.conclusions?.conclusion || investigation?.decision || 'N/A'}
                   </p>
                 </div>
 
-                {/* 6. የባለሙያ አስተያየት */}
+                {/* የውሳኔ ሀሳቦች */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    6. የባለሙያ አስተያየት
+                    የውሳኔ ሀሳቦች
                   </h3>
                   <p className="text-gray-900 whitespace-pre-wrap">
-                    {investigationFormData?.conclusions?.recommendation1 || investigation?.recommendation || 'N/A'}
+                    {investigationFormData?.conclusions?.decisionThoughts || investigation?.decision || 'N/A'}
+                  </p>
+                </div>
+
+                {/* 6. የውሳኔ ሀሳቦች (Recommendations) */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    6. የውሳኔ ሀሳቦች (Recommendations)
+                  </h3>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">እርምጃ 1 (በግለሰቡ ላይ)</label>
+                      <p className="text-gray-900 whitespace-pre-wrap">
+                        {investigationFormData?.conclusions?.recommendation1 || investigation?.recommendation || 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">እርምጃ 2 (በአሰራር ላይ)</label>
+                      <p className="text-gray-900 whitespace-pre-wrap">
+                        {investigationFormData?.conclusions?.recommendation2 || 'N/A'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 7. አባሪዎች (Attachments) */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    7. አባሪዎች (Attachments)
+                  </h3>
+                  <p className="text-gray-900 whitespace-pre-wrap">
+                    {investigationFormData?.attachments || investigationFormData?.conclusions?.attachments || 'N/A'}
                   </p>
                 </div>
               </div>
@@ -3677,10 +3767,24 @@ export default function InvestigationDetailPage() {
               )}
 
               <div className={isFormReadOnly ? 'pointer-events-none opacity-60 select-none' : ''}>
-              {/* FR-01: Complaint Information (Read-only) */}
+              {/* 1. አጭር መግቢያ (Executive Summary) */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  1. የጥቆማ መረጃ
+                  1. አጭር መግቢያ (Executive Summary)
+                </h3>
+                <textarea
+                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                  rows={5}
+                  value={conclusions.executiveSummary}
+                  onChange={(e) => setConclusions({...conclusions, executiveSummary: e.target.value})}
+                  placeholder="የምርመራ ሪፖርቱን አጭር መግቢያ ይጻፉ..."
+                />
+              </div>
+
+              {/* 2. የጥቆማው ዝርዝል (Summary of Allegation) */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  2. የጥቆማው ዝርዝል (Summary of Allegation)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
                   <div>
@@ -3716,11 +3820,11 @@ export default function InvestigationDetailPage() {
                 </div>
               </div>
 
-              {/* FR-01: Suspected Individuals/Departments */}
+              {/* ጥቆማ የተደረገበት አካል (Suspected Individuals/Departments) */}
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
-                    ተጠርጣሪው ግለሰብ/ክፍል
+                    ጥቆማ የተደረገበት አካል
                   </h3>
                   <Button
                     size="sm"
@@ -3883,7 +3987,7 @@ export default function InvestigationDetailPage() {
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
-                    የምርመራ ሂደት
+                    3. የምርመራ ሂደት
                   </h3>
                   <Button
                     size="sm"
@@ -4067,12 +4171,36 @@ export default function InvestigationDetailPage() {
                     <p className="text-sm mt-1">Click "Add Investigation" to record investigation activities</p>
                   </div>
                 )}
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ቃላቸውን የሰጡ ምስክሮች ብዛት
+                    </label>
+                    <p className="text-gray-900">
+                      {investigationProcesses.filter((p: any) => p?.type === 'interview').length > 0
+                        ? String(investigationProcesses.filter((p: any) => p?.type === 'interview').length)
+                        : 'N/A'}
+                    </p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={3}
+                      value={conclusions.accusedResponse}
+                      onChange={(e) => setConclusions({...conclusions, accusedResponse: e.target.value})}
+                      placeholder="ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ ይጻፉ..."
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* FR-03: Dynamic Investigation Findings */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  የምርመራ ግኝት
+                  4. የምርመራ ግኝት
                 </h3>
                 <textarea
                   className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
@@ -4081,39 +4209,107 @@ export default function InvestigationDetailPage() {
                   onChange={(e) => setInvestigationFindingText(e.target.value)}
                   placeholder="የምርመራ ግኝት ይጻፉ..."
                 />
+                <div className="mt-4 space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      ግኝት 2
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={4}
+                      value={conclusions.findings2}
+                      onChange={(e) => setConclusions({...conclusions, findings2: e.target.value})}
+                      placeholder="ሁለተኛ ግኝት ይጻፉ..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      የተጠርጣሪው መከላከያ
+                    </label>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={4}
+                      value={conclusions.accusedDefense}
+                      onChange={(e) => setConclusions({...conclusions, accusedDefense: e.target.value})}
+                      placeholder="የተጠርጣሪው መከላከያ ይጻፉ..."
+                    />
+                  </div>
+                </div>
               </div>
 
-              {/* FR-05: Conclusions and Recommendations */}
+              {/* 5. ማጠቃለያ (Conclusion) */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  በምርመራ ወቅት ያጋጠሙ እንቅፋቶች
+                  5. ማጠቃለያ (Conclusion)
+                </h3>
+                <textarea
+                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                  rows={6}
+                  value={conclusions.conclusion}
+                  onChange={(e) => setConclusions({...conclusions, conclusion: e.target.value})}
+                  placeholder="ማጠቃለያ ይጻፉ..."
+                />
+              </div>
+
+              {/* የውሳኔ ሀሳቦች */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  የውሳኔ ሀሳቦች
+                </h3>
+                <textarea
+                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                  rows={5}
+                  value={conclusions.decisionThoughts}
+                  onChange={(e) => setConclusions({...conclusions, decisionThoughts: e.target.value})}
+                  placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
+                />
+              </div>
+
+              {/* 6. የውሳኔ ሀሳቦች (Recommendations) */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  6. የውሳኔ ሀሳቦች (Recommendations)
                 </h3>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Investigation Conclusion
+                      እርምጃ 1 (በግለሰቡ ላይ)
                     </label>
                     <textarea
                       className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={6}
-                      value={conclusions.conclusion}
-                      onChange={(e) => setConclusions({...conclusions, conclusion: e.target.value})}
-                      placeholder="በምርመራ ወቅት ያጋጠሙ እንቅፋቶች ይጻፉ..."
+                      rows={4}
+                      value={conclusions.recommendation1}
+                      onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
+                      placeholder="እርምጃ 1 ይጻፉ..."
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      የባለሙያ አስተያየት
+                      እርምጃ 2 (በአሰራር ላይ)
                     </label>
                     <textarea
                       className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={6}
-                      value={conclusions.recommendation1}
-                      onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
-                      placeholder="የባለሙያ አስተያየት ይጻፉ..."
+                      rows={4}
+                      value={conclusions.recommendation2}
+                      onChange={(e) => setConclusions({...conclusions, recommendation2: e.target.value})}
+                      placeholder="እርምጃ 2 ይጻፉ..."
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* 7. አባሪዎች (Attachments) */}
+              <div className="mb-8">
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  7. አባሪዎች (Attachments)
+                </h3>
+                <textarea
+                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                  rows={3}
+                  value={conclusions.attachments}
+                  onChange={(e) => setConclusions({...conclusions, attachments: e.target.value})}
+                  placeholder="የምርመራ ሪፖርቱ አባሪዎች ይጻፉ..."
+                />
               </div>
                 <div className="flex justify-end mt-6 pt-4 border-t">
                   <Button
