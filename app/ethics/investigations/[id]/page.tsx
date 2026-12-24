@@ -3539,10 +3539,6 @@ export default function InvestigationDetailPage() {
                       <p className="text-gray-900">{investigation?.createdAt ? new Date(investigation.createdAt).toLocaleDateString() : 'N/A'}</p>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማ ይዘት</label>
-                      <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
-                    </div>
-                    <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">ጥቆማ የቀረበበት አካል</label>
                       <p className="text-gray-900">{investigation?.report?.institution || investigation?.complaint?.institution || investigation?.report?.complainantDepartment || investigation?.complaint?.complainantDepartment || investigation?.report?.departmentName || investigation?.complaint?.departmentName || investigation?.submittingInstitution || investigation?.institution || 'N/A'}</p>
                     </div>
@@ -3834,12 +3830,6 @@ export default function InvestigationDetailPage() {
                       ሪፖርቱ የቀረበበት ቀን
                     </label>
                     <p className="text-gray-900">{investigation?.createdAt ? new Date(investigation.createdAt).toLocaleDateString() : 'N/A'}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      የጥቆማ ይዘት
-                    </label>
-                    <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
