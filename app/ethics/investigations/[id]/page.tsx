@@ -3867,10 +3867,30 @@ export default function InvestigationDetailPage() {
                   </p>
                 </div>
 
-                {/* 6. Signature */}
+                {/* 6. ማጠቃለያ (Conclusion) */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    6. Signature
+                    6. ማጠቃለያ (Conclusion)
+                  </h3>
+                  <p className="text-gray-900 whitespace-pre-wrap">
+                    {investigationFormData?.conclusions?.conclusion || 'N/A'}
+                  </p>
+                </div>
+
+                {/* 7. የውሳኇ ሀሳቦች */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    7. የውሳኇ ሀሳቦች
+                  </h3>
+                  <p className="text-gray-900 whitespace-pre-wrap">
+                    {investigationFormData?.conclusions?.decisionThoughts || 'N/A'}
+                  </p>
+                </div>
+
+                {/* 8. Signature */}
+                <div className="mb-8">
+                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                    8. Signature
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
