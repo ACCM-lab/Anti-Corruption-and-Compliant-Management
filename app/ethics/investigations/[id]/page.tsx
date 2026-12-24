@@ -296,6 +296,9 @@ export default function InvestigationDetailPage() {
   const [investigationFormData, setInvestigationFormData] = useState<any>(null);
   const [managerReviewComment, setManagerReviewComment] = useState("");
   const [managerDecisionLoading, setManagerDecisionLoading] = useState(false);
+  const [templateConclusion, setTemplateConclusion] = useState("");
+  const [templateDecisionThoughts, setTemplateDecisionThoughts] = useState("");
+  const [savingTemplate, setSavingTemplate] = useState(false);
 
   const fetchInvestigation = async () => {
     try {
@@ -1173,6 +1176,41 @@ export default function InvestigationDetailPage() {
     } catch (error) {
       console.error('Error adding to main investigation:', error);
       alert('Failed to add to main investigation. Please try again.');
+    }
+  };
+
+  const handleSaveTemplateToMain = async () => {
+    if (!investigation) return;
+    setSavingTemplate(true);
+    try {
+      const token = readToken();
+      const existingFd = investigationFormData || (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData || {});
+      const mergedFormData = {
+        ...existingFd,
+        conclusions: {
+          ...(existingFd.conclusions || {}),
+          conclusion: templateConclusion,
+          decisionThoughts: templateDecisionThoughts,
+        },
+      };
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ formData: JSON.stringify(mergedFormData) }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to save template to main investigation');
+      }
+      await fetchInvestigation();
+    } catch (error) {
+      console.error('Error saving template to main investigation:', error);
+      alert('Failed to save. Please try again.');
+    } finally {
+      setSavingTemplate(false);
     }
   };
 
@@ -3554,6 +3592,47 @@ export default function InvestigationDetailPage() {
                     disabled={managerDecisionLoading}
                   >
                     Send to OrgHead
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
+          {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
+            <div className="border rounded-lg p-6 bg-white shadow-sm">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <FileText className="w-5 h-5" />
+                የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
+              </h2>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
+                  <textarea
+                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                    rows={6}
+                    value={templateConclusion}
+                    onChange={(e) => setTemplateConclusion(e.target.value)}
+                    placeholder="Final conclusion of the investigation..."
+                  />
+                </div>
+                <div>
+                  <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
+                  <textarea
+                    className="w-full px-3 py-2 border rounded-lg leading-relaxed"
+                    rows={8}
+                    value={templateDecisionThoughts}
+                    onChange={(e) => setTemplateDecisionThoughts(e.target.value)}
+                    placeholder="Final decision thoughts and recommendations..."
+                  />
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <Button
+                    variant="outline"
+                    onClick={handleSaveTemplateToMain}
+                    disabled={savingTemplate}
+                  >
+                    {savingTemplate ? 'Saving...' : 'Add to Main Investigation'}
                   </Button>
                 </div>
               </div>
