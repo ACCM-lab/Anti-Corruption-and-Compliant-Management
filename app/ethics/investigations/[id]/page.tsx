@@ -3129,10 +3129,6 @@ export default function InvestigationDetailPage() {
                 <ArrowLeft className="w-4 h-4" />
                 Back
               </Button>
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900">{investigation.caseNumber}</h1>
-                <p className="text-gray-600 mt-1">Investigation Details</p>
-              </div>
             </div>
             <div className="flex gap-2">
               <Button
@@ -3292,9 +3288,6 @@ export default function InvestigationDetailPage() {
                 </div>
               </div>
             )}
-
-            {/* Messages */}
-            <MessagesTab investigation={investigation} onSendReport={() => setShowReportModal(true)} />
 
             {/* Dynamic Investigation Form - only for investigation and report roles */}
             {isInvestigator() && (
