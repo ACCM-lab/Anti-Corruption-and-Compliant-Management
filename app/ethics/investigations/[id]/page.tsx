@@ -859,22 +859,50 @@ export default function InvestigationDetailPage() {
       ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}`
       : (investigation.assignedInvestigator || getCurrentUserName() || '');
 
+    // Parse the ethics officer's investigation report form data
+    let fd: any = {};
+    try {
+      fd = investigation.formData
+        ? (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData)
+        : {};
+    } catch (e) {
+      console.error('Error parsing investigation formData:', e);
+    }
+    const suspects = Array.isArray(fd.suspects) ? fd.suspects : [];
+    const processes = Array.isArray(fd.processes) ? fd.processes : [];
+    const accusedNames = suspects
+      .map((s: any) => s?.name || s?.department || '')
+      .filter(Boolean)
+      .join(', ');
+    const processSummaries = processes
+      .map((p: any) => {
+        const typeLabels: Record<string, string> = {
+          phone: 'የስልክ', letter: 'የመልክት መፃፃፍ', in_person: 'ቀጥታ በአካል', interview: 'በኢንተርቪው',
+        };
+        const label = typeLabels[p?.type] || p?.type || '';
+        const detail = p?.summary || p?.info || p?.description || '';
+        return [label, p?.date, detail].filter(Boolean).join(' - ');
+      })
+      .filter(Boolean)
+      .join('\n');
+    const interviewCount = processes.filter((p: any) => p?.type === 'interview').length;
+
     setInvestigationReportData({
-      executiveSummary: investigation.findings || '',
+      executiveSummary: investigation.findings || fd.findingText || '',
       allegationDate: report.incidentDate
         ? new Date(report.incidentDate).toISOString().split('T')[0]
         : (complaint.incidentDate ? new Date(complaint.incidentDate).toISOString().split('T')[0] : (investigation.startDate ? investigation.startDate.split('T')[0] : '')),
-      accusedPerson: report.subject || report.complainantName || complaint.complainantName || '',
+      accusedPerson: accusedNames || report.subject || report.complainantName || complaint.complainantName || '',
       allegationDescription: report.description || complaint.description || '',
-      documentsExamined: '',
-      witnessesCount: '',
-      accusedResponse: '',
-      findings1: investigation.findings || '',
+      documentsExamined: processSummaries,
+      witnessesCount: interviewCount > 0 ? String(interviewCount) : '',
+      accusedResponse: fd.accusedResponse || fd.suspectResponse || '',
+      findings1: fd.findingText || investigation.findings || '',
       findings2: '',
-      accusedDefense: '',
-      conclusion: investigation.decision || '',
-      recommendation1: investigation.recommendation || '',
-      recommendation2: '',
+      accusedDefense: fd.accusedDefense || fd.challenges || '',
+      conclusion: fd.conclusions?.conclusion || investigation.decision || '',
+      recommendation1: fd.conclusions?.recommendation1 || investigation.recommendation || '',
+      recommendation2: fd.conclusions?.recommendation2 || '',
       attachments: '',
       preparedBy: investigatorName,
       signature: '',
