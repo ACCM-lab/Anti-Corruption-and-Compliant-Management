@@ -312,14 +312,16 @@ export default function InvestigationsPage() {
               </p>
             </div>
             <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => setShowTemplateModal(true)}
-                className="gap-2"
-              >
-                <FileText className="w-4 h-4" />
-                የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
-              </Button>
+              {!isEthicsOfficer && (
+                <Button
+                  variant="outline"
+                  onClick={() => setShowTemplateModal(true)}
+                  className="gap-2"
+                >
+                  <FileText className="w-4 h-4" />
+                  የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)
+                </Button>
+              )}
               {statusFilter !== 'Closed' && (
                 <Button
                   onClick={() => router.push("/ethics/investigations/new")}
@@ -504,7 +506,7 @@ export default function InvestigationsPage() {
                                 Report
                               </Button>
                             )}
-                            {isEthicsOfficer && (
+                            {!isEthicsOfficer && (
                               <Button
                                 variant="ghost"
                                 size="sm"
