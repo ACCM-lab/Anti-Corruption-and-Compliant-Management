@@ -22,6 +22,7 @@ interface Investigation {
   status: string;
   priority: string;
   assignedInvestigator?: string | { id: string; firstName: string; lastName: string; email: string };
+  assignedInvestigatorId?: string;
   assignedSupervisor?: string;
   startDate: string;
   targetCompletionDate: string;
@@ -495,7 +496,7 @@ export default function InvestigationsPage() {
                                 Report
                               </Button>
                             )}
-                            {!isEthicsOfficer && (
+                            {(!isEthicsOfficer || investigation.assignedInvestigatorId === getCurrentUserId() || (typeof investigation.assignedInvestigator === 'object' && investigation.assignedInvestigator?.id === getCurrentUserId())) && (
                               <Button
                                 variant="ghost"
                                 size="sm"
