@@ -172,6 +172,10 @@ export default function EthicsReportsPage() {
     return userRoles.some(role => role === 'ethics_anti_corruption' || role === 'admin');
   };
 
+  const isAntiCorruptionManager = () => {
+    return userRoles.includes('ethics_anti_corruption') && !userRoles.includes('admin') && !userRoles.includes('ethics_officer');
+  };
+
   const filteredInvestigations = investigations.filter((inv) => {
     const matchesSearch = inv.caseNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          inv.complaintReference?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -269,6 +273,7 @@ export default function EthicsReportsPage() {
       }),
 
       // 2. Summary of Allegation
+      ...(isAntiCorruptionManager() ? [] : [
       new Paragraph({
         text: "2. የጥቆማው ዝርዝር (Summary of Allegation)",
         heading: HeadingLevel.HEADING_2,
@@ -295,8 +300,10 @@ export default function EthicsReportsPage() {
         ],
         spacing: { after: 400 }
       }),
+      ]),
 
       // 3. Methodology
+      ...(isAntiCorruptionManager() ? [] : [
       new Paragraph({
         text: "3. የተከናወኑ የምርመራ ሂደቶች (Methodology)",
         heading: HeadingLevel.HEADING_2,
@@ -323,8 +330,10 @@ export default function EthicsReportsPage() {
         ],
         spacing: { after: 400 }
       }),
+      ]),
 
       // 4. Findings
+      ...(isAntiCorruptionManager() ? [] : [
       new Paragraph({
         text: "4. የምርመራው ግኝቶች (Findings)",
         heading: HeadingLevel.HEADING_2,
@@ -351,6 +360,7 @@ export default function EthicsReportsPage() {
         ],
         spacing: { after: 400 }
       }),
+      ]),
 
       // 5. Conclusion
       new Paragraph({
@@ -624,7 +634,8 @@ export default function EthicsReportsPage() {
                   />
                 </div>
 
-                {/* 2. Summary of Allegation */}
+                {/* 2. Summary of Allegation - hidden from anti-corruption manager */}
+                {!isAntiCorruptionManager() && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">ጥቆማው የቀረበበት ቀን (Allegation Date)</label>
@@ -651,8 +662,10 @@ export default function EthicsReportsPage() {
                     />
                   </div>
                 </div>
+                )}
 
-                {/* 3. Methodology */}
+                {/* 3. Methodology - hidden from anti-corruption manager */}
+                {!isAntiCorruptionManager() && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">የተመረመሩ ሰነዶች ዝርዝር (Documents Examined)</label>
@@ -681,8 +694,10 @@ export default function EthicsReportsPage() {
                     />
                   </div>
                 </div>
+                )}
 
-                {/* 4. Findings */}
+                {/* 4. Findings - hidden from anti-corruption manager */}
+                {!isAntiCorruptionManager() && (
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">ግኝት 1 (Finding 1)</label>
@@ -712,6 +727,7 @@ export default function EthicsReportsPage() {
                     />
                   </div>
                 </div>
+                )}
 
                 {/* 5. Conclusion */}
                 <div>
