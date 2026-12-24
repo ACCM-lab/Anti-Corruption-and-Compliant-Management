@@ -538,109 +538,86 @@ export default function InvestigationsPage() {
                     <X className="w-4 h-4" />
                   </Button>
                 </div>
-                <div className="space-y-8">
-                  {/* 1. የጥቆማ መረጃ */}
+                <div className="space-y-6 text-gray-900">
+                  {/* Header */}
+                  <div className="text-center border-b pb-4">
+                    <p className="text-xl font-bold">[የተቋሙ ስም]</p>
+                    <p className="text-lg font-semibold">የስነ-ምግባር መከታተያ ክፍል</p>
+                    <p className="text-sm font-bold text-red-700 mt-2">ጥብቅ ሚስጥር (CONFIDENTIAL)</p>
+                    <div className="flex justify-between text-sm mt-4">
+                      <p>መዝገብ ቁጥር፡- ___________</p>
+                      <p>ሪፖርቱ የቀረበበት ቀን፡- ___________</p>
+                    </div>
+                    <p className="text-sm mt-2">ለ፡- [የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር] ለሌላ አካል</p>
+                  </div>
+
+                  {/* 1. አጭር መግቢያ */}
                   <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">1. የጥቆማ መረጃ</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዝርዝር</label>
-                        <p className="text-gray-400">[የጥቆማው ዝርዝር]</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">ሪፖርቱ የቀረበበት ቀን</label>
-                        <p className="text-gray-400">[ቀን]</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማ ይዘት</label>
-                        <p className="text-gray-400">[የጥቆማ ይዘት]</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">ጥቆማ የቀረበበት አካል</label>
-                        <p className="text-gray-400">[አካል]</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">የጥቆማው ዓይነት</label>
-                        <p className="text-gray-400">[ዓይነት]</p>
-                      </div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">1. አጭር መግቢያ (Executive Summary)</h3>
+                    <p className="text-gray-500 italic leading-relaxed">በቀን [ቀን] በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።</p>
+                  </div>
+
+                  {/* 2. የጥቆማው ዝርዝር */}
+                  <div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">2. የጥቆማው ዝርዝር (Summary of Allegation)</h3>
+                    <div className="space-y-2">
+                      <p><span className="font-medium">ጥቆማው የቀረበበት ቀን፡-</span> ___________</p>
+                      <p><span className="font-medium">ተጠርጣሪው ግለሰብ/ክፍል፡-</span> ___________</p>
+                      <p><span className="font-medium">የቀረበው ክስ፡-</span> <span className="text-gray-500 italic">(ጥቆማው ምን እንደሚል በአጭሩ ይገለፅ)</span></p>
                     </div>
                   </div>
 
-                  {/* 2. ተጠርጣሪው ግለሰብ/ክፍል */}
+                  {/* 3. የተከናወኑ የምርመራ ሂደቶች */}
                   <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">2. ተጠርጣሪው ግለሰብ/ክፍል</h3>
-                    <div className="border rounded-lg p-4 bg-gray-50">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                          <Input disabled placeholder="Enter name or department name" />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
-                          <select disabled className="w-full px-3 py-2 border rounded-lg bg-gray-100">
-                            <option>Individual</option>
-                            <option>Department</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
-                          <Input disabled placeholder="Department" />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Position</label>
-                          <Input disabled placeholder="Position" />
-                        </div>
-                        <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Reason for Suspicion</label>
-                          <textarea disabled rows={2} className="w-full px-3 py-2 border rounded-lg bg-gray-100" placeholder="Explain why this person/department is suspected..." />
-                        </div>
-                      </div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">3. የተከናወኑ የምርመራ ሂደቶች (Methodology)</h3>
+                    <ul className="list-disc list-inside space-y-2 text-gray-700">
+                      <li>የተመረመሩ ሰነዶች ዝርዝር (ለምሳሌ፡ የግዥ ሰነዶች፣ ደረሰኞች፣ ቃለ-ጉባኤዎች)።</li>
+                      <li>ቃላቸውን የሰጡ ምስክሮች ብዛት (ስማቸው በሚስጥር ኮድ ተተክቶ፣ ለምሳሌ፡ ምስክር 01፣ ምስክር 02)።</li>
+                      <li>ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ።</li>
+                    </ul>
+                  </div>
+
+                  {/* 4. የምርመራው ግኝቶች */}
+                  <div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">4. የምርመራው ግኝቶች (Findings)</h3>
+                    <div className="space-y-2 text-gray-700">
+                      <p><span className="font-medium">ግኝት 1፡-</span> <span className="text-gray-500 italic">(የተገኘው እውነታ እና የሚያረጋግጠው ማስረጃ በግልፅ ይቀመጥ)።</span></p>
+                      <p><span className="font-medium">ግኝት 2፡-</span> <span className="text-gray-500 italic">(ተጨማሪ ግኝት ካለ)።</span></p>
+                      <p><span className="font-medium">የተጠርጣሪው መከላከያ፡-</span> <span className="text-gray-500 italic">ተጠርጣሪው ስለጉዳዩ ሲጠየቅ የሰጠው ምላሽ እና ምላሹ በማስረጃ ሲመዘን ያለው ተቀባይነት።</span></p>
                     </div>
                   </div>
 
-                  {/* 3. የምርመራ ሂደት */}
+                  {/* 5. ማጠቃለያ */}
                   <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">3. የምርመራ ሂደት</h3>
-                    <div className="border rounded-lg p-4 bg-gray-50 space-y-4">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">የምርመራ አይነት</label>
-                          <select disabled className="w-full px-3 py-2 border rounded-lg bg-gray-100">
-                            <option value="">Select type</option>
-                            <option value="phone">የስልክ</option>
-                            <option value="letter">የመልክት መፃፃፍ</option>
-                            <option value="in_person">ቀጥታ በአካል</option>
-                            <option value="interview">በኢንተርቪው</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">ቀን</label>
-                          <Input disabled type="date" />
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">የተገኘ መረጃ</label>
-                        <textarea disabled rows={3} className="w-full px-3 py-2 border rounded-lg bg-gray-100" placeholder="የተገኘ መረጃ ይጻፉ..." />
-                      </div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">5. ማጠቃለያ (Conclusion)</h3>
+                    <p className="text-gray-500 italic leading-relaxed">ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል። (ወይም ጥፋት አለመፈፀሙ ተረጋግጧል)።</p>
+                  </div>
+
+                  {/* 6. የውሳኔ ሀሳቦች */}
+                  <div>
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">6. የውሳኔ ሀሳቦች (Recommendations)</h3>
+                    <div className="space-y-2 text-gray-700">
+                      <p><span className="font-medium">እርምጃ 1 (በግለሰቡ ላይ)፡-</span> <span className="text-gray-500 italic">በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]።</span></p>
+                      <p><span className="font-medium">እርምጃ 2 (በአሰራር ላይ)፡-</span> <span className="text-gray-500 italic">ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]።</span></p>
                     </div>
                   </div>
 
-                  {/* 4. የምርመራ ግኝት */}
+                  {/* 7. አባሪዎች */}
                   <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">4. የምርመራ ግኝት</h3>
-                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="የምርመራ ግኝት ይጻፉ..." />
+                    <h3 className="text-md font-semibold border-b pb-2 mb-3">7. አባሪዎች (Attachments)</h3>
+                    <div className="space-y-2 text-gray-700">
+                      <p><span className="font-medium">አባሪ ሀ፡-</span> ኮፒ የተደረጉ የሰነድ ማስረጃዎች</p>
+                      <p><span className="font-medium">አባሪ ለ፡-</span> የተጠርጣሪው የምርመራ ቃል</p>
+                    </div>
                   </div>
 
-                  {/* 5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች */}
-                  <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">5. በምርመራ ወቅት ያጋጠሙ እንቅፋቶች</h3>
-                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="በምርመራ ወቅት ያጋጠሙ እንቅፋቶች ይጻፉ..." />
-                  </div>
-
-                  {/* 6. የባለሙያ አስተያየት */}
-                  <div>
-                    <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">6. የባለሙያ አስተያየት</h3>
-                    <textarea disabled rows={6} className="w-full px-3 py-2 border rounded-lg bg-gray-100 text-base leading-relaxed" placeholder="የባለሙያ አስተያየት ይጻፉ..." />
+                  {/* Signature */}
+                  <div className="border-t pt-6 mt-8">
+                    <p className="text-gray-700"><span className="font-medium">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡-</span> ___________________</p>
+                    <div className="flex gap-16 mt-4">
+                      <p className="text-gray-700"><span className="font-medium">ፊርማ፡-</span> _______________</p>
+                      <p className="text-gray-700"><span className="font-medium">ቀን፡-</span> _______________</p>
+                    </div>
                   </div>
                 </div>
               </div>
