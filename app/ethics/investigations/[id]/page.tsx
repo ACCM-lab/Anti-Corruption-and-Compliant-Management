@@ -908,7 +908,7 @@ export default function InvestigationDetailPage() {
       allegationDate: report.incidentDate
         ? new Date(report.incidentDate).toISOString().split('T')[0]
         : (complaint.incidentDate ? new Date(complaint.incidentDate).toISOString().split('T')[0] : (investigation.startDate ? investigation.startDate.split('T')[0] : '')),
-      accusedPerson: accusedNames || report.subject || report.complainantName || complaint.complainantName || '',
+      accusedPerson: complaint.subject || report.subject || accusedNames || report.complainantName || complaint.complainantName || '',
       allegationDescription: report.description || complaint.description || '',
       documentsExamined: processSummaries,
       witnessesCount: interviewCount > 0 ? String(interviewCount) : '',
@@ -1330,8 +1330,8 @@ export default function InvestigationDetailPage() {
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "ተጠርጣሪው ግለሰብ/ክፍል፡- ", bold: true }),
-          new TextRun(accusedNames || complainantName)
+          new TextRun({ text: "ጥቆማ የተደረገበት አካል፡- ", bold: true }),
+          new TextRun(investigation.complaint?.subject || investigation.report?.subject || accusedNames || complainantName)
         ],
         spacing: { after: 100 }
       }),
@@ -2407,7 +2407,7 @@ export default function InvestigationDetailPage() {
                     )}
                   </div>
                   <div>
-                    <p className="text-gray-500">ተጠርጣሪው ግለሰብ/ክፍል</p>
+                    <p className="text-gray-500">ጥቆማ የተደረገበት አካል</p>
                     {isEditing ? (
                       <Input
                         className="w-full"
@@ -3515,10 +3515,10 @@ export default function InvestigationDetailPage() {
                   </div>
                 </div>
 
-                {/* 2. ተጠርጣሪው ግለሰብ/ክፍል */}
+                {/* 2. ጥቆማ የተደረገበት አካል */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    2. ተጠርጣሪው ግለሰብ/ክፍል
+                    2. ጥቆማ የተደረገበት አካል
                   </h3>
                   {investigationFormData?.suspects?.length > 0 ? (
                     <div className="space-y-3">
@@ -5409,12 +5409,12 @@ export default function InvestigationDetailPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ተጠርጣሪው ግለሰብ/ክፍል</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">ጥቆማ የተደረገበት አካል</label>
                         <Input
                           className="w-full"
                           value={investigationReportData.accusedPerson}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, accusedPerson: e.target.value})}
-                          placeholder="ተጠርጣሪው ግለሰብ/ክፍል"
+                          placeholder="ጥቆማ የተደረገበት አካል"
                         />
                       </div>
                     </div>
