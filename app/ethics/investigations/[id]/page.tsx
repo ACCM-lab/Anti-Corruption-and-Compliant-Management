@@ -1205,52 +1205,101 @@ export default function InvestigationDetailPage() {
     const reviewerName = getString(investigation.reviewerName);
     const reviewDate = formatDate(investigation.reviewDate);
 
-    // Build document children with Ethiopian anti-corruption template
+    // Parse the ethics officer's investigation form data
+    let fd: any = {};
+    try {
+      fd = investigation.formData
+        ? (typeof investigation.formData === 'string' ? JSON.parse(investigation.formData) : investigation.formData)
+        : {};
+    } catch (e) {
+      console.error('Error parsing investigation formData:', e);
+    }
+    const fdSuspects: any[] = Array.isArray(fd.suspects) ? fd.suspects : [];
+    const fdProcesses: any[] = Array.isArray(fd.processes) ? fd.processes : [];
+    const accusedNames = fdSuspects
+      .map((s: any) => s?.name || s?.department || '')
+      .filter(Boolean)
+      .join(', ');
+    const processTypeLabels: Record<string, string> = {
+      phone: 'የስልክ', letter: 'የመልክት መፃፃፍ', in_person: 'ቀጥታ በአካል', interview: 'በኢንተርቪው',
+    };
+
+    // Build document children with a professional investigation report format
     const docChildren: any[] = [
-      // Header Section - matching template exactly
+      // Professional letterhead
       new Paragraph({
-        text: "የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template)",
+        text: "የምርመራ ሪፖርት",
         heading: HeadingLevel.HEADING_1,
         alignment: AlignmentType.CENTER,
-        spacing: { after: 200 }
+        spacing: { after: 80 }
       }),
       new Paragraph({
-        text: "[የተቋሙ ስም]",
+        text: "Federal Civil Service Commission",
         alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
+        spacing: { after: 40 }
       }),
       new Paragraph({
-        text: "የስነ-ምግባር መከታተያ ክፍል",
+        text: "Ethics & Anti-Corruption Department",
         alignment: AlignmentType.CENTER,
-        spacing: { after: 100 }
+        spacing: { after: 120 }
       }),
       new Paragraph({
-        text: "ጥብቅ ሚስጥር (CONFIDENTIAL)",
+        children: [
+          new TextRun({ text: "ጥብቅ ሚስጥር (CONFIDENTIAL)", bold: true, size: 28 })
+        ],
         alignment: AlignmentType.CENTER,
-        spacing: { after: 200 }
+        spacing: { after: 300 }
       }),
 
-      // Case Information Table
+      // Case meta block
       new Paragraph({
         children: [
           new TextRun({ text: "መዝገብ ቁጥር፡- ", bold: true }),
           new TextRun(caseNumber)
         ],
-        spacing: { after: 100 }
+        spacing: { after: 60 }
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "ሪፖርቱ የቀረበበት ቀን፡- ", bold: true }),
+          new TextRun({ text: "የጉዳይ ምድብ፡- ", bold: true }),
+          new TextRun(category)
+        ],
+        spacing: { after: 60 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "ቅድሚያ፡- ", bold: true }),
+          new TextRun(priority)
+        ],
+        spacing: { after: 60 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "የምርመራ አማካሪ፡- ", bold: true }),
+          new TextRun(investigatorName !== 'N/A' ? investigatorName : '[የምርመራ አማካሪ ስም]')
+        ],
+        spacing: { after: 60 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "የምርመራ ቀን፡- ", bold: true }),
+          new TextRun(allegationDate)
+        ],
+        spacing: { after: 60 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "የሪፖርት ቀን፡- ", bold: true }),
           new TextRun(reportDate)
         ],
-        spacing: { after: 100 }
+        spacing: { after: 200 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "ለ፡- ", bold: true }),
-          new TextRun("[የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር] ለሌላ አካል")
+          new TextRun("የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር")
         ],
-        spacing: { after: 400 }
+        spacing: { after: 300 }
       }),
 
       // 1. Executive Summary
@@ -1260,8 +1309,9 @@ export default function InvestigationDetailPage() {
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
-        text: investigation.findings || 
+        text: fd.findingText || investigation.findings ||
               `በቀን ${allegationDate} በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።`,
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
       }),
 
@@ -1281,7 +1331,7 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "ተጠርጣሪው ግለሰብ/ክፍል፡- ", bold: true }),
-          new TextRun(complainantName)
+          new TextRun(accusedNames || complainantName)
         ],
         spacing: { after: 100 }
       }),
@@ -1290,6 +1340,7 @@ export default function InvestigationDetailPage() {
           new TextRun({ text: "የቀረበው ክስ፡- ", bold: true }),
           new TextRun(allegationDescription)
         ],
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
       }),
 
@@ -1302,26 +1353,54 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "የተመረመሩ ሰነዶች ዝርዝር፡- ", bold: true }),
-          new TextRun(investigation.evidence && investigation.evidence.length > 0 
+          new TextRun(investigation.evidence && investigation.evidence.length > 0
             ? investigation.evidence.map((e: any) => e.title || e.name || 'Document').join(', ')
             : '[የሰነዶች ዝርዝር]')
         ],
         spacing: { after: 100 }
       }),
+      // Investigation processes recorded by the ethics officer
+      ...fdProcesses.map((p: any, idx: number) => {
+        const typeLabel = processTypeLabels[p?.type] || p?.type || '';
+        const detailLines: string[] = [];
+        if (p?.phoneNumber) detailLines.push(`የስልክ ቁጥር: ${p.phoneNumber}`);
+        if (p?.callTime) detailLines.push(`ሰዓት: ${p.callTime}`);
+        if (p?.letterNumber) detailLines.push(`የመልክት ቁጥር: ${p.letterNumber}`);
+        if (p?.recipient) detailLines.push(`ለተላከለት: ${p.recipient}`);
+        if (p?.location) detailLines.push(`ቦታ: ${p.location}`);
+        if (p?.participants) detailLines.push(`ተሳታፊዎች: ${p.participants}`);
+        if (p?.interviewee) detailLines.push(`የተጠየቀ ሰው/ክፍል: ${p.interviewee}`);
+        if (p?.letterDetails) detailLines.push(`የመልክት ዝርዝር: ${p.letterDetails}`);
+        if (p?.inPersonDetails) detailLines.push(`ዝርዝር: ${p.inPersonDetails}`);
+        if (p?.interviewDetails) detailLines.push(`የቃለ መጠይቅ ዝርዝር: ${p.interviewDetails}`);
+        if (p?.summary) detailLines.push(`የተገኘ መረጃ: ${p.summary}`);
+        const header = `ሂደት ${idx + 1}${typeLabel ? ` - ${typeLabel}` : ''}${p?.date ? ` (${p.date})` : ''}`;
+        return new Paragraph({
+          children: [
+            new TextRun({ text: `${header}\n`, bold: true }),
+            new TextRun(detailLines.length > 0 ? detailLines.join('\n') : '[ዝርዝር አልተመዘገበም]')
+          ],
+          alignment: AlignmentType.JUSTIFIED,
+          spacing: { after: 120 }
+        });
+      }),
       new Paragraph({
         children: [
           new TextRun({ text: "ቃላቸውን የሰጡ ምስክሮች ብዛት፡- ", bold: true }),
-          new TextRun(investigation.activities && investigation.activities.length > 0 
-            ? String(investigation.activities.filter((a: any) => a.type === 'interview' || a.type === 'witness').length)
-            : '___________')
+          new TextRun(fdProcesses.filter((p: any) => p?.type === 'interview').length > 0
+            ? String(fdProcesses.filter((p: any) => p?.type === 'interview').length)
+            : (investigation.activities && investigation.activities.length > 0
+              ? String(investigation.activities.filter((a: any) => a.type === 'interview' || a.type === 'witness').length)
+              : '___________'))
         ],
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ፡- ", bold: true }),
-          new TextRun(investigation.findings || '[የተጠርጣሪው ምላሽ]')
+          new TextRun(fd.accusedResponse || fd.suspectResponse || investigation.findings || '[የተጠርጣሪው ምላሽ]')
         ],
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
       }),
 
@@ -1352,10 +1431,11 @@ export default function InvestigationDetailPage() {
           })
         );
       });
-    } else if (investigation.findings) {
+    } else if (fd.findingText || investigation.findings) {
       docChildren.push(
         new Paragraph({
-          text: investigation.findings,
+          text: fd.findingText || investigation.findings,
+          alignment: AlignmentType.JUSTIFIED,
           spacing: { after: 100 }
         })
       );
@@ -1389,8 +1469,9 @@ export default function InvestigationDetailPage() {
         spacing: { before: 400, after: 200 }
       }),
       new Paragraph({
-        text: decision !== 'N/A' ? decision : 
-              `ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል።`,
+        text: fd.conclusions?.conclusion || (decision !== 'N/A' ? decision :
+              `ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል።`),
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
       }),
 
@@ -1403,16 +1484,31 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "እርምጃ 1 (በግለሰቡ ላይ)፡- ", bold: true }),
-          new TextRun(recommendation !== 'N/A' ? recommendation : 
-                     "በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]")
+          new TextRun(fd.conclusions?.recommendation1 || (recommendation !== 'N/A' ? recommendation :
+                     "በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]"))
         ],
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 100 }
       }),
       new Paragraph({
         children: [
           new TextRun({ text: "እርምጃ 2 (በአሰራር ላይ)፡- ", bold: true }),
-          new TextRun("ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]")
+          new TextRun(fd.conclusions?.recommendation2 || "ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]")
         ],
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { after: 400 }
+      }),
+
+      // የውሳኔ ሀሳቦች
+      new Paragraph({
+        text: "የውሳኔ ሀሳቦች",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 400, after: 200 }
+      }),
+      new Paragraph({
+        text: fd.conclusions?.decisionThoughts || investigation.decision ||
+              "[የውሳኔ ሀሳቦች ይሞላል]",
+        alignment: AlignmentType.JUSTIFIED,
         spacing: { after: 400 }
       }),
 
@@ -1425,7 +1521,9 @@ export default function InvestigationDetailPage() {
       new Paragraph({
         children: [
           new TextRun({ text: "አባሪ ሀ፡- ", bold: true }),
-          new TextRun("ኮፒ የተደረጉ የሰነድ ማስረጃዎች")
+          new TextRun(investigation.evidence && investigation.evidence.length > 0
+            ? investigation.evidence.map((e: any) => e.title || e.name || 'Document').join(', ')
+            : "ኮፒ የተደረጉ የሰነድ ማስረጃዎች")
         ],
         spacing: { after: 100 }
       }),
@@ -1437,13 +1535,29 @@ export default function InvestigationDetailPage() {
         spacing: { after: 400 }
       }),
 
-      // Signature section
+      // Signature block (right-aligned, formal)
+      new Paragraph({ text: "", spacing: { before: 600 } }),
       new Paragraph({
-        text: "ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡- ___________________",
-        spacing: { before: 400, after: 100 }
+        children: [
+          new TextRun({
+            text: investigatorName !== 'N/A' ? investigatorName : "_____________________",
+            bold: true
+          })
+        ],
+        alignment: AlignmentType.RIGHT,
+        spacing: { after: 40 }
       }),
       new Paragraph({
-        text: "ፊርማ፡- _______________ ቀን፡- _______________",
+        text: "የምርመራ አማካሪ",
+        alignment: AlignmentType.RIGHT,
+        spacing: { after: 160 }
+      }),
+      new Paragraph({
+        children: [
+          new TextRun({ text: "ፊርማ፡- _______________", }),
+          new TextRun({ text: "        ቀን፡- _______________" })
+        ],
+        alignment: AlignmentType.RIGHT,
         spacing: { after: 200 }
       }),
 
