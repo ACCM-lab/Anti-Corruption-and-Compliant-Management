@@ -1490,59 +1490,10 @@ export default function InvestigationDetailPage() {
     }
 
     docChildren.push(
-      // 5. Conclusion
-      new Paragraph({
-        text: "5. ማጠቃለያ (Conclusion)",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      }),
-      new Paragraph({
-        text: fd.conclusions?.conclusion || (decision !== 'N/A' ? decision :
-              `ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል።`),
-        alignment: AlignmentType.JUSTIFIED,
-        spacing: { after: 400 }
-      }),
 
-      // 6. Recommendations
+      // 5. Attachments
       new Paragraph({
-        text: "6. የውሳኔ ሀሳቦች (Recommendations)",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "እርምጃ 1 (በግለሰቡ ላይ)፡- ", bold: true }),
-          new TextRun(fd.conclusions?.recommendation1 || (recommendation !== 'N/A' ? recommendation :
-                     "በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]"))
-        ],
-        alignment: AlignmentType.JUSTIFIED,
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
-          new TextRun({ text: "እርምጃ 2 (በአሰራር ላይ)፡- ", bold: true }),
-          new TextRun(fd.conclusions?.recommendation2 || "ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]")
-        ],
-        alignment: AlignmentType.JUSTIFIED,
-        spacing: { after: 400 }
-      }),
-
-      // የውሳኔ ሀሳቦች
-      new Paragraph({
-        text: "የውሳኔ ሀሳቦች",
-        heading: HeadingLevel.HEADING_2,
-        spacing: { before: 400, after: 200 }
-      }),
-      new Paragraph({
-        text: fd.conclusions?.decisionThoughts || investigation.decision ||
-              "[የውሳኔ ሀሳቦች ይሞላል]",
-        alignment: AlignmentType.JUSTIFIED,
-        spacing: { after: 400 }
-      }),
-
-      // 7. Attachments
-      new Paragraph({
-        text: "7. አባሪዎች (Attachments)",
+        text: "5. አባሪዎች (Attachments)",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
@@ -3470,7 +3421,7 @@ export default function InvestigationDetailPage() {
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                     <FolderOpen className="w-5 h-5" />
-                    7. አባሪዎች (Attachments)
+                    5. አባሪዎች (Attachments)
                   </h2>
                   <Badge className="bg-purple-100 text-purple-800">
                     {investigation.evidence.length} files
@@ -3698,61 +3649,21 @@ export default function InvestigationDetailPage() {
                   ) : null}
                 </div>
 
-                {/* 5. ማጠቃለያ (Conclusion) */}
-                <div className="mb-8">
-                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    5. ማጠቃለያ (Conclusion)
-                  </h3>
-                  <p className="text-gray-900 whitespace-pre-wrap">
-                    {investigationFormData?.conclusions?.conclusion || investigation?.decision || 'N/A'}
-                  </p>
-                </div>
 
-                {/* የውሳኔ ሀሳቦች */}
+                {/* 5. አባሪዎች (Attachments) */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    የውሳኔ ሀሳቦች
-                  </h3>
-                  <p className="text-gray-900 whitespace-pre-wrap">
-                    {investigationFormData?.conclusions?.decisionThoughts || investigation?.decision || 'N/A'}
-                  </p>
-                </div>
-
-                {/* 6. የውሳኔ ሀሳቦች (Recommendations) */}
-                <div className="mb-8">
-                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    6. የውሳኔ ሀሳቦች (Recommendations)
-                  </h3>
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">እርምጃ 1 (በግለሰቡ ላይ)</label>
-                      <p className="text-gray-900 whitespace-pre-wrap">
-                        {investigationFormData?.conclusions?.recommendation1 || investigation?.recommendation || 'N/A'}
-                      </p>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">እርምጃ 2 (በአሰራር ላይ)</label>
-                      <p className="text-gray-900 whitespace-pre-wrap">
-                        {investigationFormData?.conclusions?.recommendation2 || 'N/A'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 7. አባሪዎች (Attachments) */}
-                <div className="mb-8">
-                  <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    7. አባሪዎች (Attachments)
+                    5. አባሪዎች (Attachments)
                   </h3>
                   <p className="text-gray-900 whitespace-pre-wrap">
                     {investigationFormData?.attachments || investigationFormData?.conclusions?.attachments || 'N/A'}
                   </p>
                 </div>
 
-                {/* 8. Signature */}
+                {/* 6. Signature */}
                 <div className="mb-8">
                   <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                    8. Signature
+                    6. Signature
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
@@ -4268,69 +4179,10 @@ export default function InvestigationDetailPage() {
                 </div>
               </div>
 
-              {/* 5. ማጠቃለያ (Conclusion) */}
+              {/* 5. አባሪዎች (Attachments) */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  5. ማጠቃለያ (Conclusion)
-                </h3>
-                <textarea
-                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                  rows={6}
-                  value={conclusions.conclusion}
-                  onChange={(e) => setConclusions({...conclusions, conclusion: e.target.value})}
-                  placeholder="ማጠቃለያ ይጻፉ..."
-                />
-              </div>
-
-              {/* 6. የውሳኔ ሀሳቦች */}
-              <div className="mb-8">
-                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  6. የውሳኔ ሀሳቦች
-                </h3>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      የውሳኔ ሀሳብ
-                    </label>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={5}
-                      value={conclusions.decisionThoughts}
-                      onChange={(e) => setConclusions({...conclusions, decisionThoughts: e.target.value})}
-                      placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      እርምጃ 1 (በግለሰቡ ላይ)
-                    </label>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={4}
-                      value={conclusions.recommendation1}
-                      onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
-                      placeholder="እርምጃ 1 ይጻፉ..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      እርምጃ 2 (በአሰራር ላይ)
-                    </label>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                      rows={4}
-                      value={conclusions.recommendation2}
-                      onChange={(e) => setConclusions({...conclusions, recommendation2: e.target.value})}
-                      placeholder="እርምጃ 2 ይጻፉ..."
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* 7. አባሪዎች (Attachments) */}
-              <div className="mb-8">
-                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  7. አባሪዎች (Attachments)
+                  5. አባሪዎች (Attachments)
                 </h3>
                 <textarea
                   className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
@@ -4341,10 +4193,10 @@ export default function InvestigationDetailPage() {
                 />
               </div>
 
-              {/* 8. Signature */}
+              {/* 6. Signature */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  8. Signature
+                  6. Signature
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
@@ -5769,64 +5621,10 @@ export default function InvestigationDetailPage() {
                     </div>
                   </div>
 
-                  {/* Section 5: Conclusion */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">5. ማጠቃለያ (Conclusion)</h4>
-                    <div>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={4}
-                        value={investigationReportData.conclusion}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, conclusion: e.target.value})}
-                        placeholder="ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል። (ወይም ጥፋት አለመፈፀሙ ተረጋግጧል)።"
-                      />
-                    </div>
-                  </div>
 
-                  {/* Section 6: Recommendations */}
+                  {/* Section 5: Attachments */}
                   <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">6. የውሳኔ ሀሳቦች (Recommendations)</h4>
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 1 (በግለሰቡ ላይ)</label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                          rows={3}
-                          value={investigationReportData.recommendation1}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation1: e.target.value})}
-                          placeholder="በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]።"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 2 (በአሰራር ላይ)</label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                          rows={3}
-                          value={investigationReportData.recommendation2}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation2: e.target.value})}
-                          placeholder="ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]።"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* የውሳኔ ሀሳቦች */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኔ ሀሳቦች</h4>
-                    <div>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg leading-relaxed"
-                        rows={5}
-                        value={investigationReportData.decisionThoughts}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, decisionThoughts: e.target.value})}
-                        placeholder="በምርመራው ሂደት መሰረት የተገኘውን ሁኔታ እና የሚከተሉትን እርምጃዎች በአጭሩ ይግለጹ..."
-                      />
-                    </div>
-                  </div>
-
-                  {/* Section 7: Attachments */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">7. አባሪዎች (Attachments)</h4>
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">5. አባሪዎች (Attachments)</h4>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Attachments</label>
                       <textarea
