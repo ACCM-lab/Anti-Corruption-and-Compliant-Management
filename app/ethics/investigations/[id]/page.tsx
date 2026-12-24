@@ -3800,49 +3800,7 @@ export default function InvestigationDetailPage() {
                       placeholder="First recommendation..."
                     />
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Outcome
-                    </label>
-                    <select
-                      className="w-full px-3 py-2 border rounded-lg"
-                      value={conclusions.outcome}
-                      onChange={(e) => setConclusions({...conclusions, outcome: e.target.value})}
-                    >
-                      <option value="">Select outcome...</option>
-                      <option value="Substantiated">Substantiated</option>
-                      <option value="Unsubstantiated">Unsubstantiated</option>
-                      <option value="Partially Substantiated">Partially Substantiated</option>
-                      <option value="Inconclusive">Inconclusive</option>
-                    </select>
-                  </div>
                 </div>
-              </div>
-
-              {/* FR-08: Audit Trail */}
-              <div>
-                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  የኦዲት መዝገብ
-                </h3>
-                {auditTrail.length > 0 ? (
-                  <div className="space-y-2">
-                    {auditTrail.map((entry, index) => (
-                      <div key={index} className="border rounded p-3 bg-gray-50 text-sm">
-                        <div className="flex items-center justify-between">
-                          <span className="font-medium text-gray-900">{entry.action}</span>
-                          <span className="text-gray-500">{new Date(entry.timestamp).toLocaleString()}</span>
-                        </div>
-                        <p className="text-gray-600 mt-1">{entry.details}</p>
-                        <p className="text-gray-500 text-xs mt-1">By: {entry.user}</p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center text-gray-500 py-8 border-2 border-dashed rounded-lg">
-                    <p>No audit trail entries yet</p>
-                    <p className="text-sm mt-1">Actions will be automatically logged here</p>
-                  </div>
-                )}
               </div>
             </div>
             )}
