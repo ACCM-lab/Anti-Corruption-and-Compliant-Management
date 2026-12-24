@@ -3687,7 +3687,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Type *</label>
                         <select
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           value={currentSuspect?.type || "individual"}
                           onChange={(e) => setCurrentSuspect({...currentSuspect, type: e.target.value})}
                         >
@@ -3731,7 +3731,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Reason for Suspicion *</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={currentSuspect?.reason || ""}
                           onChange={(e) => setCurrentSuspect({...currentSuspect, reason: e.target.value})}
@@ -3803,7 +3803,7 @@ export default function InvestigationDetailPage() {
                               የምርመራ አይነት
                             </label>
                             <select
-                              className="w-full px-3 py-2 border rounded-lg"
+                              className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                               value={process.type}
                               onChange={(e) => updateProcess(process.id, 'type', e.target.value)}
                             >
@@ -3922,7 +3922,7 @@ export default function InvestigationDetailPage() {
                               የተገኘ መረጃ
                             </label>
                             <textarea
-                              className="w-full px-3 py-2 border rounded-lg"
+                              className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                               rows={3}
                               value={process.summary}
                               onChange={(e) => updateProcess(process.id, 'summary', e.target.value)}
@@ -4107,7 +4107,7 @@ export default function InvestigationDetailPage() {
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Activity *</label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={4}
                       value={currentActivity?.activity || ""}
                       onChange={(e) => setCurrentActivity({...currentActivity, activity: e.target.value})}
@@ -4117,7 +4117,7 @@ export default function InvestigationDetailPage() {
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Result *</label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={4}
                       value={currentActivity?.result || ""}
                       onChange={(e) => setCurrentActivity({...currentActivity, result: e.target.value})}
@@ -4129,7 +4129,7 @@ export default function InvestigationDetailPage() {
                     <input
                       type="file"
                       multiple
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       onChange={(e) => {
                         const files = Array.from(e.target.files || []);
                         setCurrentActivity({...currentActivity, attachments: [...(currentActivity?.attachments || []), ...files]});
@@ -4200,7 +4200,7 @@ export default function InvestigationDetailPage() {
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Finding Description *</label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={4}
                       value={currentFinding?.description || ""}
                       onChange={(e) => setCurrentFinding({...currentFinding, description: e.target.value})}
@@ -4230,7 +4230,7 @@ export default function InvestigationDetailPage() {
                     <input
                       type="file"
                       multiple
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       onChange={(e) => {
                         const files = Array.from(e.target.files || []);
                         setCurrentFinding({...currentFinding, attachments: [...(currentFinding?.attachments || []), ...files]});
@@ -4293,7 +4293,7 @@ export default function InvestigationDetailPage() {
                       Scope
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={planData.scope}
                       onChange={(e) => setPlanData({...planData, scope: e.target.value})}
@@ -4305,7 +4305,7 @@ export default function InvestigationDetailPage() {
                       Objectives
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={planData.objectives}
                       onChange={(e) => setPlanData({...planData, objectives: e.target.value})}
@@ -4317,7 +4317,7 @@ export default function InvestigationDetailPage() {
                       Investigation Plan
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={5}
                       value={planData.investigationPlan}
                       onChange={(e) => setPlanData({...planData, investigationPlan: e.target.value})}
@@ -4367,7 +4367,7 @@ export default function InvestigationDetailPage() {
                     </label>
                     <input
                       type="text"
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       value={reviewData.reviewerName}
                       onChange={(e) => setReviewData({...reviewData, reviewerName: e.target.value})}
                       placeholder="Enter reviewer name..."
@@ -4378,7 +4378,7 @@ export default function InvestigationDetailPage() {
                       Findings
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={4}
                       value={reviewData.findings}
                       onChange={(e) => setReviewData({...reviewData, findings: e.target.value})}
@@ -4390,7 +4390,7 @@ export default function InvestigationDetailPage() {
                       Recommendation
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={reviewData.recommendation}
                       onChange={(e) => setReviewData({...reviewData, recommendation: e.target.value})}
@@ -4402,7 +4402,7 @@ export default function InvestigationDetailPage() {
                       Decision
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={reviewData.decision}
                       onChange={(e) => setReviewData({...reviewData, decision: e.target.value})}
@@ -4414,7 +4414,7 @@ export default function InvestigationDetailPage() {
                       Outcome
                     </label>
                     <select
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       value={reviewData.outcome}
                       onChange={(e) => setReviewData({...reviewData, outcome: e.target.value})}
                     >
@@ -4467,7 +4467,7 @@ export default function InvestigationDetailPage() {
                       Response Message to Complainant
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={5}
                       value={closeData.responseMessage}
                       onChange={(e) => setCloseData({...closeData, responseMessage: e.target.value})}
@@ -4479,7 +4479,7 @@ export default function InvestigationDetailPage() {
                       Follow-up Actions (if any)
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={closeData.followUpActions}
                       onChange={(e) => setCloseData({...closeData, followUpActions: e.target.value})}
@@ -4528,7 +4528,7 @@ export default function InvestigationDetailPage() {
                       Recommendation
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       value={reviewData.recommendation}
                       onChange={(e) => setReviewData({...reviewData, recommendation: e.target.value})}
@@ -4540,7 +4540,7 @@ export default function InvestigationDetailPage() {
                       Additional Notes (optional)
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                       rows={3}
                       placeholder="Any additional notes..."
                     />
@@ -4655,7 +4655,7 @@ export default function InvestigationDetailPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Allegation Description *</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={allegationData.description} onChange={(e) => setAllegationData({...allegationData, description: e.target.value})} placeholder="Describe the allegation..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={allegationData.description} onChange={(e) => setAllegationData({...allegationData, description: e.target.value})} placeholder="Describe the allegation..." />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -4664,7 +4664,7 @@ export default function InvestigationDetailPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Alleged Conduct *</label>
-                        <select className="w-full px-3 py-2 border rounded-lg" value={allegationData.allegedConduct} onChange={(e) => setAllegationData({...allegationData, allegedConduct: e.target.value})}>
+                        <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={allegationData.allegedConduct} onChange={(e) => setAllegationData({...allegationData, allegedConduct: e.target.value})}>
                           <option value="">Select conduct type...</option>
                           <option value="misconduct">Misconduct</option>
                           <option value="corruption">Corruption</option>
@@ -4687,15 +4687,15 @@ export default function InvestigationDetailPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Applicable Law, Regulation, or Policy</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={allegationData.applicableLaw} onChange={(e) => setAllegationData({...allegationData, applicableLaw: e.target.value})} placeholder="Reference applicable laws..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={allegationData.applicableLaw} onChange={(e) => setAllegationData({...allegationData, applicableLaw: e.target.value})} placeholder="Reference applicable laws..." />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Investigation Questions *</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={allegationData.investigationQuestions} onChange={(e) => setAllegationData({...allegationData, investigationQuestions: e.target.value})} placeholder="Questions to investigate..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={allegationData.investigationQuestions} onChange={(e) => setAllegationData({...allegationData, investigationQuestions: e.target.value})} placeholder="Questions to investigate..." />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Allegation-Specific Scope *</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={allegationData.scope} onChange={(e) => setAllegationData({...allegationData, scope: e.target.value})} placeholder="Define scope for this allegation..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={allegationData.scope} onChange={(e) => setAllegationData({...allegationData, scope: e.target.value})} placeholder="Define scope for this allegation..." />
                     </div>
                     <div className="flex gap-2 justify-end">
                       <Button variant="outline" onClick={() => setShowAllegationModal(false)}>Cancel</Button>
@@ -4818,7 +4818,7 @@ export default function InvestigationDetailPage() {
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">Evidence Type *</label>
-                          <select className="w-full px-3 py-2 border rounded-lg" value={evidenceData.type} onChange={(e) => setEvidenceData({...evidenceData, type: e.target.value})}>
+                          <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={evidenceData.type} onChange={(e) => setEvidenceData({...evidenceData, type: e.target.value})}>
                             <option value="">Select type...</option>
                             <option value="document">Document</option>
                             <option value="digital">Digital File</option>
@@ -4838,7 +4838,7 @@ export default function InvestigationDetailPage() {
                       <h4 className="text-md font-semibold text-gray-900">Evidence Description</h4>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Description *</label>
-                        <textarea className="w-full px-3 py-2 border rounded-lg" rows={4} value={evidenceData.description} onChange={(e) => setEvidenceData({...evidenceData, description: e.target.value})} placeholder="Describe the evidence in detail..." />
+                        <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={4} value={evidenceData.description} onChange={(e) => setEvidenceData({...evidenceData, description: e.target.value})} placeholder="Describe the evidence in detail..." />
                       </div>
                     </div>
 
@@ -4862,7 +4862,7 @@ export default function InvestigationDetailPage() {
                             }
                             setEvidenceFiles([...evidenceFiles, ...validFiles]);
                           }}
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         />
                         {evidenceFiles.length > 0 && (
                           <div className="mt-4 space-y-2">
@@ -4890,7 +4890,7 @@ export default function InvestigationDetailPage() {
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">Original or Copy *</label>
-                          <select className="w-full px-3 py-2 border rounded-lg" value={evidenceData.originalOrCopy} onChange={(e) => setEvidenceData({...evidenceData, originalOrCopy: e.target.value})}>
+                          <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={evidenceData.originalOrCopy} onChange={(e) => setEvidenceData({...evidenceData, originalOrCopy: e.target.value})}>
                             <option value="">Select...</option>
                             <option value="original">Original</option>
                             <option value="copy">Copy</option>
@@ -4899,7 +4899,7 @@ export default function InvestigationDetailPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Evidence Relevance *</label>
-                        <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={evidenceData.relevance} onChange={(e) => setEvidenceData({...evidenceData, relevance: e.target.value})} placeholder="Explain relevance to investigation..." />
+                        <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={evidenceData.relevance} onChange={(e) => setEvidenceData({...evidenceData, relevance: e.target.value})} placeholder="Explain relevance to investigation..." />
                       </div>
                     </div>
 
@@ -4941,7 +4941,7 @@ export default function InvestigationDetailPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Examination Type *</label>
-                      <select className="w-full px-3 py-2 border rounded-lg" value={examinationData.examinationType} onChange={(e) => setExaminationData({...examinationData, examinationType: e.target.value})}>
+                      <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={examinationData.examinationType} onChange={(e) => setExaminationData({...examinationData, examinationType: e.target.value})}>
                         <option value="">Select type...</option>
                         <option value="document_analysis">Document Analysis</option>
                         <option value="digital_forensics">Digital Forensics</option>
@@ -4954,23 +4954,23 @@ export default function InvestigationDetailPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Examination Objective *</label>
-                    <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={examinationData.objective} onChange={(e) => setExaminationData({...examinationData, objective: e.target.value})} placeholder="Objective of examination..." />
+                    <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={examinationData.objective} onChange={(e) => setExaminationData({...examinationData, objective: e.target.value})} placeholder="Objective of examination..." />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Examination Method *</label>
-                    <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={examinationData.method} onChange={(e) => setExaminationData({...examinationData, method: e.target.value})} placeholder="Method used..." />
+                    <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={examinationData.method} onChange={(e) => setExaminationData({...examinationData, method: e.target.value})} placeholder="Method used..." />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Observations *</label>
-                    <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={examinationData.observations} onChange={(e) => setExaminationData({...examinationData, observations: e.target.value})} placeholder="Observations made..." />
+                    <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={examinationData.observations} onChange={(e) => setExaminationData({...examinationData, observations: e.target.value})} placeholder="Observations made..." />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Findings from Examination *</label>
-                    <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={examinationData.findings} onChange={(e) => setExaminationData({...examinationData, findings: e.target.value})} placeholder="Findings..." />
+                    <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={examinationData.findings} onChange={(e) => setExaminationData({...examinationData, findings: e.target.value})} placeholder="Findings..." />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Examiner's Conclusion *</label>
-                    <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={examinationData.conclusion} onChange={(e) => setExaminationData({...examinationData, conclusion: e.target.value})} placeholder="Conclusion..." />
+                    <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={examinationData.conclusion} onChange={(e) => setExaminationData({...examinationData, conclusion: e.target.value})} placeholder="Conclusion..." />
                   </div>
                   <div className="flex gap-2 justify-end">
                     <Button variant="outline" onClick={() => setShowExaminationModal(false)}>Cancel</Button>
@@ -5019,7 +5019,7 @@ export default function InvestigationDetailPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Event Type *</label>
-                      <select className="w-full px-3 py-2 border rounded-lg" value={custodyData.eventType} onChange={(e) => setCustodyData({...custodyData, eventType: e.target.value})}>
+                      <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={custodyData.eventType} onChange={(e) => setCustodyData({...custodyData, eventType: e.target.value})}>
                         <option value="">Select type...</option>
                         <option value="collection">Collection</option>
                         <option value="transfer">Transfer</option>
@@ -5175,7 +5175,7 @@ export default function InvestigationDetailPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Facts Established *</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={findingsFormData.factsEstablished} onChange={(e) => setFindingsFormData({...findingsFormData, factsEstablished: e.target.value})} placeholder="Facts established..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={findingsFormData.factsEstablished} onChange={(e) => setFindingsFormData({...findingsFormData, factsEstablished: e.target.value})} placeholder="Facts established..." />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
@@ -5189,20 +5189,20 @@ export default function InvestigationDetailPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Evidence Reliability Assessment</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={findingsFormData.evidenceReliability} onChange={(e) => setFindingsFormData({...findingsFormData, evidenceReliability: e.target.value})} placeholder="Assess evidence reliability..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={findingsFormData.evidenceReliability} onChange={(e) => setFindingsFormData({...findingsFormData, evidenceReliability: e.target.value})} placeholder="Assess evidence reliability..." />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Evidence Gaps</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={findingsFormData.evidenceGaps} onChange={(e) => setFindingsFormData({...findingsFormData, evidenceGaps: e.target.value})} placeholder="Identify gaps..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={findingsFormData.evidenceGaps} onChange={(e) => setFindingsFormData({...findingsFormData, evidenceGaps: e.target.value})} placeholder="Identify gaps..." />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Alternative Explanations Considered</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={2} value={findingsFormData.alternativeExplanations} onChange={(e) => setFindingsFormData({...findingsFormData, alternativeExplanations: e.target.value})} placeholder="Alternative explanations..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={2} value={findingsFormData.alternativeExplanations} onChange={(e) => setFindingsFormData({...findingsFormData, alternativeExplanations: e.target.value})} placeholder="Alternative explanations..." />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Proposed Finding *</label>
-                        <select className="w-full px-3 py-2 border rounded-lg" value={findingsFormData.proposedFinding} onChange={(e) => setFindingsFormData({...findingsFormData, proposedFinding: e.target.value})}>
+                        <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={findingsFormData.proposedFinding} onChange={(e) => setFindingsFormData({...findingsFormData, proposedFinding: e.target.value})}>
                           <option value="">Select finding...</option>
                           <option value="supported_by_evidence">Supported by evidence</option>
                           <option value="not_supported_by_evidence">Not supported by evidence</option>
@@ -5213,7 +5213,7 @@ export default function InvestigationDetailPage() {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">Investigator Recommendation *</label>
-                        <select className="w-full px-3 py-2 border rounded-lg" value={findingsFormData.investigatorRecommendation} onChange={(e) => setFindingsFormData({...findingsFormData, investigatorRecommendation: e.target.value})}>
+                        <select className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" value={findingsFormData.investigatorRecommendation} onChange={(e) => setFindingsFormData({...findingsFormData, investigatorRecommendation: e.target.value})}>
                           <option value="">Select recommendation...</option>
                           <option value="proceed">Proceed with action</option>
                           <option value="dismiss">Dismiss allegation</option>
@@ -5224,7 +5224,7 @@ export default function InvestigationDetailPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Reasoning *</label>
-                      <textarea className="w-full px-3 py-2 border rounded-lg" rows={3} value={findingsFormData.reasoning} onChange={(e) => setFindingsFormData({...findingsFormData, reasoning: e.target.value})} placeholder="Explain reasoning..." />
+                      <textarea className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed" rows={3} value={findingsFormData.reasoning} onChange={(e) => setFindingsFormData({...findingsFormData, reasoning: e.target.value})} placeholder="Explain reasoning..." />
                     </div>
                     <div className="flex gap-2 justify-end">
                       <Button variant="outline" onClick={() => setShowFindingsModal(false)}>Cancel</Button>
@@ -5258,7 +5258,7 @@ export default function InvestigationDetailPage() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Executive Summary</label>
                       <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         rows={4}
                         value={investigationReportData.executiveSummary}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, executiveSummary: e.target.value})}
@@ -5293,7 +5293,7 @@ export default function InvestigationDetailPage() {
                     <div className="mt-4">
                       <label className="block text-sm font-medium text-gray-700 mb-2">የቀረበው ክስ</label>
                       <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         rows={3}
                         value={investigationReportData.allegationDescription}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, allegationDescription: e.target.value})}
@@ -5308,7 +5308,7 @@ export default function InvestigationDetailPage() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">የተመረመሩ ሰነዶች ዝርዝር</label>
                       <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         rows={2}
                         value={investigationReportData.documentsExamined}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, documentsExamined: e.target.value})}
@@ -5344,7 +5344,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 1</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={investigationReportData.findings1}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, findings1: e.target.value})}
@@ -5354,7 +5354,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 2 (ተጨማሪ ግኝት ካለ)</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={investigationReportData.findings2}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, findings2: e.target.value})}
@@ -5364,7 +5364,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">የተጠርጣሪው መከላከያ</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={investigationReportData.accusedDefense}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, accusedDefense: e.target.value})}
@@ -5379,7 +5379,7 @@ export default function InvestigationDetailPage() {
                     <h4 className="text-md font-semibold text-gray-900 mb-3">5. ማጠቃለያ (Conclusion)</h4>
                     <div>
                       <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         rows={4}
                         value={investigationReportData.conclusion}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, conclusion: e.target.value})}
@@ -5395,7 +5395,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 1 (በግለሰቡ ላይ)</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={investigationReportData.recommendation1}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation1: e.target.value})}
@@ -5405,7 +5405,7 @@ export default function InvestigationDetailPage() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">እርምጃ 2 (በአሰራር ላይ)</label>
                         <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
+                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                           rows={3}
                           value={investigationReportData.recommendation2}
                           onChange={(e) => setInvestigationReportData({...investigationReportData, recommendation2: e.target.value})}
@@ -5435,7 +5435,7 @@ export default function InvestigationDetailPage() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">Attachments</label>
                       <textarea
-                        className="w-full px-3 py-2 border rounded-lg"
+                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
                         rows={3}
                         value={investigationReportData.attachments}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, attachments: e.target.value})}
