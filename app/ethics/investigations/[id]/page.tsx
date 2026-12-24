@@ -1585,17 +1585,6 @@ export default function InvestigationDetailPage() {
       }),
       new Paragraph({
         children: [
-          new TextRun({ text: "ቃላቸውን የሰጡ ምስክሮች ብዛት፡- ", bold: true }),
-          new TextRun(fdProcesses.filter((p: any) => p?.type === 'interview').length > 0
-            ? String(fdProcesses.filter((p: any) => p?.type === 'interview').length)
-            : (investigation.activities && investigation.activities.length > 0
-              ? String(investigation.activities.filter((a: any) => a.type === 'interview' || a.type === 'witness').length)
-              : '___________'))
-        ],
-        spacing: { after: 100 }
-      }),
-      new Paragraph({
-        children: [
           new TextRun({ text: "ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ፡- ", bold: true }),
           new TextRun(fd.accusedResponse || fd.conclusions?.accusedResponse || fd.suspectResponse || investigation.findings || '[የተጠርጣሪው ምላሽ]')
         ],
@@ -3837,14 +3826,6 @@ export default function InvestigationDetailPage() {
                   )}
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">ቃላቸውን የሰጡ ምስክሮች ብዛት</label>
-                      <p className="text-gray-900">
-                        {investigationFormData?.processes?.filter((p: any) => p?.type === 'interview').length > 0
-                          ? String(investigationFormData.processes.filter((p: any) => p?.type === 'interview').length)
-                          : 'N/A'}
-                      </p>
-                    </div>
-                    <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ</label>
                       <p className="text-gray-900 whitespace-pre-wrap">
                         {investigationFormData?.accusedResponse || investigationFormData?.conclusions?.accusedResponse || investigationFormData?.suspectResponse || 'N/A'}
@@ -3926,7 +3907,7 @@ export default function InvestigationDetailPage() {
             <div className="border rounded-lg p-6 bg-white shadow-sm">
               <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
                 <CheckCircle className="w-5 h-5" />
-                Final Decision
+                የበላይ ሀላፊ አስተያየት
               </h2>
               <div className="space-y-4">
                 <div>
@@ -3951,7 +3932,7 @@ export default function InvestigationDetailPage() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Final Decision
+                    የበላይ ሀላፊ አስተያየት
                   </label>
                   <textarea
                     className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
@@ -4442,16 +4423,6 @@ export default function InvestigationDetailPage() {
                   </div>
                 )}
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      ቃላቸውን የሰጡ ምስክሮች ብዛት
-                    </label>
-                    <p className="text-gray-900">
-                      {investigationProcesses.filter((p: any) => p?.type === 'interview').length > 0
-                        ? String(investigationProcesses.filter((p: any) => p?.type === 'interview').length)
-                        : 'N/A'}
-                    </p>
-                  </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ
