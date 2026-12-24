@@ -249,6 +249,7 @@ export default function InvestigationDetailPage() {
     { id: 1, title: "", description: "", evidenceReference: "", date: "", recordedBy: "", attachments: [] },
     { id: 2, title: "", description: "", evidenceReference: "", date: "", recordedBy: "", attachments: [] }
   ]);
+  const [investigationFindingText, setInvestigationFindingText] = useState("");
   const [conclusions, setConclusions] = useState({
     conclusion: "",
     recommendation1: "",
@@ -3600,174 +3601,16 @@ export default function InvestigationDetailPage() {
 
               {/* FR-03: Dynamic Investigation Findings */}
               <div className="mb-8">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-md font-semibold text-gray-900">
-                    የምርመራ ግኝቶች
-                  </h3>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      const newId = Math.max(...investigationFindings.map(f => f.id || 0), 0) + 1;
-                      setCurrentFinding({
-                        id: newId,
-                        title: `Finding ${newId}`,
-                        description: "",
-                        evidenceReference: "",
-                        date: "",
-                        recordedBy: "",
-                        attachments: []
-                      });
-                      setShowFindingModal(true);
-                    }}
-                    className="gap-2"
-                  >
-                    <Plus className="w-4 h-4" />
-                    Add Finding
-                  </Button>
-                </div>
-                <div className="space-y-6">
-                  {investigationFindings.map((finding, index) => (
-                    <div key={finding.id} className="border rounded-lg p-4 bg-gray-50">
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="font-semibold text-gray-900">
-                          ግኝት {index + 1}
-                        </h4>
-                        <div className="flex gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleEditFinding(finding)}
-                          >
-                            <Edit className="w-4 h-4 text-blue-600" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleRemoveFinding(finding.id)}
-                          >
-                            <Trash2 className="w-4 h-4 text-red-600" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Finding Title/Number
-                          </label>
-                          <Input
-                            className="w-full"
-                            value={finding.title}
-                            onChange={(e) => {
-                              const updated = [...investigationFindings];
-                              updated[index] = { ...updated[index], title: e.target.value };
-                              setInvestigationFindings(updated);
-                            }}
-                            placeholder="Finding title"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Finding Date
-                          </label>
-                          <Input
-                            type="date"
-                            className="w-full"
-                            value={finding.date}
-                            onChange={(e) => {
-                              const updated = [...investigationFindings];
-                              updated[index] = { ...updated[index], date: e.target.value };
-                              setInvestigationFindings(updated);
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Finding Description
-                        </label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg"
-                          rows={4}
-                          value={finding.description}
-                          onChange={(e) => {
-                            const updated = [...investigationFindings];
-                            updated[index] = { ...updated[index], description: e.target.value };
-                            setInvestigationFindings(updated);
-                          }}
-                          placeholder="Describe the finding..."
-                        />
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Evidence Reference
-                          </label>
-                          <Input
-                            className="w-full"
-                            value={finding.evidenceReference}
-                            onChange={(e) => {
-                              const updated = [...investigationFindings];
-                              updated[index] = { ...updated[index], evidenceReference: e.target.value };
-                              setInvestigationFindings(updated);
-                            }}
-                            placeholder="Reference to evidence"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Recorded By
-                          </label>
-                          <Input
-                            className="w-full"
-                            value={finding.recordedBy}
-                            onChange={(e) => {
-                              const updated = [...investigationFindings];
-                              updated[index] = { ...updated[index], recordedBy: e.target.value };
-                              setInvestigationFindings(updated);
-                            }}
-                            placeholder="Current user"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Attachment (Optional)
-                        </label>
-                        <input
-                          type="file"
-                          multiple
-                          className="w-full px-3 py-2 border rounded-lg"
-                          onChange={(e) => {
-                            const files = Array.from(e.target.files || []);
-                            const updated = [...investigationFindings];
-                            updated[index] = { ...updated[index], attachments: [...updated[index].attachments, ...files] };
-                            setInvestigationFindings(updated);
-                          }}
-                        />
-                        {finding.attachments.length > 0 && (
-                          <div className="mt-2 space-y-1">
-                            {finding.attachments.map((file: File, fileIndex: number) => (
-                              <div key={fileIndex} className="text-sm text-gray-600 flex items-center justify-between bg-white p-2 rounded border">
-                                <span>{file.name}</span>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const updated = [...investigationFindings];
-                                    updated[index].attachments = updated[index].attachments.filter((_: File, i: number) => i !== fileIndex);
-                                    setInvestigationFindings(updated);
-                                  }}
-                                  className="text-red-600 hover:text-red-800 font-medium"
-                                >
-                                  Remove
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
+                  የምርመራ ግኝት
+                </h3>
+                <textarea
+                  className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                  rows={6}
+                  value={investigationFindingText}
+                  onChange={(e) => setInvestigationFindingText(e.target.value)}
+                  placeholder="የምርመራ ግኝት ይጻፉ..."
+                />
               </div>
 
               {/* FR-05: Conclusions and Recommendations */}
