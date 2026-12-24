@@ -5583,136 +5583,13 @@ export default function InvestigationDetailPage() {
                 </p>
                 
                 <div className="space-y-6">
-                  {/* Section 1: Executive Summary */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">1. አጭር መግቢያ (Executive Summary)</h4>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Executive Summary</label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={4}
-                        value={investigationReportData.executiveSummary}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, executiveSummary: e.target.value})}
-                        placeholder="በቀን [ቀን] በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Section 2: Summary of Allegation */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">2. የጥቆማው ዝርዝል (Summary of Allegation)</h4>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ጥቆማው የቀረበበት ቀን</label>
-                        <Input
-                          type="date"
-                          className="w-full"
-                          value={investigationReportData.allegationDate}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, allegationDate: e.target.value})}
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ጥቆማ የተደረገበት አካል</label>
-                        <Input
-                          className="w-full"
-                          value={investigationReportData.accusedPerson}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedPerson: e.target.value})}
-                          placeholder="ጥቆማ የተደረገበት አካል"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">የቀረበው ክስ</label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={3}
-                        value={investigationReportData.allegationDescription}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, allegationDescription: e.target.value})}
-                        placeholder="ጥቆማው ምን እንደሚል በአጭሩ ይገለፅ"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Section 3: Methodology */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">3. የምርመራ ሂደት</h4>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">የተመረመሩ ሰነዶች ዝርዝር</label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={2}
-                        value={investigationReportData.documentsExamined}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, documentsExamined: e.target.value})}
-                        placeholder="ለምሳሌ፡ የግዥ ሰነዶች፣ ደረሰኞች፣ ቃለ-ጉባኤዎች"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 mt-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ቃላቸውን የሰጡ ምስክሮች ብዛት</label>
-                        <Input
-                          className="w-full"
-                          value={investigationReportData.witnessesCount}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, witnessesCount: e.target.value})}
-                          placeholder="ስማቸው በሚስጥር ኮድ ተተክቶ፣ ለምሳሌ፡ ምስክር 01፣ ምስክር 02"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ</label>
-                        <Input
-                          className="w-full"
-                          value={investigationReportData.accusedResponse}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedResponse: e.target.value})}
-                          placeholder="ተጠርጣሪው የሰጠው ምላሽ"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Section 4: Findings */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">4. የምርመራ ግኝት</h4>
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 1</label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                          rows={3}
-                          value={investigationReportData.findings1}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, findings1: e.target.value})}
-                          placeholder="የተገኘው እውነታ እና የሚያረጋግጠው ማስረጃ በግልፅ ይቀመጥ"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 2 (ተጨማሪ ግኝት ካለ)</label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                          rows={3}
-                          value={investigationReportData.findings2}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, findings2: e.target.value})}
-                          placeholder="ተጨማሪ ግኝት ካለ"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">የተጠርጣሪው መከላከያ</label>
-                        <textarea
-                          className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                          rows={3}
-                          value={investigationReportData.accusedDefense}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, accusedDefense: e.target.value})}
-                          placeholder="ተጠርጣሪው ስለጉዳዩ ሲጠየቅ የሰጠው ምላሽ እና ምላሹ በማስረጃ ሲመዘን ያለው ተቀባይነት"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-
-                  {/* ማጠቃለያ (Conclusion) - Final Conclusion */}
+                  {/* ማጠቃለያ (Conclusion) */}
                   <div className="border-b pb-4">
                     <h4 className="text-md font-semibold text-gray-900 mb-3">ማጠቃለያ (Conclusion)</h4>
                     <div>
                       <textarea
                         className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={4}
+                        rows={6}
                         value={investigationReportData.conclusion}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, conclusion: e.target.value})}
                         placeholder="Final conclusion of the investigation..."
@@ -5720,69 +5597,20 @@ export default function InvestigationDetailPage() {
                     </div>
                   </div>
 
-                  {/* የውሳኇ ሀሳቦች - Final Conclusion */}
+                  {/* የውሳኇ ሀሳቦች */}
                   <div className="border-b pb-4">
                     <h4 className="text-md font-semibold text-gray-900 mb-3">የውሳኇ ሀሳቦች</h4>
                     <div>
                       <textarea
                         className="w-full px-3 py-2 border rounded-lg leading-relaxed"
-                        rows={5}
+                        rows={8}
                         value={investigationReportData.decisionThoughts}
                         onChange={(e) => setInvestigationReportData({...investigationReportData, decisionThoughts: e.target.value})}
                         placeholder="Final decision thoughts and recommendations..."
                       />
                     </div>
                   </div>
-
-                  {/* Section 5: Attachments */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">5. አባሪዎች (Attachments)</h4>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Attachments</label>
-                      <textarea
-                        className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
-                        rows={3}
-                        value={investigationReportData.attachments}
-                        onChange={(e) => setInvestigationReportData({...investigationReportData, attachments: e.target.value})}
-                        placeholder="አባሪ ሀ፡- ኮፒ የተደረጉ የሰነድ ማስረጃዎች&#10;አባሪ ለ፡- የተጠርጣሪው የምርመራ ቃል"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Signature Section */}
-                  <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">Signature</h4>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም</label>
-                        <Input
-                          className="w-full"
-                          value={investigationReportData.preparedBy}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, preparedBy: e.target.value})}
-                          placeholder="ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ፊርማ</label>
-                        <Input
-                          className="w-full"
-                          value={investigationReportData.signature}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, signature: e.target.value})}
-                          placeholder="ፊርማ"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">ቀን</label>
-                        <Input
-                          type="date"
-                          className="w-full"
-                          value={investigationReportData.date}
-                          onChange={(e) => setInvestigationReportData({...investigationReportData, date: e.target.value})}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
+                </div>
                   <div className="flex gap-2 justify-end pt-4 border-t">
                     <Button variant="outline" onClick={() => setShowInvestigationReportModal(false)}>
                       {showManagerReport ? 'Close' : 'Cancel'}
