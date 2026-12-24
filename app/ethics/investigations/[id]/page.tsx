@@ -3305,36 +3305,36 @@ export default function InvestigationDetailPage() {
               {/* FR-01: Complaint Information (Read-only) */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  1. የጥቆማ መረጃ (Complaint Information)
+                  1. የጥቆማ መረጃ
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      የጥቆማው ዝርዝር (Complaint Details)
+                      የጥቆማው ዝርዝር
                     </label>
                     <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      ሪፖርቱ የቀረበበት ቀን (Submission Date)
+                      ሪፖርቱ የቀረበበት ቀን
                     </label>
                     <p className="text-gray-900">{investigation?.createdAt ? new Date(investigation.createdAt).toLocaleDateString() : 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      የጥቆማ ይዘት (Complaint Content)
+                      የጥቆማ ይዘት
                     </label>
                     <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      ጥቆማ የቀረበበት አካል (Submitting Institution)
+                      ጥቆማ የቀረበበት አካል
                     </label>
                     <p className="text-gray-900">{investigation?.submittingInstitution || investigation?.institution || 'N/A'}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      የጥቆማው ዓይነት (Complaint Category)
+                      የጥቆማው ዓይነት
                     </label>
                     <p className="text-gray-900">{investigation?.category || investigation?.complaintType || 'N/A'}</p>
                   </div>
@@ -3345,7 +3345,7 @@ export default function InvestigationDetailPage() {
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
-                    ተጠርጣሪው ግለሰብ/ክፍል (Suspected Person/Department)
+                    ተጠርጣሪው ግለሰብ/ክፍል
                   </h3>
                   <Button
                     size="sm"
@@ -3428,7 +3428,7 @@ export default function InvestigationDetailPage() {
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
-                    የምርመራ ሂደት (Investigation Process)
+                    የምርመራ ሂደት
                   </h3>
                   <Button
                     size="sm"
@@ -3604,7 +3604,7 @@ export default function InvestigationDetailPage() {
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-md font-semibold text-gray-900">
-                    የምርመራ ግኝቶች (Investigation Findings)
+                    የምርመራ ግኝቶች
                   </h3>
                   <Button
                     size="sm"
@@ -3777,7 +3777,7 @@ export default function InvestigationDetailPage() {
               {/* FR-05: Conclusions and Recommendations */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  ማጠቃለያ እና የውሳኔ ሀሳቦች (Conclusions and Recommendations)
+                  ማጠቃለያ እና የውሳኔ ሀሳቦች
                 </h3>
                 <div className="space-y-4">
                   <div>
@@ -3840,7 +3840,7 @@ export default function InvestigationDetailPage() {
               {/* FR-08: Audit Trail */}
               <div>
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  የኦዲት መዝገብ (Audit Trail)
+                  የኦዲት መዝገብ
                 </h3>
                 {auditTrail.length > 0 ? (
                   <div className="space-y-2">
