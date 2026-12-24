@@ -544,20 +544,20 @@ export default function InvestigationsPage() {
                 <div className="space-y-6 text-gray-900">
                   {/* Header */}
                   <div className="text-center border-b pb-4">
-                    <input disabled={!isAntiCorruptionManager} defaultValue="[የተቋሙ ስም]" className="text-xl font-bold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none" />
-                    <input disabled={!isAntiCorruptionManager} defaultValue="የስነ-ምግባር መከታተያ ክፍል" className="text-lg font-semibold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none mt-1" />
+                    <input disabled={!isAntiCorruptionManager} className="text-xl font-bold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none" />
+                    <input disabled={!isAntiCorruptionManager} className="text-lg font-semibold text-center w-full bg-transparent border-b border-transparent focus:border-gray-400 outline-none mt-1" />
                     <p className="text-sm font-bold text-red-700 mt-2">ጥብቅ ሚስጥር (CONFIDENTIAL)</p>
                     <div className="flex justify-between text-sm mt-4 gap-4">
-                      <label className="flex items-center gap-2">መዝገብ ቁጥር፡- <input disabled={!isAntiCorruptionManager} defaultValue="___________" className="bg-transparent border-b border-gray-400 outline-none w-32 text-center" /></label>
+                      <label className="flex items-center gap-2">መዝገብ ቁጥር፡- <input disabled={!isAntiCorruptionManager} className="bg-transparent border-b border-gray-400 outline-none w-32 text-center" /></label>
                       <label className="flex items-center gap-2">ሪፖርቱ የቀረበበት ቀን፡- <input disabled={!isAntiCorruptionManager} type="date" className="bg-transparent border-b border-gray-400 outline-none" /></label>
                     </div>
-                    <label className="flex items-center gap-2 text-sm mt-2 justify-center">ለ፡- <input disabled={!isAntiCorruptionManager} defaultValue="[የተቋሙ ዋና ስራ አስፈፃሚ / የበላይ አመራር] ለሌላ አካል" className="bg-transparent border-b border-gray-400 outline-none flex-1 max-w-md text-center" /></label>
+                    <label className="flex items-center gap-2 text-sm mt-2 justify-center">ለ፡- <input disabled={!isAntiCorruptionManager} className="bg-transparent border-b border-gray-400 outline-none flex-1 max-w-md text-center" /></label>
                   </div>
 
                   {/* 1. አጭር መግቢያ */}
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">1. አጭር መግቢያ (Executive Summary)</h3>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} defaultValue="በቀን [ቀን] በደረሰን ጥቆማ መሰረት በ[የስራ ክፍል ስም] ላይ በተነሳው የ[የሙስናው አይነት] ጥርጣሬ ላይ ማጣራት ተግባር ተካሂዷል። በዚህ ወቅት [ድርጊቱ መፈፀሙ ተረጋግጧል / አልተረጋገጠም]። በዚህም መሰረት [ዋናው የውሳኔ ሀሳብ] እንዲወሰድ ቀርቧል።" className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
+                    <textarea disabled={!isAntiCorruptionManager} rows={4} className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
                   </div>
 
                   {/* 2. የጥቆማው ዝርዝር */}
@@ -565,8 +565,8 @@ export default function InvestigationsPage() {
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">2. የጥቆማው ዝርዝር (Summary of Allegation)</h3>
                     <div className="space-y-2">
                       <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">ጥቆማው የቀረበበት ቀን፡-</span> <input disabled={!isAntiCorruptionManager} type="date" className="border-b border-gray-400 bg-transparent outline-none px-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">ተጠርጣሪው ግለሰብ/ክፍል፡-</span> <input disabled={!isAntiCorruptionManager} defaultValue="___________" className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የቀረበው ክስ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="(ጥቆማው ምን እንደሚል በአጭሩ ይገለፅ)" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">ተጠርጣሪው ግለሰብ/ክፍል፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የቀረበው ክስ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
                     </div>
                   </div>
 
@@ -578,31 +578,31 @@ export default function InvestigationsPage() {
                       <li>ቃላቸውን የሰጡ ምስክሮች ብዛት (ስማቸው በሚስጥር ኮድ ተተክቶ፣ ለምሳሌ፡ ምስክር 01፣ ምስክር 02)።</li>
                       <li>ተጠርጣሪው የሰጠው ምላሽ እና ማስተባበያ።</li>
                     </ul>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} defaultValue="" placeholder="የተመረመሩ ሰነዶችን፣ ምስክሮችን እና ተጠርጣሪውን ምላሽ ይመዝግቡ..." className="w-full mt-3 px-3 py-2 border rounded-lg bg-white text-sm disabled:bg-gray-50" />
+                    <textarea disabled={!isAntiCorruptionManager} rows={4} placeholder="የተመረመሩ ሰነዶችን፣ ምስክሮችን እና ተጠርጣሪውን ምላሽ ይመዝግቡ..." className="w-full mt-3 px-3 py-2 border rounded-lg bg-white text-sm disabled:bg-gray-50" />
                   </div>
 
                   {/* 4. የምርመራው ግኝቶች */}
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">4. የምርመራው ግኝቶች (Findings)</h3>
                     <div className="space-y-2">
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 1፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="(የተገኘው እውነታ እና የሚያረጋግጠው ማስረጃ በግልፅ ይቀመጥ)።" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 2፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="(ተጨማሪ ግኝት ካለ)።" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የተጠርጣሪው መከላከያ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="ተጠርጣሪው ስለጉዳዩ ሲጠየቅ የሰጠው ምላሽ እና ምላሹ በማስረጃ ሲመዘን ያለው ተቀባይነት።" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 1፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">ግኝት 2፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">የተጠርጣሪው መከላከያ፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
                     </div>
                   </div>
 
                   {/* 5. ማጠቃለያ */}
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">5. ማጠቃለያ (Conclusion)</h3>
-                    <textarea disabled={!isAntiCorruptionManager} rows={4} defaultValue="ከላይ በቀረቡት ማስረጃዎች መሰረት ተጠርጣሪው የተቋሙን የ[ደንብ/መመሪያ ስም] አንቀፅ [ቁጥር] በመጣስ [የተፈፀመው ጥፋት] መፈፀሙ ተረጋግጧል። (ወይም ጥፋት አለመፈፀሙ ተረጋግጧል)።" className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
+                    <textarea disabled={!isAntiCorruptionManager} rows={4} className="w-full px-3 py-2 border rounded-lg bg-white text-sm leading-relaxed disabled:bg-gray-50 disabled:text-gray-500" />
                   </div>
 
                   {/* 6. የውሳኔ ሀሳቦች */}
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">6. የውሳኔ ሀሳቦች (Recommendations)</h3>
                     <div className="space-y-2">
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 1 (በግለሰቡ ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="በተቋሙ የሰራተኞች አስተዳደር ደንብ መሰረት [የዲሲፕሊን እርምጃ / ከስራ ማገድ / ጉዳዩን ለፖሊስና ፀረ-ሙስና ኮሚሽን መላክ]።" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
-                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 2 (በአሰራር ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} defaultValue="ይህ ብልሹ አሰራር በድጋሚ እንዳይከሰት [የአሰራር ማሻሻያ ሀሳብ]።" className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 1 (በግለሰቡ ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
+                      <label className="flex items-start gap-2"><span className="font-medium whitespace-nowrap pt-1">እርምጃ 2 (በአሰራር ላይ)፡-</span> <textarea disabled={!isAntiCorruptionManager} rows={2} className="border rounded-lg bg-white px-2 py-1 flex-1 text-sm disabled:bg-gray-50 disabled:text-gray-500" /></label>
                     </div>
                   </div>
 
@@ -610,16 +610,16 @@ export default function InvestigationsPage() {
                   <div>
                     <h3 className="text-md font-semibold border-b pb-2 mb-3">7. አባሪዎች (Attachments)</h3>
                     <div className="space-y-2">
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ሀ፡-</span> <input disabled={!isAntiCorruptionManager} defaultValue="ኮፒ የተደረጉ የሰነድ ማስረጃዎች" className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
-                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ለ፡-</span> <input disabled={!isAntiCorruptionManager} defaultValue="የተጠርጣሪው የምርመራ ቃል" className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
+                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ሀ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
+                      <label className="flex items-center gap-2"><span className="font-medium whitespace-nowrap">አባሪ ለ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
                     </div>
                   </div>
 
                   {/* Signature */}
                   <div className="border-t pt-6 mt-8">
-                    <label className="flex items-center gap-2 text-gray-700"><span className="font-medium whitespace-nowrap">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡-</span> <input disabled={!isAntiCorruptionManager} defaultValue="___________________" className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
+                    <label className="flex items-center gap-2 text-gray-700"><span className="font-medium whitespace-nowrap">ሪፖርቱን ያዘጋጀው ኃላፊ/ባለሙያ ስም፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 flex-1 disabled:bg-gray-50" /></label>
                     <div className="flex gap-16 mt-4">
-                      <label className="flex items-center gap-2 text-gray-700"><span className="font-medium">ፊርማ፡-</span> <input disabled={!isAntiCorruptionManager} defaultValue="_______________" className="border-b border-gray-400 bg-transparent outline-none px-1 w-40 disabled:bg-gray-50" /></label>
+                      <label className="flex items-center gap-2 text-gray-700"><span className="font-medium">ፊርማ፡-</span> <input disabled={!isAntiCorruptionManager} className="border-b border-gray-400 bg-transparent outline-none px-1 w-40 disabled:bg-gray-50" /></label>
                       <label className="flex items-center gap-2 text-gray-700"><span className="font-medium">ቀን፡-</span> <input disabled={!isAntiCorruptionManager} type="date" className="border-b border-gray-400 bg-transparent outline-none disabled:bg-gray-50" /></label>
                     </div>
                   </div>
