@@ -5623,7 +5623,6 @@ export default function InvestigationDetailPage() {
                   </div>
                 </div>
               </div>
-            </div>
           )}
 
         </div>
