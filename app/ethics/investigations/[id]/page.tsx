@@ -299,6 +299,8 @@ export default function InvestigationDetailPage() {
   const [templateConclusion, setTemplateConclusion] = useState("");
   const [templateDecisionThoughts, setTemplateDecisionThoughts] = useState("");
   const [savingTemplate, setSavingTemplate] = useState(false);
+  const [finalDecisionText, setFinalDecisionText] = useState("");
+  const [finalDecisionLoading, setFinalDecisionLoading] = useState(false);
 
   const fetchInvestigation = async () => {
     try {
@@ -1211,6 +1213,37 @@ export default function InvestigationDetailPage() {
       alert('Failed to save. Please try again.');
     } finally {
       setSavingTemplate(false);
+    }
+  };
+
+  const handleFinalDecision = async (action: 'approve' | 'reject') => {
+    if (!investigation) return;
+    setFinalDecisionLoading(true);
+    try {
+      const token = readToken();
+      const newStatus = action === 'approve' ? 'Approved' : 'Returned for Further Investigation';
+      const response = await fetch(`${API_ORIGIN}/api/ethics/investigations/${investigation.id}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          status: newStatus,
+          decision: finalDecisionText.trim() || undefined,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to submit final decision');
+      }
+      setFinalDecisionText("");
+      await fetchInvestigation();
+    } catch (error) {
+      console.error('Error submitting final decision:', error);
+      alert('Failed to submit final decision. Please try again.');
+    } finally {
+      setFinalDecisionLoading(false);
     }
   };
 
@@ -3880,7 +3913,48 @@ export default function InvestigationDetailPage() {
               </div>
             )}
 
-            {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
+            {/* Final Decision - OrgHead */}
+          {(userRoles.includes('orghead') || userRoles.includes('admin')) && investigation?.status === 'Pending Decision' && (
+            <div className="border rounded-lg p-6 bg-white shadow-sm">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5" />
+                Final Decision
+              </h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Final Decision
+                  </label>
+                  <textarea
+                    className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                    rows={3}
+                    value={finalDecisionText}
+                    onChange={(e) => setFinalDecisionText(e.target.value)}
+                    placeholder="Enter final decision..."
+                  />
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <Button
+                    variant="outline"
+                    className="text-red-600 border-red-300 hover:bg-red-50"
+                    onClick={() => handleFinalDecision('reject')}
+                    disabled={finalDecisionLoading}
+                  >
+                    {finalDecisionLoading ? 'Processing...' : 'Reject'}
+                  </Button>
+                  <Button
+                    className="bg-green-600 hover:bg-green-700"
+                    onClick={() => handleFinalDecision('approve')}
+                    disabled={finalDecisionLoading}
+                  >
+                    {finalDecisionLoading ? 'Processing...' : 'Approve'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* የመጨረሻ ሪፖርት ማቅረቢያ ናሙና (Template) Form */}
             {isEthicsDepartment() && (investigation?.status === 'Report Submitted' || investigation?.status === 'Under Investigation') && (
               <div className="border rounded-lg p-6 bg-white shadow-sm">
                 <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
