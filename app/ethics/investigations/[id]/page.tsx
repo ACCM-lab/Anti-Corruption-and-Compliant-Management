@@ -3436,10 +3436,90 @@ export default function InvestigationDetailPage() {
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <div className="text-center text-gray-500 py-8 border-2 border-dashed rounded-lg">
-                    <p>No suspected individuals or departments recorded yet</p>
-                    <p className="text-sm mt-1">Click "Add Suspect" to record suspected persons or departments</p>
+                ) : null}
+                {showSuspectModal && (
+                  <div className="border rounded-lg p-4 bg-white mt-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <h4 className="font-semibold text-gray-900">
+                        {currentSuspect?.id ? 'Edit Suspected Person/Department' : 'Add Suspected Person/Department'}
+                      </h4>
+                      <Button variant="ghost" size="sm" onClick={() => setShowSuspectModal(false)}>
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+                        <Input
+                          className="w-full"
+                          value={currentSuspect?.name || ""}
+                          onChange={(e) => setCurrentSuspect({...currentSuspect, name: e.target.value})}
+                          placeholder="Enter name or department name"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Type *</label>
+                        <select
+                          className="w-full px-3 py-2 border rounded-lg"
+                          value={currentSuspect?.type || "individual"}
+                          onChange={(e) => setCurrentSuspect({...currentSuspect, type: e.target.value})}
+                        >
+                          <option value="individual">Individual</option>
+                          <option value="department">Department</option>
+                        </select>
+                      </div>
+                      {currentSuspect?.type === 'department' && (
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                          <Input
+                            className="w-full"
+                            value={currentSuspect?.department || ""}
+                            onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
+                            placeholder="Department name"
+                          />
+                        </div>
+                      )}
+                      {currentSuspect?.type === 'individual' && (
+                        <>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                            <Input
+                              className="w-full"
+                              value={currentSuspect?.department || ""}
+                              onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
+                              placeholder="Department"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                            <Input
+                              className="w-full"
+                              value={currentSuspect?.position || ""}
+                              onChange={(e) => setCurrentSuspect({...currentSuspect, position: e.target.value})}
+                              placeholder="Position"
+                            />
+                          </div>
+                        </>
+                      )}
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Reason for Suspicion *</label>
+                        <textarea
+                          className="w-full px-3 py-2 border rounded-lg"
+                          rows={3}
+                          value={currentSuspect?.reason || ""}
+                          onChange={(e) => setCurrentSuspect({...currentSuspect, reason: e.target.value})}
+                          placeholder="Explain why this person/department is suspected..."
+                        />
+                      </div>
+                      <div className="flex gap-2 justify-end">
+                        <Button variant="outline" onClick={() => setShowSuspectModal(false)}>
+                          Cancel
+                        </Button>
+                        <Button onClick={handleSaveSuspect}>
+                          Save Suspect
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -3683,93 +3763,6 @@ export default function InvestigationDetailPage() {
             </div>
             )}
           </div>
-
-          {/* Suspect Modal */}
-          {showSuspectModal && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-              <div className="bg-white rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold">Add Suspected Person/Department</h3>
-                  <Button variant="ghost" size="sm" onClick={() => setShowSuspectModal(false)}>
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Name *</label>
-                    <Input
-                      className="w-full"
-                      value={currentSuspect?.name || ""}
-                      onChange={(e) => setCurrentSuspect({...currentSuspect, name: e.target.value})}
-                      placeholder="Enter name or department name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Type *</label>
-                    <select
-                      className="w-full px-3 py-2 border rounded-lg"
-                      value={currentSuspect?.type || "individual"}
-                      onChange={(e) => setCurrentSuspect({...currentSuspect, type: e.target.value})}
-                    >
-                      <option value="individual">Individual</option>
-                      <option value="department">Department</option>
-                    </select>
-                  </div>
-                  {currentSuspect?.type === 'department' && (
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
-                      <Input
-                        className="w-full"
-                        value={currentSuspect?.department || ""}
-                        onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
-                        placeholder="Department name"
-                      />
-                    </div>
-                  )}
-                  {currentSuspect?.type === 'individual' && (
-                    <>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Department</label>
-                        <Input
-                          className="w-full"
-                          value={currentSuspect?.department || ""}
-                          onChange={(e) => setCurrentSuspect({...currentSuspect, department: e.target.value})}
-                          placeholder="Department"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Position</label>
-                        <Input
-                          className="w-full"
-                          value={currentSuspect?.position || ""}
-                          onChange={(e) => setCurrentSuspect({...currentSuspect, position: e.target.value})}
-                          placeholder="Position"
-                        />
-                      </div>
-                    </>
-                  )}
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Reason for Suspicion *</label>
-                    <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
-                      rows={3}
-                      value={currentSuspect?.reason || ""}
-                      onChange={(e) => setCurrentSuspect({...currentSuspect, reason: e.target.value})}
-                      placeholder="Explain why this person/department is suspected..."
-                    />
-                  </div>
-                  <div className="flex gap-2 justify-end">
-                    <Button variant="outline" onClick={() => setShowSuspectModal(false)}>
-                      Cancel
-                    </Button>
-                    <Button onClick={handleSaveSuspect}>
-                      Save Suspect
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Activity Modal */}
           {showActivityModal && (
