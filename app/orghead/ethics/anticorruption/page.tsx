@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { getCurrentUserPrimaryRole } from "@/app/lib/auth";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Button } from "@/app/components/ui/button";
-import { ArrowLeft, CheckCircle, FileText } from "lucide-react";
+import { ArrowLeft, CheckCircle, FileText, Gavel } from "lucide-react";
 import { API_ORIGIN } from "@/app/lib/api";
 
 export default function OrgHeadEthicsPage() {
@@ -15,6 +15,38 @@ export default function OrgHeadEthicsPage() {
   const [closedReports, setClosedReports] = useState<any[]>([]);
   const [submittedInvestigations, setSubmittedInvestigations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [decisionTexts, setDecisionTexts] = useState<Record<string, string>>({});
+  const [decisionLoading, setDecisionLoading] = useState<string | null>(null);
+
+  const handleFinalDecision = async (investigationId: string, action: 'approve' | 'reject') => {
+    setDecisionLoading(investigationId);
+    try {
+      const token = getToken();
+      const newStatus = action === 'approve' ? 'Approved' : 'Returned for Further Investigation';
+      const response = await fetch(`${API_BASE}/api/ethics/investigations/${investigationId}`, {
+        method: 'PATCH',
+        credentials: "include",
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          status: newStatus,
+          decision: decisionTexts[investigationId] || undefined,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to submit final decision');
+      }
+      setSubmittedInvestigations(prev => prev.filter(inv => inv.id !== investigationId));
+      setDecisionTexts(prev => { const next = { ...prev }; delete next[investigationId]; return next; });
+    } catch (error) {
+      console.error('Error submitting final decision:', error);
+      alert('Failed to submit final decision. Please try again.');
+    } finally {
+      setDecisionLoading(null);
+    }
+  };
 
   function getToken() {
     try {
@@ -129,6 +161,55 @@ export default function OrgHeadEthicsPage() {
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back
           </Button>
+
+          {/* Pending Final Decision */}
+          {submittedInvestigations.filter(inv => inv.status === 'Pending Decision').length > 0 && (
+            <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
+              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <Gavel className="w-5 h-5" />
+                Pending Final Decision
+              </h2>
+              <div className="space-y-4">
+                {submittedInvestigations.filter(inv => inv.status === 'Pending Decision').map((inv) => (
+                  <div key={inv.id} className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <p className="font-semibold text-gray-900">{inv.caseNumber || inv.id}</p>
+                        <p className="text-sm text-gray-500">{inv.category || ''}</p>
+                      </div>
+                      <span className="inline-block px-2 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-800">
+                        {inv.status}
+                      </span>
+                    </div>
+                    <textarea
+                      className="w-full px-3 py-2 border rounded-lg text-sm leading-relaxed mb-3"
+                      rows={3}
+                      value={decisionTexts[inv.id] || ''}
+                      onChange={(e) => setDecisionTexts(prev => ({ ...prev, [inv.id]: e.target.value }))}
+                      placeholder="Enter final decision..."
+                    />
+                    <div className="flex gap-2 justify-end">
+                      <Button
+                        variant="outline"
+                        className="text-red-600 border-red-300 hover:bg-red-50"
+                        onClick={() => handleFinalDecision(inv.id, 'reject')}
+                        disabled={decisionLoading === inv.id}
+                      >
+                        {decisionLoading === inv.id ? 'Processing...' : 'Reject'}
+                      </Button>
+                      <Button
+                        className="bg-green-600 hover:bg-green-700"
+                        onClick={() => handleFinalDecision(inv.id, 'approve')}
+                        disabled={decisionLoading === inv.id}
+                      >
+                        {decisionLoading === inv.id ? 'Processing...' : 'Approve'}
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Submitted Investigation Reports */}
           <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
