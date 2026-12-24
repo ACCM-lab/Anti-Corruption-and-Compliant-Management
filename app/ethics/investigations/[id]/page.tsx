@@ -3492,13 +3492,6 @@ export default function InvestigationDetailPage() {
                   >
                     {managerDecisionLoading ? 'Processing...' : 'Reject'}
                   </Button>
-                  <Button
-                    className="bg-green-600 hover:bg-green-700"
-                    onClick={() => handleManagerDecision('approve')}
-                    disabled={managerDecisionLoading}
-                  >
-                    {managerDecisionLoading ? 'Processing...' : 'Approve'}
-                  </Button>
                 </div>
               </div>
             </div>
