@@ -3873,7 +3873,7 @@ export default function InvestigationDetailPage() {
                     6. ማጠቃለያ (Conclusion)
                   </h3>
                   <p className="text-gray-900 whitespace-pre-wrap">
-                    {investigationFormData?.conclusions?.conclusion || 'N/A'}
+                    {investigationFormData?.conclusions?.conclusion || 'የስነ ምግባርና ፀረሙስና ሃላፊ ዉሳኔ'}
                   </p>
                 </div>
 
@@ -3883,7 +3883,7 @@ export default function InvestigationDetailPage() {
                     7. የውሳኇ ሀሳቦች
                   </h3>
                   <p className="text-gray-900 whitespace-pre-wrap">
-                    {investigationFormData?.conclusions?.decisionThoughts || 'N/A'}
+                    {investigationFormData?.conclusions?.decisionThoughts || 'የስነ ምግባርና ፀረሙስና ሃላፊ ዉሳኔ'}
                   </p>
                 </div>
 
