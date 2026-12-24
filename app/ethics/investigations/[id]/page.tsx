@@ -3773,7 +3773,7 @@ export default function InvestigationDetailPage() {
               {/* FR-05: Conclusions and Recommendations */}
               <div className="mb-8">
                 <h3 className="text-md font-semibold text-gray-900 mb-4 border-b pb-2">
-                  ማጠቃለያ እና የውሳኔ ሀሳቦች
+                  በምርመራ ወቅት ያጋጠሙ እንቅፋቶች
                 </h3>
                 <div className="space-y-4">
                   <div>
@@ -3781,11 +3781,11 @@ export default function InvestigationDetailPage() {
                       Investigation Conclusion
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
-                      rows={4}
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={6}
                       value={conclusions.conclusion}
                       onChange={(e) => setConclusions({...conclusions, conclusion: e.target.value})}
-                      placeholder="Enter investigation conclusion..."
+                      placeholder="በምርመራ ወቅት ያጋጠሙ እንቅፋቶች ይጻፉ..."
                     />
                   </div>
                   <div>
