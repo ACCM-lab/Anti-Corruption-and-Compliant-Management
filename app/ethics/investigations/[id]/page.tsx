@@ -3310,12 +3310,6 @@ export default function InvestigationDetailPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-50 p-4 rounded-lg">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Complaint ID
-                    </label>
-                    <p className="text-gray-900 font-mono">{investigation?.complaintId || investigation?.id || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
                       የጥቆማው ዝርዝር (Complaint Details)
                     </label>
                     <p className="text-gray-900">{investigation?.complaint?.description || investigation?.report?.description || 'N/A'}</p>
