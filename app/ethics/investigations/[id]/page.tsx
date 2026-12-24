@@ -3790,14 +3790,14 @@ export default function InvestigationDetailPage() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Recommendation 1
+                      የባለሙያ አስተያየት
                     </label>
                     <textarea
-                      className="w-full px-3 py-2 border rounded-lg"
-                      rows={3}
+                      className="w-full px-3 py-2 border rounded-lg text-base leading-relaxed"
+                      rows={6}
                       value={conclusions.recommendation1}
                       onChange={(e) => setConclusions({...conclusions, recommendation1: e.target.value})}
-                      placeholder="First recommendation..."
+                      placeholder="የባለሙያ አስተያየት ይጻፉ..."
                     />
                   </div>
                 </div>
