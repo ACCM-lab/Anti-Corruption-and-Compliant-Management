@@ -1281,7 +1281,7 @@ export default function InvestigationDetailPage() {
 
       // 3. Methodology
       new Paragraph({
-        text: "3. የተከናወኑ የምርመራ ሂደቶች (Methodology)",
+        text: "3. የምርመራ ሂደት",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
@@ -1313,7 +1313,7 @@ export default function InvestigationDetailPage() {
 
       // 4. Findings
       new Paragraph({
-        text: "4. የምርመራው ግኝቶች (Findings)",
+        text: "4. የምርመራ ግኝት",
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 400, after: 200 }
       }),
@@ -1767,7 +1767,7 @@ export default function InvestigationDetailPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <Scale className="w-5 h-5" />
-            4. የምርመራው ግኝቶች (Findings)
+            4. የምርመራ ግኝት
           </h2>
           <div className="flex gap-2">
             {canAdd && !showApprovedFindings && (
@@ -2401,7 +2401,7 @@ export default function InvestigationDetailPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
             <FileCheck className="w-5 h-5" />
-            3. የተከናወኑ የምርመራ ሂደቶች (Methodology)
+            3. የምርመራ ሂደት
           </h2>
           <div className="flex gap-2">
             {canAdd && (
@@ -5304,7 +5304,7 @@ export default function InvestigationDetailPage() {
 
                   {/* Section 3: Methodology */}
                   <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">3. የተከናወኑ የምርመራ ሂደቶች (Methodology)</h4>
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">3. የምርመራ ሂደት</h4>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">የተመረመሩ ሰነዶች ዝርዝር</label>
                       <textarea
@@ -5339,7 +5339,7 @@ export default function InvestigationDetailPage() {
 
                   {/* Section 4: Findings */}
                   <div className="border-b pb-4">
-                    <h4 className="text-md font-semibold text-gray-900 mb-3">4. የምርመራው ግኝቶች (Findings)</h4>
+                    <h4 className="text-md font-semibold text-gray-900 mb-3">4. የምርመራ ግኝት</h4>
                     <div className="space-y-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">ግኝት 1</label>
