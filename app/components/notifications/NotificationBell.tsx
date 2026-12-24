@@ -71,9 +71,27 @@ export default function NotificationBell() {
     if (isFetching) return
     setIsFetching(true)
     try {
-      // Workflow notifications API endpoint not available - using empty notifications
-      console.log('Workflow notifications API not available, using empty notifications')
-      setNotifications([])
+      const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
+      const res = await fetch(`${API_ORIGIN}/api/notifications?page=1&limit=20`, { credentials: "include",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+      if (res.ok) {
+        const data = await res.json()
+        const mapped: Notification[] = (data.notifications || []).map((n: any) => ({
+          id: n.id,
+          title: n.type === 'INVESTIGATION_REPORT_SUBMITTED' ? 'Investigation Report Submitted' : 'Notification',
+          message: n.message,
+          event: n.type || 'NOTIFICATION',
+          isRead: n.isRead,
+          createdAt: n.createdAt,
+          type: n.type,
+          relatedId: n.relatedId,
+          referenceUrl: n.type === 'INVESTIGATION_REPORT_SUBMITTED' && n.relatedId
+            ? `/ethics/investigations/${n.relatedId}?openReport=1`
+            : undefined,
+        }))
+        setNotifications(mapped)
+      }
     } catch (error) {
       console.error('Failed to fetch notifications:', error)
       setNotifications([])
@@ -86,9 +104,14 @@ export default function NotificationBell() {
     if (isFetching) return
     setIsFetching(true)
     try {
-      // Unread count API endpoint not available - using 0 count
-      console.log('Unread count API not available, using 0 count')
-      setUnreadCount(0)
+      const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
+      const res = await fetch(`${API_ORIGIN}/api/notifications/unread-count`, { credentials: "include",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setUnreadCount(data.count || 0)
+      }
     } catch (error) {
       console.error('Failed to fetch unread count:', error)
       setUnreadCount(0)
@@ -100,8 +123,8 @@ export default function NotificationBell() {
   async function markAsRead(notificationId: string) {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      await fetch(`${API_ORIGIN}/api/workflow/notifications/${notificationId}`, { credentials: "include",
-        method: 'DELETE',
+      await fetch(`${API_ORIGIN}/api/notifications/${notificationId}/read`, { credentials: "include",
+        method: 'PATCH',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
       setNotifications(prev => prev.map(n => 
@@ -116,16 +139,10 @@ export default function NotificationBell() {
   async function markAllAsRead() {
     try {
       const token = localStorage.getItem('accessToken') || localStorage.getItem('jwt') || localStorage.getItem('token')
-      // For workflow notifications, we delete them instead of marking as read
-      const unreadIds = notifications.filter(n => !n.isRead).map(n => n.id)
-      await Promise.all(
-        unreadIds.map(id =>
-          fetch(`${API_ORIGIN}/api/workflow/notifications/${id}`, { credentials: "include",
-            method: 'DELETE',
-            headers: token ? { Authorization: `Bearer ${token}` } : {},
-          })
-        )
-      )
+      await fetch(`${API_ORIGIN}/api/notifications/read-all`, { credentials: "include",
+        method: 'PATCH',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
       setNotifications(prev => prev.map(n => ({ ...n, isRead: true })))
       setUnreadCount(0)
     } catch (error) {

@@ -398,6 +398,15 @@ export default function InvestigationDetailPage() {
     }
   }, [searchParams, investigation]);
 
+  // Check for openReport=1 parameter (from notification click) to auto-open the report template modal
+  useEffect(() => {
+    const openReport = searchParams.get('openReport');
+    if (openReport === '1' && investigation) {
+      openInvestigationReportModal();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, investigation]);
+
   const isInvestigator = () => {
     return userRoles.some(role => role === 'ethics_officer' || role === 'ethics_anti_corruption');
   };
@@ -802,6 +811,39 @@ export default function InvestigationDetailPage() {
 
   const handleCaseDetailsCancel = () => {
     setIsEditingCaseDetails(false);
+  };
+
+  const openInvestigationReportModal = () => {
+    if (!investigation) return;
+
+    const report: any = (investigation as any).report || {};
+    const complaint: any = (investigation as any).complaint || {};
+    const investigatorName = typeof investigation.assignedInvestigator === 'object' && investigation.assignedInvestigator
+      ? `${investigation.assignedInvestigator.firstName} ${investigation.assignedInvestigator.lastName}`
+      : (investigation.assignedInvestigator || getCurrentUserName() || '');
+
+    setInvestigationReportData({
+      executiveSummary: investigation.findings || '',
+      allegationDate: report.incidentDate
+        ? new Date(report.incidentDate).toISOString().split('T')[0]
+        : (complaint.incidentDate ? new Date(complaint.incidentDate).toISOString().split('T')[0] : (investigation.startDate ? investigation.startDate.split('T')[0] : '')),
+      accusedPerson: report.subject || report.complainantName || complaint.complainantName || '',
+      allegationDescription: report.description || complaint.description || '',
+      documentsExamined: '',
+      witnessesCount: '',
+      accusedResponse: '',
+      findings1: investigation.findings || '',
+      findings2: '',
+      accusedDefense: '',
+      conclusion: investigation.decision || '',
+      recommendation1: investigation.recommendation || '',
+      recommendation2: '',
+      attachments: '',
+      preparedBy: investigatorName,
+      signature: '',
+      date: new Date().toISOString().split('T')[0],
+    });
+    setShowInvestigationReportModal(true);
   };
 
   const handleInvestigationReportSubmit = async () => {
@@ -3138,7 +3180,7 @@ export default function InvestigationDetailPage() {
               )}
               {isEthicsDepartment() && investigation?.status === "Under Investigation" && (
                 <Button
-                  onClick={() => setShowInvestigationReportModal(true)}
+                  onClick={openInvestigationReportModal}
                   className="gap-2"
                 >
                   <FileText className="w-4 h-4" />

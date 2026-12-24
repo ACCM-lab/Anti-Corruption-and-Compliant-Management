@@ -551,7 +551,35 @@ export class EthicsService {
       },
     });
 
+    await this.notifyInvestigationReportSubmitted(investigationId, investigatorId);
+
     return updatedInvestigation;
+  }
+
+  // Notify anti-corruption managers that the ethics officer finished the investigation
+  private async notifyInvestigationReportSubmitted(investigationId: string, submittedById?: string) {
+    try {
+      const managers = await this.prisma.user.findMany({
+        where: {
+          roles: { has: 'Ethics_Anti_Corruption' },
+          ...(submittedById ? { id: { not: submittedById } } : {}),
+        },
+      });
+
+      for (const manager of managers) {
+        await this.notificationService.createNotification(
+          manager.id,
+          'Investigation Report Submitted',
+          'ምርመራዉ ተጠናቋል',
+          'INVESTIGATION_REPORT_SUBMITTED',
+          undefined,
+          investigationId,
+        );
+      }
+      console.log(`Created ${managers.length} notifications for submitted investigation ${investigationId}`);
+    } catch (error) {
+      console.error('Failed to create investigation report notification:', error);
+    }
   }
 
   // Step 7: Review Investigation Report (Reviewer / Supervisor)
@@ -1300,6 +1328,10 @@ export class EthicsService {
         }),
       },
     });
+
+    if (updateData.status === 'Report Submitted' && investigation.status !== 'Report Submitted') {
+      await this.notifyInvestigationReportSubmitted(id, userId);
+    }
 
     return updatedInvestigation;
   }

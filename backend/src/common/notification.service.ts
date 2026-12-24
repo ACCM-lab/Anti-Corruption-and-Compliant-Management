@@ -16,12 +16,15 @@ export class NotificationService {
     message: string,
     type: string,
     language: Language = Language.EN,
+    relatedId?: string,
   ) {
     return this.prisma.userNotification.create({
       data: {
         userId,
         message: this.localizationService.translate(message, language),
         isRead: false,
+        type: type || null,
+        relatedId: relatedId || null,
       },
     })
   }
