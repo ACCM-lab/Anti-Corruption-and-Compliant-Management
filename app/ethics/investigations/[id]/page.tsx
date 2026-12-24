@@ -453,7 +453,8 @@ export default function InvestigationDetailPage() {
   const managerHasCommented = messages.some(m => /anti.?corruption/i.test(m.senderRole || ''));
   const isFormReadOnly = investigation?.status === 'Report Submitted' && !managerHasCommented;
   const submittedStatuses = ['Report Submitted', 'Under Review', 'Returned for Further Investigation', 'Pending Decision', 'Referred', 'Closed', 'Reopened'];
-  const showManagerReport = isEthicsDepartment() && submittedStatuses.includes(investigation?.status || '');
+  const canEditAfterManagerComment = managerHasCommented && isEthicsOfficer() && !isEthicsDepartment();
+  const showManagerReport = submittedStatuses.includes(investigation?.status || '') && !canEditAfterManagerComment;
 
   const handlePlanSubmit = async () => {
     if (!investigation) return;
